@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111936">
   <meta name="description" content="راهنمای فارسی ارزش میوه‌ها، آیتم‌های محدود و گیم‌پس‌های بلاد فروتس؛ جست‌وجو و محاسبهٔ معامله.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="میوه‌یار">
+  <meta property="og:title" content="میوه‌یار | ارزش آیتم‌های بلاد فروتس">
+  <meta property="og:description" content="ارزش میوه‌ها، آیتم‌های محدود و گیم‌پس‌ها به فارسی؛ همراه با جست‌وجو و محاسبهٔ معامله.">
+  <meta property="og:url" content="https://alishooli1365.github.io/blox-fruits-values-fa/">
+  <link rel="canonical" href="https://alishooli1365.github.io/blox-fruits-values-fa/">
   <title>میوه‌یار | ارزش آیتم‌های بلاد فروتس</title>
   <style>
     :root {
@@ -39,6 +46,7 @@
     button, a, select { -webkit-tap-highlight-color: transparent; }
     a { color: inherit; text-decoration: none; }
     button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #8b76ff; outline-offset: 3px; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
     .site-header {
       position: sticky; top: 0; z-index: 20;
@@ -249,6 +257,14 @@
     .footer-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: white; background: var(--purple); font-size: 14px; }
     .footer-links { display: flex; gap: 17px; }
     .footer-links a:hover { color: var(--purple); }
+    .back-to-top {
+      position: fixed; z-index: 30; left: 22px; bottom: 22px; display: grid; place-items: center;
+      width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%;
+      color: white; background: var(--navy); box-shadow: 0 10px 24px rgba(17,25,54,.24);
+      font-size: 24px; font-weight: 800; transition: transform .18s ease, background .18s ease;
+    }
+    .back-to-top:hover { transform: translateY(-3px); background: #283566; }
+    .back-to-top[hidden] { display: none; }
 
     @media (max-width: 900px) {
       .hero { padding: 47px 40px 25px; }
@@ -327,6 +343,7 @@
       footer { margin-top: 55px; }
       .footer-inner { align-items: start; flex-direction: column; }
       .footer-links { flex-wrap: wrap; gap: 9px 15px; }
+      .back-to-top { left: 14px; bottom: 14px; width: 44px; height: 44px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -417,7 +434,7 @@
         </div>
         <div class="result-bar">
           <span id="result-count">۹۳ آیتم</span>
-          <span class="data-mark" id="sync-status"><span id="sync-message">در حال بررسی منبع…</span></span>
+          <span class="data-mark" id="sync-status" role="status" aria-live="polite" aria-atomic="true"><span id="sync-message">در حال بررسی منبع…</span></span>
           <span class="sync-countdown" id="sync-countdown">بررسی بعدی: —</span>
           <button class="sync-button" id="sync-now" type="button">همگام‌سازی اکنون</button>
         </div>
@@ -502,6 +519,8 @@
       <span>ساخته‌شده برای جامعهٔ بازیکن‌ها</span>
     </div>
   </footer>
+
+  <a class="back-to-top" id="back-to-top" href="#top" aria-label="بازگشت به بالای صفحه" hidden><span aria-hidden="true">↑</span></a>
 
   <script>
     const fruits = [
@@ -758,13 +777,17 @@
       if (syncInProgress) return;
       syncInProgress = true;
       const button = document.getElementById("sync-now");
+      let requestTimeout = null;
       button.disabled = true;
       button.textContent = "در حال همگام‌سازی…";
       updateSyncStatus("در حال دریافت ارزش‌ها…", "");
       try {
+        const controller = new AbortController();
+        requestTimeout = window.setTimeout(function() { controller.abort(); }, 8000);
         const response = await fetch("https://bloxfruitsvalues.com/api/v1/values", {
           headers: { "Accept": "application/json" },
-          cache: "no-store"
+          cache: "no-store",
+          signal: controller.signal
         });
         if (!response.ok) throw new Error("Feed request failed");
         const payload = await response.json();
@@ -802,6 +825,7 @@
         nextSyncAt = Date.now() + SYNC_INTERVAL_MS;
         updateSyncStatus("فید در دسترس نیست؛ مقدارهای ذخیره‌شده نمایش داده می‌شوند", "offline");
       } finally {
+        if (requestTimeout !== null) window.clearTimeout(requestTimeout);
         syncInProgress = false;
         button.disabled = false;
         button.textContent = "همگام‌سازی اکنون";
@@ -905,7 +929,7 @@
         return '<article class="fruit-card" style="--fruit-bg:' + item.color + ';--rarity:' + rarityColor + '">' +
           '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + itemImageMarkup(item, "fruit-card-art") + '</span><div><h3 class="fruit-name">' + item.name + '</h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + rarity + '</span></div></div>' +
           itemTrendMarkup(item) +
-          '<div class="card-value-row"><div><strong class="card-value">' + displayValue(item) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(item.demand) + ' از ۱۰</span><span class="demand-track"><i style="width:' + (item.demand * 10) + '%"></i></span></div></div>' +
+          '<div class="card-value-row"><div><strong class="card-value">' + displayValue(item) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(item.demand) + ' از ۱۰</span><span class="demand-track" role="meter" aria-label="تقاضا" aria-valuemin="1" aria-valuemax="10" aria-valuenow="' + item.demand + '"><i style="width:' + (item.demand * 10) + '%"></i></span></div></div>' +
           '<div class="card-bottom"><span class="fruit-type">' + type + '</span>' +
           (Number.isFinite(item.value) ? '<button class="calc-add" type="button" data-add-item="' + item.id + '">رفتن به محاسبه‌گر ←</button>' : '<span class="fruit-type">' + (item.agreement ? "قیمت توافقی" : "بدون برآورد") + '</span>') +
           '</div></article>';
@@ -1007,6 +1031,10 @@
     document.getElementById("add-mine").addEventListener("click", function() { addSelected("mine"); });
     document.getElementById("add-theirs").addEventListener("click", function() { addSelected("theirs"); });
     document.getElementById("sync-now").addEventListener("click", refreshLiveValues);
+    const backToTop = document.getElementById("back-to-top");
+    function updateBackToTop() { backToTop.hidden = window.scrollY < 500; }
+    window.addEventListener("scroll", updateBackToTop, {passive:true});
+    updateBackToTop();
     setInterval(updateSyncCountdown, 1000);
     refreshLiveValues();
     document.addEventListener("visibilitychange", function() {
