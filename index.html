@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -365,6 +365,92 @@
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    .theme-toggle {
+      flex: 0 0 auto; display: grid; place-items: center; width: 42px; height: 42px;
+      border: 1px solid var(--line); border-radius: 13px; color: var(--ink); background: var(--white);
+      font-size: 17px; transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); border-color: #9b89ff; }
+    .theme-toggle:active { transform: scale(.96); }
+    .feature-card:not(.featured), .fruit-card, .guide-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .feature-card:not(.featured):hover, .fruit-card:hover, .guide-card:hover {
+      transform: translateY(-3px); border-color: rgba(140,119,255,.45); box-shadow: 0 14px 30px rgba(31,43,82,.1);
+    }
+    .hero { isolation: isolate; }
+    .art-core { animation: fruit-float 5s ease-in-out infinite; }
+    @keyframes fruit-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #eef1ff;
+      --muted: #a1abc5;
+      --line: #28314e;
+      --paper: #090f20;
+      --white: #121a2e;
+      --navy: #202b4d;
+      --navy-2: #252d53;
+      --purple: #a797ff;
+      --purple-soft: #29254a;
+      --mint: #8be6b1;
+      --green: #63dba1;
+      --red: #ff8697;
+      --gold: #f7d071;
+      --shadow: 0 22px 60px rgba(0,0,0,.24);
+    }
+    :root[data-theme="dark"] body {
+      background: radial-gradient(ellipse at 82% 0%, rgba(104,82,214,.16), transparent 36rem), var(--paper);
+    }
+    :root[data-theme="dark"] .site-header { background: rgba(11,16,32,.9); border-color: rgba(71,82,120,.42); }
+    :root[data-theme="dark"] .brand small, :root[data-theme="dark"] .main-nav { color: #a5afca; }
+    :root[data-theme="dark"] .menu-toggle { color: var(--ink); border-color: var(--line); background: var(--white); }
+    :root[data-theme="dark"] .main-nav { background: #11192c; }
+    :root[data-theme="dark"] .feature-card:not(.featured),
+    :root[data-theme="dark"] .values-panel,
+    :root[data-theme="dark"] .fruit-card,
+    :root[data-theme="dark"] .guide-card { color: var(--ink); border-color: var(--line); background: #121a2e; }
+    :root[data-theme="dark"] .feature-tag { color: #c7bcff; background: #29254a; }
+    :root[data-theme="dark"] .feature-value { color: #c5baff; }
+    :root[data-theme="dark"] .feature-foot,
+    :root[data-theme="dark"] .fruit-rarity,
+    :root[data-theme="dark"] .card-trend-label,
+    :root[data-theme="dark"] .demand-label,
+    :root[data-theme="dark"] .value-caption,
+    :root[data-theme="dark"] .fruit-type,
+    :root[data-theme="dark"] .source-note,
+    :root[data-theme="dark"] .guide-card p { color: #9da8c2; }
+    :root[data-theme="dark"] .values-controls { color: var(--ink); }
+    :root[data-theme="dark"] .search-input,
+    :root[data-theme="dark"] .sort-select,
+    :root[data-theme="dark"] .fruit-select { color: var(--ink); border-color: #303a5a; background: #0d1528; }
+    :root[data-theme="dark"] .filter-chip { color: #bac3d9; border-color: #303a5a; background: #171f35; }
+    :root[data-theme="dark"] .filter-chip.active { color: white; border-color: #7667e8; background: #5c50bd; }
+    :root[data-theme="dark"] .filter-chip:hover { color: white; border-color: #8f7fff; }
+    :root[data-theme="dark"] .result-bar { color: #a8b2ca; border-color: #28314e; background: #0f172a; }
+    :root[data-theme="dark"] .card-bottom { border-color: #29334f; }
+    :root[data-theme="dark"] .demand-num { color: #dbe1f0; }
+    :root[data-theme="dark"] .demand-track { background: #2b3550; }
+    :root[data-theme="dark"] .trend-stable { color: #c0cbe1; background: #28334b; }
+    :root[data-theme="dark"] .trend-good { color: #8de6b6; background: #173b32; }
+    :root[data-theme="dark"] .trend-watch { color: #f5cf77; background: #40351e; }
+    :root[data-theme="dark"] .trend-changing { color: #c5baff; background: #30294f; }
+    :root[data-theme="dark"] .trend-down { color: #ff9aa8; background: #452731; }
+    :root[data-theme="dark"] .calc-add { color: #d1c7ff; background: #29254a; }
+    :root[data-theme="dark"] .calc-add:hover { color: white; background: #6b5bd5; }
+    :root[data-theme="dark"] .guide-icon { color: #c8beff; background: #29254a; }
+    :root[data-theme="dark"] .fine-print { color: #c1b8ee; border-color: #8877ff; background: #201d3b; }
+    :root[data-theme="dark"] footer { color: #9ca7c1; border-color: #242d47; }
+    :root[data-theme="dark"] .theme-toggle { border-color: #303a5a; background: #171f35; }
+    :root[data-theme="dark"] .back-to-top { color: #171a34; background: #b5a8ff; }
+    :root[data-theme="dark"] option { color: var(--ink); background: #121a2e; }
+    :root[data-theme="light"] { color-scheme: light; }
+    @media (max-width: 680px) {
+      .theme-toggle { width: 38px; height: 38px; border-radius: 12px; }
+      .header-inner { gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .art-core { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -380,6 +466,7 @@
         <a href="#calculator">محاسبه‌گر معامله</a>
         <a href="#guide">راهنمای معامله</a>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="روشن کردن پوسته" aria-pressed="true" title="روشن کردن پوسته"><span aria-hidden="true">☀</span></button>
       <a class="header-cta" href="#calculator">محاسبه معامله <span aria-hidden="true">←</span></a>
     </div>
   </header>
@@ -1084,6 +1171,23 @@
         document.getElementById("main-nav").classList.remove("open");
         document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
       });
+    });
+    const themeToggle = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "روشن کردن پوسته" : "تیره کردن پوسته");
+      themeToggle.title = dark ? "روشن کردن پوسته" : "تیره کردن پوسته";
+      themeToggle.querySelector("span").textContent = dark ? "☀" : "☾";
+    }
+    let savedTheme = null;
+    try { savedTheme = window.localStorage.getItem("mivehyar-theme"); } catch (error) {}
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+    themeToggle.addEventListener("click", function() {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { window.localStorage.setItem("mivehyar-theme", nextTheme); } catch (error) {}
     });
   </script>
 </body>
