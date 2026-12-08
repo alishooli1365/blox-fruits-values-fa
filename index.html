@@ -140,8 +140,11 @@
     .feature-card h3 { margin: 12px 0 0; font-size: 16px; }
     .feature-value { display: block; margin-top: 3px; color: #5743d2; font-size: 20px; font-weight: 900; }
     .featured .feature-value { color: white; }
-    .feature-foot { margin-top: 3px; color: #8991a7; font-size: 10px; }
+    .feature-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 7px; color: #8991a7; font-size: 10px; }
+    .feature-demand { font-weight: 800; }
+    .feature-trend { display: inline-flex; align-items: center; min-height: 21px; padding: 2px 8px; border-radius: 999px; color: #16734f; background: #e8f8ef; font-size: 9px; font-weight: 900; }
     .featured .feature-foot { color: #e1dcff; }
+    .featured .feature-trend { color: white; background: rgba(255,255,255,.2); }
 
     .values-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: var(--shadow); }
     .values-controls { padding: 21px 22px 0; }
@@ -181,6 +184,14 @@
     .fruit-name { overflow: hidden; margin: 0; font-size: 13px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
     .fruit-rarity { display: block; margin-top: 1px; color: #9299ab; font-size: 10px; }
     .rarity-dot { display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--rarity, #b8a4ff); vertical-align: 1px; }
+    .card-trends { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .card-trend-label { color: #9299ab; font-size: 9px; }
+    .trend-chip { display: inline-flex; align-items: center; min-height: 21px; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 900; line-height: 1.4; }
+    .trend-stable { color: #52617b; background: #eff2f8; }
+    .trend-good { color: #16734f; background: #e8f8ef; }
+    .trend-watch { color: #92610c; background: #fff5dd; }
+    .trend-changing { color: #6653c5; background: #f0edff; }
+    .trend-down { color: #b24755; background: #fff0f2; }
     .card-value-row { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-top: 15px; }
     .card-value { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.2px; white-space: nowrap; }
     .value-caption { display: block; margin-top: 1px; color: #949aae; font-size: 9px; }
@@ -412,7 +423,7 @@
         </div>
         <div class="fruit-grid" id="fruit-grid" aria-live="polite"></div>
         <div class="source-note">
-          مقدار میوه‌ها اگر فید در دسترس باشد حدود هر ۱۰ دقیقه همگام می‌شود؛ شمارش معکوس هر ثانیه به‌روز می‌شود. ارزش محدودها و گیم‌پس‌ها از فهرست منبع ثبت شده و ممکن است با تغییر بازار عوض شود. آیتم بدون عدد با «اعلام نشده» یا «توافقی» مشخص است. همهٔ ارزش‌ها تخمینی‌اند و قیمت رسمی بازی نیستند.
+          ارزش، تقاضا و روند میوه‌ها بر پایهٔ فهرست منبع ۸ دسامبر ۲۰۲۶ است و اگر فید در دسترس باشد حدود هر ۱۰ دقیقه تازه می‌شود. محدودها و گیم‌پس‌ها نیز از همان فهرست ثبت شده‌اند و ممکن است با تغییر بازار عوض شوند. شمارش معکوس هر ثانیه به‌روز می‌شود. آیتم بدون عدد با «اعلام نشده» یا «توافقی» مشخص است. همهٔ ارزش‌ها تخمینی‌اند و قیمت رسمی بازی نیستند.
           منابع:
           <a href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">همهٔ ارزش‌ها</a>
           · <a href="https://bloxfruitsvalues.com/value-list/limiteds" target="_blank" rel="noopener noreferrer">محدودها</a>
@@ -481,6 +492,7 @@
       </div>
       <div class="fine-print">این وب‌سایت یک راهنمای طرفداری است و وابستگی رسمی به بازی، سازندگان آن یا روبلاکس ندارد. ارزش‌ها برای مقایسهٔ تقریبی‌اند؛ بازار معامله می‌تواند سریع تغییر کند.</div>
     </section>
+
   </main>
 
   <footer>
@@ -599,7 +611,25 @@
     gamepasses.forEach(function(item) { item.category = "gamepass"; item.categoryFa = "گیم‌پس"; item.type = "مزیت بازی"; item.color = "#eaf7ff"; });
     fruits.forEach(function(item) { item.category = "fruit"; item.categoryFa = "میوه"; });
     const allItems = fruits.concat(limiteds, gamepasses);
-    allItems.forEach(function(item) { item.imageUrl = "assets/images/" + item.id + ".webp"; });
+    const marketSnapshot = {"west-dragon":[8,["Stable"]],"east-dragon":[8,["Stable"]],"kitsune":[9,["Overpaid"]],"control":[7,["Stable"]],"magnet":[8,["Doing Well"]],"yeti":[6,["Underpaid"]],"gas":[10,["Overpaid"]],"tiger":[7,["Underpaid"]],"lightning":[6,["Stable"]],"venom":[7,["Fluctuating"]],"dough":[10,["Overpaid"]],"pain":[5,["Stable"]],"t-rex":[8,["Stable"]],"gravity":[5,["Stable"]],"mammoth":[5,["Stable"]],"spirit":[7,["Stable"]],"shadow":[5,["Stable"]],"portal":[10,["Overpaid"]],"buddha":[10,["Overpaid"]],"blizzard":[5,["Stable"]],"creation":[2,["Stable"]],"phoenix":[3,["Stable"]],"sound":[4,["Stable"]],"spider":[2,["Stable"]],"love":[3,["Stable"]],"magma":[5,["Overpaid"]],"quake":[2,["Stable"]],"diamond":[2,["Stable"]],"light":[2,["Stable"]],"ghost":[1,["Stable"]],"eagle":[2,["Stable"]],"rubber":[1,["Stable"]],"ice":[2,["Stable"]],"sand":[1,["Stable"]],"dark":[1,["Stable"]],"flame":[1,["Stable"]],"spike":[1,["Stable"]],"smoke":[1,["Stable"]],"bomb":[1,["Stable"]],"spring":[1,["Stable"]],"blade":[1,["Stable"]],"spin":[1,["Stable"]],"rocket":[1,["Stable"]],"limited-permanent-dragon-token":[6,[]],"limited-hellfire-gas":[7,["Recovering"]],"limited-doghouse-frame-break":[7,["Recovering"]],"limited-rabid-dog-blade":[6,["Lowering"]],"limited-dog-blade":[7,["Recovering"]],"limited-fiend-yeti":[8,["Doing Well"]],"limited-galaxy-empyrean-kitsune":[10,["Overpaid"]],"limited-ember-west-dragon":[10,["Rising"]],"limited-crimson-empyrean-kitsune":[10,["Rising"]],"limited-vibes-frame-break":[7,["Pumped","Recovering"]],"limited-arcsteel-magnet":[8,["Lowering"]],"limited-runic-fiend":[9,["Stable"]],"limited-starlight-gravity":[8,["Stable"]],"limited-scarlet-ghost":[2,["Stable"]],"limited-lime-blade":[1,["Stable"]],"limited-meme-meme":[7,["Pumped","Stable"]],"limited-divine-portal":[8,["Declining"]],"limited-parrot":[4,["Stable"]],"limited-purple-lightning":[7,["Stable"]],"limited-red-lightning":[7,["Declining"]],"limited-yellow-lightning":[10,["Doing Well"]],"limited-green-lightning":[8,["Stable"]],"limited-werewolf":[6,["Stable"]],"limited-rose-quartz-diamond":[5,["Stable"]],"limited-emerald-diamond":[4,["Stable"]],"limited-topaz-diamond":[1,["Stable"]],"limited-ruby-diamond":[4,["Stable"]],"limited-dragon-token":[4,[]],"limited-eclipse":[10,["Overpaid"]],"limited-super-spirit-pain":[8,["Lowering"]],"limited-torment-pain":[4,["Stable"]],"limited-sadness-pain":[6,["Stable"]],"limited-frustration-pain":[5,["Stable"]],"limited-celestial-pain":[8,["Doing Well"]],"limited-requiem-eagle":[4,["Stable"]],"limited-glacier-eagle":[2,["Stable"]],"limited-matrix-eagle":[5,["Stable"]],"limited-celebration-bomb":[2,["Stable"]],"limited-azura-bomb":[4,["Stable"]],"limited-thermite-bomb":[4,["Stable"]],"limited-nuclear-bomb":[4,["Stable"]],"gamepass-fruit-notifier":[9,["Stable"]],"gamepass-dark-blade":[9,["Stable"]],"gamepass-mythical-scrolls":[4,["Stable"]],"gamepass-legendary-scrolls":[3,["Stable"]],"gamepass-fruit-storage":[10,["Overpaid"]],"gamepass-double-mastery":[10,["Overpaid"]],"gamepass-double-money":[10,["Overpaid"]],"gamepass-boss-drops":[8,["Overpaid"]],"gamepass-fast-boats":[9,["Overpaid"]]};
+    const trendDetails = {
+      "Stable": {label:"باثبات", tone:"stable"},
+      "Overpaid": {label:"بیش‌پرداخت", tone:"watch"},
+      "Underpaid": {label:"کم‌پرداخت", tone:"good"},
+      "Doing Well": {label:"عملکرد خوب", tone:"good"},
+      "Fluctuating": {label:"نوسانی", tone:"changing"},
+      "Recovering": {label:"رو به بهبود", tone:"good"},
+      "Lowering": {label:"رو به کاهش", tone:"down"},
+      "Declining": {label:"نزولی", tone:"down"},
+      "Rising": {label:"صعودی", tone:"good"},
+      "Pumped": {label:"داغ", tone:"changing"}
+    };
+    allItems.forEach(function(item) {
+      const snapshot = marketSnapshot[item.id];
+      item.demand = snapshot ? snapshot[0] : item.demand;
+      item.trends = snapshot ? snapshot[1] : [];
+      item.imageUrl = "assets/images/" + item.id + ".webp";
+    });
 
     const rarityColors = {"اسطوره‌ای":"#9a70ec","افسانه‌ای":"#e6ad46","کمیاب":"#438fe0","غیرمعمولی":"#53ae82","معمولی":"#aab0bf"};
     const filters = ["همه","اسطوره‌ای","افسانه‌ای","کمیاب","غیرمعمولی","معمولی"];
@@ -754,8 +784,6 @@
             fruit.value = liveValue;
             updatedCount++;
           }
-          const liveImage = item.image || metadata.image || item.imageUrl;
-          if (typeof liveImage === "string" && liveImage.trim()) fruit.imageUrl = liveImage.trim();
           const liveDemand = demandScore(
             metadata.regDemand !== undefined ? metadata.regDemand :
             (item.demand && typeof item.demand === "object" ? item.demand.regular : item.demand)
@@ -782,11 +810,12 @@
     }
 
     function renderFeatured() {
-      const picks = ["kitsune","west-dragon","dough"];
+      const picks = ["dough","west-dragon","kitsune"];
       document.getElementById("featured-list").innerHTML = picks.map(function(id, index) {
         const fruit = fruitById(id);
         const tag = index === 0 ? "بیشترین تقاضا" : index === 1 ? "ارزش بالا" : "محبوب بین بازیکن‌ها";
-        const foot = "تقاضا " + numberFa.format(fruit.demand) + " از ۱۰";
+        const trend = (fruit.trends || []).map(function(key) { return trendDetails[key]; }).find(Boolean);
+        const foot = '<span class="feature-demand">تقاضا ' + numberFa.format(fruit.demand) + ' از ۱۰</span>' + (trend ? '<span class="feature-trend">' + trend.label + '</span>' : '');
         return '<article class="feature-card ' + (index === 0 ? "featured" : "") + '">' + itemImageMarkup(fruit, "feature-art") + '<span class="feature-tag">' + tag + '</span><h3>' + fruit.name + '</h3><strong class="feature-value">' + compactValue(fruit.value) + '</strong><div class="feature-foot">' + foot + '</div></article>';
       }).join("");
       bindFruitImageFallbacks(document.getElementById("featured-list"));
@@ -853,6 +882,14 @@
       return visible;
     }
 
+    function itemTrendMarkup(item) {
+      const trends = (item.trends || []).map(function(trend) { return trendDetails[trend]; }).filter(Boolean);
+      if (!trends.length) return "";
+      return '<div class="card-trends" aria-label="وضعیت ثبت‌شده در منبع"><span class="card-trend-label">روند منبع</span>' +
+        trends.map(function(trend) { return '<span class="trend-chip trend-' + trend.tone + '">' + trend.label + '</span>'; }).join("") +
+        '</div>';
+    }
+
     function renderFruits() {
       const visible = getVisibleItems();
       const grid = document.getElementById("fruit-grid");
@@ -867,6 +904,7 @@
         const rarityColor = item.category === "fruit" ? (rarityColors[item.rarity] || "#aaa") : (item.category === "limited" ? "#bb78dc" : "#438fe0");
         return '<article class="fruit-card" style="--fruit-bg:' + item.color + ';--rarity:' + rarityColor + '">' +
           '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + itemImageMarkup(item, "fruit-card-art") + '</span><div><h3 class="fruit-name">' + item.name + '</h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + rarity + '</span></div></div>' +
+          itemTrendMarkup(item) +
           '<div class="card-value-row"><div><strong class="card-value">' + displayValue(item) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(item.demand) + ' از ۱۰</span><span class="demand-track"><i style="width:' + (item.demand * 10) + '%"></i></span></div></div>' +
           '<div class="card-bottom"><span class="fruit-type">' + type + '</span>' +
           (Number.isFinite(item.value) ? '<button class="calc-add" type="button" data-add-item="' + item.id + '">رفتن به محاسبه‌گر ←</button>' : '<span class="fruit-type">' + (item.agreement ? "قیمت توافقی" : "بدون برآورد") + '</span>') +
