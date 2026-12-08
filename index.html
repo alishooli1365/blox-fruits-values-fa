@@ -237,10 +237,12 @@
     .trade-item-art { width: 27px; height: 27px; object-fit: contain; }
     .trade-item-art-fallback { font-size: 18px; }
     .trade-item span:nth-child(2) { flex: 1; }
+    .trade-quantity { color: #c3baff; font-size: 10px; font-weight: 800; white-space: nowrap; }
     .trade-item strong { color: white; font-size: 10px; }
-    .remove-item { width: 23px; height: 23px; border: 0; border-radius: 7px; color: #d4d7e6; background: rgba(255,255,255,.1); font-size: 14px; }
+    .remove-item { flex: 0 0 auto; width: 28px; height: 28px; border: 0; border-radius: 8px; color: #d4d7e6; background: rgba(255,255,255,.1); font-size: 15px; }
     .trade-empty { padding: 24px 10px; color: #98a0bd; text-align: center; font-size: 10px; }
     .calc-result { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 28px; color: #d0d4e6; background: rgba(0,0,0,.15); font-size: 11px; }
+    .calc-threshold-note { padding: 0 28px 17px; color: #aeb5d0; font-size: 10px; }
     .result-status { color: #c8f7d8; font-weight: 900; }
     .result-status.loss { color: #ffb4bd; }
     .result-status.neutral { color: #d5d0ff; }
@@ -338,12 +340,27 @@
       .calc-sides { grid-template-columns: 1fr; gap: 9px; padding: 0 16px 16px; }
       .trade-side { min-height: 130px; padding: 13px; }
       .calc-result { align-items: start; flex-direction: column; gap: 4px; padding: 13px 18px; }
+      .calc-threshold-note { padding: 0 18px 15px; }
       .guide-grid { grid-template-columns: 1fr; gap: 9px; }
       .guide-card { padding: 15px; }
       footer { margin-top: 55px; }
       .footer-inner { align-items: start; flex-direction: column; }
       .footer-links { flex-wrap: wrap; gap: 9px 15px; }
       .back-to-top { left: 14px; bottom: 14px; width: 44px; height: 44px; }
+    }
+    @media (max-width: 420px) {
+      .fruit-grid { grid-template-columns: 1fr; gap: 10px; }
+      .fruit-card { padding: 13px 14px; border-radius: 15px; }
+      .fruit-visual { width: 45px; height: 45px; }
+      .fruit-card-art { width: 41px; height: 41px; }
+      .fruit-name { font-size: 12px; }
+      .card-value-row { align-items: end; flex-direction: row; gap: 10px; margin-top: 13px; }
+      .card-value { font-size: 15px; }
+      .demand { display: grid; grid-template-columns: auto minmax(48px,1fr); align-items: center; gap: 3px 7px; width: auto; min-width: 104px; text-align: right; }
+      .demand-label { display: block; grid-column: 1 / -1; }
+      .demand-num { font-size: 10px; }
+      .demand-track { width: 100%; margin-top: 0; }
+      .calc-add { padding: 7px 9px; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -479,6 +496,7 @@
           <span id="calc-explanation">برای شروع، یک آیتم به هر طرف اضافه کن.</span>
           <span class="result-status neutral" id="calc-status">منتظر پیشنهادها</span>
         </div>
+        <div class="calc-threshold-note">این ابزار اختلاف تا ۱۰٪ را نزدیک در نظر می‌گیرد؛ نتیجهٔ نهایی به توافق بازیکن‌ها بستگی دارد.</div>
       </div>
     </section>
 
@@ -966,15 +984,28 @@
         list.innerHTML = '<div class="trade-empty">هنوز آیتمی اضافه نشده.</div>';
         return;
       }
-      list.innerHTML = offer.map(function(id, index) {
+      const grouped = new Map();
+      offer.forEach(function(id) {
         const item = itemById(id);
-        return '<div class="trade-item"><span class="trade-art" aria-hidden="true">' + itemImageMarkup(item, "trade-item-art") + '</span><span>' + item.name + '</span><strong>' + compactValue(item.value) + '</strong><button class="remove-item" type="button" data-remove-side="' + side + '" data-remove-index="' + index + '" aria-label="حذف ' + item.name + '">×</button></div>';
+        if (!item) return;
+        const current = grouped.get(id) || {item:item, count:0};
+        current.count++;
+        grouped.set(id, current);
+      });
+      list.innerHTML = Array.from(grouped.values()).map(function(entry) {
+        const item = entry.item;
+        const removeLabel = entry.count > 1 ? "کم کردن یک " : "حذف ";
+        const removeSymbol = entry.count > 1 ? "−" : "×";
+        return '<div class="trade-item"><span class="trade-art" aria-hidden="true">' + itemImageMarkup(item, "trade-item-art") + '</span><span>' + item.name + '</span>' +
+          (entry.count > 1 ? '<span class="trade-quantity">× ' + numberFa.format(entry.count) + '</span>' : '') +
+          '<strong>' + compactValue(item.value * entry.count) + '</strong><button class="remove-item" type="button" data-remove-side="' + side + '" data-remove-id="' + item.id + '" aria-label="' + removeLabel + item.name + '">' + removeSymbol + '</button></div>';
       }).join("");
       bindFruitImageFallbacks(list);
       list.querySelectorAll("[data-remove-side]").forEach(function(button) {
         button.addEventListener("click", function() {
           const target = button.dataset.removeSide === "mine" ? myOffer : theirOffer;
-          target.splice(Number(button.dataset.removeIndex), 1);
+          const itemIndex = target.indexOf(button.dataset.removeId);
+          if (itemIndex !== -1) target.splice(itemIndex, 1);
           renderCalculator();
         });
       });
@@ -994,18 +1025,21 @@
       }
       const delta = theirs - mine;
       const gap = Math.abs(delta);
-      const threshold = Math.max(mine, theirs) * .1;
+      const largerOffer = Math.max(mine, theirs);
+      const threshold = largerOffer * .1;
+      const differencePercent = largerOffer ? Math.round((gap / largerOffer) * 100) : 0;
+      const differenceText = "اختلاف " + compactValue(gap) + " (حدود " + numberFa.format(differencePercent) + "٪) است.";
       if (gap <= threshold) {
         status.textContent = "ارزش‌ها نزدیک‌اند";
-        explanation.textContent = "اختلاف دو پیشنهاد حدود " + compactValue(gap) + " است.";
+        explanation.textContent = differenceText;
       } else if (delta > 0) {
         status.className = "result-status";
         status.textContent = "ارزش سمت مقابل بیشتر است";
-        explanation.textContent = "پیشنهاد طرف مقابل حدود " + compactValue(gap) + " ارزش بیشتری دارد.";
+        explanation.textContent = differenceText + " پیشنهاد طرف مقابل ارزش بیشتری دارد.";
       } else {
         status.className = "result-status loss";
         status.textContent = "ارزش پیشنهاد شما بیشتر است";
-        explanation.textContent = "پیشنهاد شما حدود " + compactValue(gap) + " ارزش بیشتری دارد.";
+        explanation.textContent = differenceText + " پیشنهاد شما ارزش بیشتری دارد.";
       }
     }
 
