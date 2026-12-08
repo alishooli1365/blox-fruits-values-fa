@@ -542,7 +542,7 @@
     fruits.forEach(function(fruit) { fruit.imageUrl = fruitImageUrls[fruit.id] || ""; });
 
     const limiteds = [
-      {id:"limited-dragon-token",name:"توکن دائمی دراگون",nameEn:"Permanent Dragon Token",value:null,demand:6,emoji:"🐉",imageUrl:"https://bloxfruitsvalues.com/media/e7/e761e5e279841eea6d4120bf5a3e0617.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-permanent-dragon-token",name:"توکن دائمی دراگون",nameEn:"Permanent Dragon Token",value:null,demand:6,emoji:"🐉",imageUrl:"https://bloxfruitsvalues.com/media/e7/e761e5e279841eea6d4120bf5a3e0617.webp?w=256&format=webp&v=unmarked-v1"},
       {id:"limited-hellfire-gas",name:"گاز جهنمی",nameEn:"Hellfire Gas",value:110000000,demand:7,emoji:"🔥",imageUrl:"https://bloxfruitsvalues.com/media/70/704048946858c0811d96340d4797fba4.webp?w=256&format=webp&v=unmarked-v1"},
       {id:"limited-doghouse-frame-break",name:"داگ‌هاوس (فریم‌بریک)",nameEn:"Doghouse (Frame Break)",value:11520000000,demand:7,emoji:"🐕",imageUrl:"https://bloxfruitsvalues.com/media/aa/aa573a9e5d42e8f5a2c2c8594d6a8686.webp?w=256&format=webp&v=unmarked-v1"},
       {id:"limited-rabid-dog-blade",name:"شمشیر سگ هار",nameEn:"Rabid Dog Blade",value:18240000000,demand:6,emoji:"🗡️",imageUrl:"https://bloxfruitsvalues.com/media/9f/9f501f55c0e69f9d3472a1df23bd4915.webp?w=256&format=webp&v=unmarked-v1"},
@@ -599,6 +599,7 @@
     gamepasses.forEach(function(item) { item.category = "gamepass"; item.categoryFa = "گیم‌پس"; item.type = "مزیت بازی"; item.color = "#eaf7ff"; });
     fruits.forEach(function(item) { item.category = "fruit"; item.categoryFa = "میوه"; });
     const allItems = fruits.concat(limiteds, gamepasses);
+    allItems.forEach(function(item) { item.imageUrl = "assets/images/" + item.id + ".webp"; });
 
     const rarityColors = {"اسطوره‌ای":"#9a70ec","افسانه‌ای":"#e6ad46","کمیاب":"#438fe0","غیرمعمولی":"#53ae82","معمولی":"#aab0bf"};
     const filters = ["همه","اسطوره‌ای","افسانه‌ای","کمیاب","غیرمعمولی","معمولی"];
@@ -639,6 +640,7 @@
     }
     function itemFallbackImage(item) { return item.category === "fruit" ? fruitFallbackImage(item) : ""; }
     function trustedImageUrl(candidate, item) {
+      if (String(candidate || "").startsWith("assets/images/")) return String(candidate);
       if (!candidate) return itemFallbackImage(item);
       try {
         const url = new URL(String(candidate), "https://bloxfruitsvalues.com/");
