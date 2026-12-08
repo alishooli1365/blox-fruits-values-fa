@@ -653,7 +653,7 @@
     function itemImageMarkup(item, className) {
       const fallback = itemFallbackImage(item);
       const primary = trustedImageUrl(item.imageUrl, item);
-      return '<img class="fruit-art ' + className + '" src="' + primary + '" data-fallback-src="' + fallback + '" alt="" loading="lazy" decoding="async">' +
+      return '<img class="fruit-art ' + className + '" src="' + primary + '" data-fallback-src="' + fallback + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
         '<span class="emoji-fallback ' + className + '-fallback" aria-hidden="true" hidden>' + item.emoji + '</span>';
     }
     function bindFruitImageFallbacks(root) {
