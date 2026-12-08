@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111936">
-  <meta name="description" content="راهنمای فارسی ارزش میوه‌های بلاد فروتس؛ جست‌وجوی ارزش‌ها و بررسی سریع معامله‌ها.">
-  <title>میوه‌یار | ارزش میوه‌های بلاد فروتس</title>
+  <meta name="description" content="راهنمای فارسی ارزش میوه‌ها، آیتم‌های محدود و گیم‌پس‌های بلاد فروتس؛ جست‌وجو و محاسبهٔ معامله.">
+  <title>میوه‌یار | ارزش آیتم‌های بلاد فروتس</title>
   <style>
     :root {
       color-scheme: light;
@@ -157,6 +157,10 @@
     .sort-select { width: 175px; height: 49px; padding: 0 13px; font-size: 12px; }
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 17px 0 19px; }
     .filter-chip { border: 1px solid #e9eaf2; border-radius: 30px; padding: 8px 13px; color: #68728d; background: white; font-size: 11px; font-weight: 800; }
+    .category-row { padding-bottom: 8px; }
+    .category-chip { display: inline-flex; align-items: center; gap: 7px; }
+    .category-chip small { color: #9299ab; font-size: 9px; }
+    .category-chip.active small { color: #d9d4ff; }
     .filter-chip:hover { border-color: #cfc8ff; color: #6556d8; }
     .filter-chip.active { color: white; border-color: var(--navy); background: var(--navy); }
     .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; color: #77819a; background: #fafbfe; border-top: 1px solid #f0f1f6; border-bottom: 1px solid #f0f1f6; font-size: 11px; }
@@ -327,7 +331,7 @@
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
       <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
-        <a href="#values">ارزش میوه‌ها</a>
+        <a href="#values">ارزش آیتم‌ها</a>
         <a href="#calculator">محاسبه‌گر معامله</a>
         <a href="#guide">راهنمای معامله</a>
       </nav>
@@ -354,8 +358,8 @@
         <div class="fruit-orb orb-3" data-hero-fruit="dough"></div><div class="fruit-orb orb-4" data-hero-fruit="lightning"></div>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><strong>۴۳</strong><span>میوه در فهرست</span></div>
-        <div class="hero-stat"><strong>۱ تا ۱۰</strong><span>امتیاز تقاضا</span></div>
+        <div class="hero-stat"><strong>۹۳</strong><span>آیتم در فهرست</span></div>
+        <div class="hero-stat"><strong>۳ دسته</strong><span>میوه، محدود، گیم‌پس</span></div>
         <div class="hero-stat"><strong>فارسی</strong><span>ساده و خوانا</span></div>
       </div>
     </section>
@@ -375,9 +379,9 @@
     <section class="section" id="values" aria-labelledby="values-title">
       <div class="section-head">
         <div>
-          <span class="section-kicker">فهرست میوه‌ها</span>
-          <h2 class="section-title" id="values-title">ارزش هر میوه چقدره؟</h2>
-          <p class="section-desc">اسم میوه رو جست‌وجو کن، بر اساس کمیابی مرتب کن یا امتیاز تقاضاش رو مقایسه کن.</p>
+          <span class="section-kicker">فهرست آیتم‌ها</span>
+          <h2 class="section-title" id="values-title">ارزش هر آیتم چقدره؟</h2>
+          <p class="section-desc">میوه‌ها، آیتم‌های محدود و گیم‌پس‌ها را جست‌وجو و ارزش تقریبی‌شان را مقایسه کن.</p>
         </div>
       </div>
       <div class="values-panel">
@@ -385,7 +389,7 @@
           <div class="search-row">
             <label class="search-wrap">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input class="search-input" id="search-input" type="search" placeholder="جست‌وجوی نام میوه…" autocomplete="off" aria-label="جست‌وجوی نام میوه">
+              <input class="search-input" id="search-input" type="search" placeholder="جست‌وجوی نام آیتم…" autocomplete="off" aria-label="جست‌وجوی نام آیتم">
             </label>
             <label>
               <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">مرتب‌سازی</span>
@@ -393,25 +397,27 @@
                 <option value="value-desc">مرتب‌سازی: بیشترین ارزش</option>
                 <option value="value-asc">کمترین ارزش</option>
                 <option value="demand-desc">بیشترین تقاضا</option>
-                <option value="name-asc">نام میوه</option>
+                <option value="name-asc">نام آیتم</option>
               </select>
             </label>
           </div>
-          <div class="filter-row" id="filter-row" role="group" aria-label="فیلتر کمیابی"></div>
+          <div class="filter-row category-row" id="category-row" role="group" aria-label="دسته‌بندی آیتم‌ها"></div>
+          <div class="filter-row" id="filter-row" role="group" aria-label="فیلتر کمیابی میوه‌ها" hidden></div>
         </div>
         <div class="result-bar">
-          <span id="result-count">۴۳ میوه</span>
+          <span id="result-count">۹۳ آیتم</span>
           <span class="data-mark" id="sync-status"><span id="sync-message">در حال بررسی منبع…</span></span>
           <span class="sync-countdown" id="sync-countdown">بررسی بعدی: —</span>
           <button class="sync-button" id="sync-now" type="button">همگام‌سازی اکنون</button>
         </div>
         <div class="fruit-grid" id="fruit-grid" aria-live="polite"></div>
         <div class="source-note">
-          اگر اتصال زنده برقرار باشد، فهرست ارزش‌ها خودکار همگام می‌شود. منبع داده حدود هر ۱۰ دقیقه تازه می‌شود؛ شمارش معکوس تا بررسی بعدی هر ثانیه به‌روز می‌شود. اگر اتصال در دسترس نباشد، از دادهٔ ذخیره‌شده استفاده می‌شود. همهٔ ارزش‌ها تخمینی‌اند و ممکن است با قیمت واقعی معامله تفاوت داشته باشند.
-          منبع زنده:
-          <a href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">دیدن فهرست ارزش‌ها</a>
-          · <a href="https://bloxfruitsvalues.com/api/v1/values" target="_blank" rel="noopener noreferrer">دادهٔ خودکار</a>
-          <span> · اگر فید در دسترس نباشد، آخرین دادهٔ ذخیره‌شده نمایش داده می‌شود.</span>
+          مقدار میوه‌ها اگر فید در دسترس باشد حدود هر ۱۰ دقیقه همگام می‌شود؛ شمارش معکوس هر ثانیه به‌روز می‌شود. ارزش محدودها و گیم‌پس‌ها از فهرست منبع ثبت شده و ممکن است با تغییر بازار عوض شود. آیتم بدون عدد با «اعلام نشده» یا «توافقی» مشخص است. همهٔ ارزش‌ها تخمینی‌اند و قیمت رسمی بازی نیستند.
+          منابع:
+          <a href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">همهٔ ارزش‌ها</a>
+          · <a href="https://bloxfruitsvalues.com/value-list/limiteds" target="_blank" rel="noopener noreferrer">محدودها</a>
+          · <a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">گیم‌پس‌ها</a>
+          · <a href="https://bloxfruitsvalues.com/api/v1/values" target="_blank" rel="noopener noreferrer">فید میوه‌ها</a>
         </div>
       </div>
     </section>
@@ -422,12 +428,12 @@
           <div>
             <span class="section-kicker">قبل از قبول معامله</span>
             <h2 class="section-title" id="calculator-title">محاسبه‌گر معامله</h2>
-            <p class="section-desc">میوه‌ها را به هر طرف اضافه کن تا جمع ارزش‌ها و اختلافشان را ببینی.</p>
+            <p class="section-desc">آیتم‌ها را به هر طرف اضافه کن تا جمع ارزش‌ها و اختلافشان را ببینی.</p>
           </div>
           <span class="calc-badge">یک بررسی سریع، قبل از تأیید</span>
         </div>
         <div class="calc-picker">
-          <select class="fruit-select" id="fruit-select" aria-label="انتخاب میوه برای معامله"></select>
+          <select class="fruit-select" id="fruit-select" aria-label="انتخاب آیتم برای معامله"></select>
           <button class="button button-mine" id="add-mine" type="button">＋ افزودن به پیشنهاد من</button>
           <button class="button button-theirs" id="add-theirs" type="button">＋ افزودن به پیشنهاد طرف مقابل</button>
         </div>
@@ -442,7 +448,7 @@
           </div>
         </div>
         <div class="calc-result">
-          <span id="calc-explanation">برای شروع، یک میوه به هر طرف اضافه کن.</span>
+          <span id="calc-explanation">برای شروع، یک آیتم به هر طرف اضافه کن.</span>
           <span class="result-status neutral" id="calc-status">منتظر پیشنهادها</span>
         </div>
       </div>
@@ -532,9 +538,72 @@
       {id:"magnet",name:"مغناطیس",value:330000000,demand:8,rarity:"اسطوره‌ای",type:"طبیعی",emoji:"🧲",color:"#eef2ff"}
     ];
 
+    const fruitImageUrls = {"west-dragon":"https://bloxfruitsvalues.com/media/bb/bbe7a328bff2ff55843ded780eb26b8a.webp?w=256&format=webp&v=unmarked-v1","east-dragon":"https://bloxfruitsvalues.com/media/c8/c8bf0f9c4b5577d113bbffe22dab99b3.webp?w=256&format=webp&v=unmarked-v1","kitsune":"https://bloxfruitsvalues.com/media/47/474717ad37134c9724d1efd6db013685.webp?w=256&format=webp&v=unmarked-v1","control":"https://bloxfruitsvalues.com/media/41/41ddcb1e5dba34a35a010c7d6cb45800.webp?w=256&format=webp&v=unmarked-v1","magnet":"https://bloxfruitsvalues.com/media/60/60bcd8a13e511041f478d0902fcd17f7.webp?w=256&format=webp&v=unmarked-v1","yeti":"https://bloxfruitsvalues.com/media/d5/d58ffc4f27341d91ab164d0cfe155dcb.webp?w=256&format=webp&v=unmarked-v1","gas":"https://bloxfruitsvalues.com/media/eb/eb6daf172104e9c2c8208001c7ab3c21.webp?w=256&format=webp&v=unmarked-v1","tiger":"https://bloxfruitsvalues.com/media/ca/ca2622cf35c150c9ad0e4d745a179299.webp?w=256&format=webp&v=unmarked-v1","lightning":"https://bloxfruitsvalues.com/media/d2/d2debee523059f6d1797fc6915ef90a7.webp?w=256&format=webp&v=unmarked-v1","venom":"https://bloxfruitsvalues.com/media/01/0176da0d9de71c3b9cb8c6ae2c2e3451.webp?w=256&format=webp&v=unmarked-v1","dough":"https://bloxfruitsvalues.com/media/6b/6be0e12c04ffccf8b262a1c88d3e4424.webp?w=256&format=webp&v=unmarked-v1","pain":"https://bloxfruitsvalues.com/media/5d/5d7e2460a04f4eac3b630887325acc3f.webp?w=256&format=webp&v=unmarked-v1","t-rex":"https://bloxfruitsvalues.com/media/2b/2bbafcc5046d8012d79f84ae2c722758.webp?w=256&format=webp&v=unmarked-v1","gravity":"https://bloxfruitsvalues.com/media/21/2120ee8549f58961de6a6423c1d97a2b.webp?w=256&format=webp&v=unmarked-v1","mammoth":"https://bloxfruitsvalues.com/media/71/71de115cefb446ed83ffebd9501f7289.webp?w=256&format=webp&v=unmarked-v1","spirit":"https://bloxfruitsvalues.com/media/dc/dc45dc50abe6313d244b6475ada121f7.webp?w=256&format=webp&v=unmarked-v1","shadow":"https://bloxfruitsvalues.com/media/d7/d7adcce4c04ecd0b5e0fab81ebcdfb45.webp?w=256&format=webp&v=unmarked-v1","portal":"https://bloxfruitsvalues.com/media/43/43f3550344fbf1a39d575e59607b68df.webp?w=256&format=webp&v=unmarked-v1","buddha":"https://bloxfruitsvalues.com/media/c7/c71b46da1bffcd3edf5d87d076c62f60.webp?w=256&format=webp&v=unmarked-v1","blizzard":"https://bloxfruitsvalues.com/media/fa/fa62f3569e90c38b5aefeee6fc2af9ce.webp?w=256&format=webp&v=unmarked-v1","creation":"https://bloxfruitsvalues.com/media/52/5263bc08c5d387929a70e02a213d2569.webp?w=256&format=webp&v=unmarked-v1","phoenix":"https://bloxfruitsvalues.com/media/3a/3ae990df723d5aa594dc38efe17c9449.webp?w=256&format=webp&v=unmarked-v1","sound":"https://bloxfruitsvalues.com/media/c5/c5c55070930002f96c5323f422d594c5.webp?w=256&format=webp&v=unmarked-v1","spider":"https://bloxfruitsvalues.com/media/09/097667a1ba899a33e72829064078d9cb.webp?w=256&format=webp&v=unmarked-v1","love":"https://bloxfruitsvalues.com/media/62/62c0097ada165fca0583a5de68bee66e.webp?w=256&format=webp&v=unmarked-v1","magma":"https://bloxfruitsvalues.com/media/60/60c4318d4bf31ee5452bbe190ed91aec.webp?w=256&format=webp&v=unmarked-v1","quake":"https://bloxfruitsvalues.com/media/3f/3f300a7cee2e011bbf6ddbf0acc93440.webp?w=256&format=webp&v=unmarked-v1","diamond":"https://bloxfruitsvalues.com/media/9f/9f1c3cd85339a179dd6cfe90e5ed9485.webp?w=256&format=webp&v=unmarked-v1","light":"https://bloxfruitsvalues.com/media/dd/dd3d0167f048a64e9b29f1c2329e8fcc.webp?w=256&format=webp&v=unmarked-v1","ghost":"https://bloxfruitsvalues.com/media/91/913d6aa9b705951045458b9cb1eb2eb8.webp?w=256&format=webp&v=unmarked-v1","eagle":"https://bloxfruitsvalues.com/media/8e/8ebe1c3766f045be45d3811c970b2db5.webp?w=256&format=webp&v=unmarked-v1","rubber":"https://bloxfruitsvalues.com/media/a0/a0be6406604bd66a51eb8f033acff41e.webp?w=256&format=webp&v=unmarked-v1","ice":"https://bloxfruitsvalues.com/media/ce/ce0e945435f86438a3da6aa87efffaac.webp?w=256&format=webp&v=unmarked-v1","sand":"https://bloxfruitsvalues.com/media/ac/ac72dadf8e797024935a01c828475cd2.webp?w=256&format=webp&v=unmarked-v1","dark":"https://bloxfruitsvalues.com/media/d0/d0ccc7803d9a10384cf20fa33a1e6a9b.webp?w=256&format=webp&v=unmarked-v1","flame":"https://bloxfruitsvalues.com/media/05/054666a10f0fe62537f5fdd407c69e97.webp?w=256&format=webp&v=unmarked-v1","spike":"https://bloxfruitsvalues.com/media/df/df52cd2d63183e86170b2f11b68f108d.webp?w=256&format=webp&v=unmarked-v1","smoke":"https://bloxfruitsvalues.com/media/7b/7b86ae5da4fd880e5aaff85cca2bfa08.webp?w=256&format=webp&v=unmarked-v1","bomb":"https://bloxfruitsvalues.com/media/3c/3cb952a84c4d20feb26b80707c6b0f17.webp?w=256&format=webp&v=unmarked-v1","spring":"https://bloxfruitsvalues.com/media/cc/ccfda2c690bffd49f074fe149bc2df2b.webp?w=256&format=webp&v=unmarked-v1","blade":"https://bloxfruitsvalues.com/media/a3/a3de35a531fe40d2af9c2958846ebf6b.webp?w=256&format=webp&v=unmarked-v1","spin":"https://bloxfruitsvalues.com/media/ae/ae64c9c949c84f2d645fcae94da81902.webp?w=256&format=webp&v=unmarked-v1","rocket":"https://bloxfruitsvalues.com/media/4c/4cee3cbbf5a5d24b84c5ad1cf540de04.webp?w=256&format=webp&v=unmarked-v1"};
+    fruits.forEach(function(fruit) { fruit.imageUrl = fruitImageUrls[fruit.id] || ""; });
+
+    const limiteds = [
+      {id:"limited-dragon-token",name:"توکن دائمی دراگون",nameEn:"Permanent Dragon Token",value:null,demand:6,emoji:"🐉",imageUrl:"https://bloxfruitsvalues.com/media/e7/e761e5e279841eea6d4120bf5a3e0617.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-hellfire-gas",name:"گاز جهنمی",nameEn:"Hellfire Gas",value:110000000,demand:7,emoji:"🔥",imageUrl:"https://bloxfruitsvalues.com/media/70/704048946858c0811d96340d4797fba4.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-doghouse-frame-break",name:"داگ‌هاوس (فریم‌بریک)",nameEn:"Doghouse (Frame Break)",value:11520000000,demand:7,emoji:"🐕",imageUrl:"https://bloxfruitsvalues.com/media/aa/aa573a9e5d42e8f5a2c2c8594d6a8686.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-rabid-dog-blade",name:"شمشیر سگ هار",nameEn:"Rabid Dog Blade",value:18240000000,demand:6,emoji:"🗡️",imageUrl:"https://bloxfruitsvalues.com/media/9f/9f501f55c0e69f9d3472a1df23bd4915.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-dog-blade",name:"شمشیر سگ",nameEn:"Dog Blade",value:1650000000,demand:7,emoji:"🗡️",imageUrl:"https://bloxfruitsvalues.com/media/74/74147de53f653420fa898ff4808e299d.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-fiend-yeti",name:"یتی اهریمنی",nameEn:"Fiend Yeti",value:1280000000,demand:8,emoji:"❄️",imageUrl:"https://bloxfruitsvalues.com/media/c1/c1444002375a4b37d47f24a079eeb78e.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-galaxy-empyrean-kitsune",name:"کیتسونه امپریَن کهکشانی",nameEn:"Galaxy Empyrean Kitsune",value:10560000000,demand:10,emoji:"🦊",imageUrl:"https://bloxfruitsvalues.com/media/bb/bb04e782e4e209c3bdd3abb8710da6fe.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-ember-west-dragon",name:"دراگون غربی اخگری",nameEn:"Ember West Dragon",value:7680000000,demand:10,emoji:"🐉",imageUrl:"https://bloxfruitsvalues.com/media/4b/4b24044ed040477ff153135f8e1ff57d.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-crimson-empyrean-kitsune",name:"کیتسونه امپریَن سرخ",nameEn:"Crimson Empyrean Kitsune",value:8220000000,demand:10,emoji:"🦊",imageUrl:"https://bloxfruitsvalues.com/media/fe/fed7ecb544feb3a8179983c476f88c75.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-vibes-frame-break",name:"وایبز (فریم‌بریک)",nameEn:"Vibes (Frame Break)",value:11840000000,demand:7,emoji:"✨",imageUrl:"https://bloxfruitsvalues.com/media/1b/1b1a59974b8483177801bb318aaa426c.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-arcsteel-magnet",name:"مغناطیس فولادکمان",nameEn:"Arcsteel Magnet",value:2800000000,demand:8,emoji:"🧲",imageUrl:"https://bloxfruitsvalues.com/media/01/013089b920afe6b3b4464d19d8e454c1.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-runic-fiend",name:"اهریمن رونیک",nameEn:"Runic Fiend",value:2490000000,demand:9,emoji:"😈",imageUrl:"https://bloxfruitsvalues.com/media/82/8221c446c92b07eedcafd2adb99d34df.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-starlight-gravity",name:"گرانش نورستاره‌ای",nameEn:"Starlight Gravity",value:320000000,demand:8,emoji:"🌌",imageUrl:"https://bloxfruitsvalues.com/media/3a/3a5c964d4711947e04c477c4e943abff.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-scarlet-ghost",name:"شبح سرخ",nameEn:"Scarlet Ghost",value:20000000,demand:2,emoji:"👻",imageUrl:"https://bloxfruitsvalues.com/media/c9/c9843a8f855d19a9c4b1cd82c718420e.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-lime-blade",name:"شمشیر لیمویی",nameEn:"Lime Blade",value:10000000,demand:1,emoji:"🗡️",imageUrl:"https://bloxfruitsvalues.com/media/60/608409944447e20584b0fdf183de7c73.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-meme-meme",name:"میوه میم",nameEn:"Meme-Meme",value:6330000000,demand:7,emoji:"😂",imageUrl:"https://bloxfruitsvalues.com/media/cb/cb44a382d8914c7509a381c053332503.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-divine-portal",name:"درگاه الهی",nameEn:"Divine Portal",value:2190000000,demand:8,emoji:"🌀",imageUrl:"https://bloxfruitsvalues.com/media/d6/d65f47eaea34cf5f802024b179ba7ba4.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-parrot",name:"طوطی",nameEn:"Parrot",value:7860000000,demand:4,emoji:"🦜",imageUrl:"https://bloxfruitsvalues.com/media/99/9967f34c24c9d59df12e793340800f5c.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-purple-lightning",name:"صاعقهٔ بنفش",nameEn:"Purple Lightning",value:5580000000,demand:7,emoji:"⚡",imageUrl:"https://bloxfruitsvalues.com/media/ee/ee6c4f0b3247a253784c6a77d17167f3.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-red-lightning",name:"صاعقهٔ سرخ",nameEn:"Red Lightning",value:2160000000,demand:7,emoji:"⚡",imageUrl:"https://bloxfruitsvalues.com/media/e9/e9230e4e99eeb9d77198dbe5ace5dbc2.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-yellow-lightning",name:"صاعقهٔ زرد",nameEn:"Yellow Lightning",value:140000000,demand:10,emoji:"⚡",imageUrl:"https://bloxfruitsvalues.com/media/b4/b4a637c2f4de202077153f3e8bc94fd3.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-green-lightning",name:"صاعقهٔ سبز",nameEn:"Green Lightning",value:200000000,demand:8,emoji:"⚡",imageUrl:"https://bloxfruitsvalues.com/media/42/42d22caa11ddac1b4d7a203d11dd5322.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-werewolf",name:"گرگینه",nameEn:"Werewolf",value:800000000,demand:6,emoji:"🐺",imageUrl:"https://bloxfruitsvalues.com/media/a9/a9140c1958425fb85780bd451e6594dc.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-rose-quartz-diamond",name:"الماس رزکوارتز",nameEn:"Rose Quartz Diamond",value:180000000,demand:5,emoji:"💎",imageUrl:"https://bloxfruitsvalues.com/media/d0/d0182f70031700172aebcf762482fb24.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-emerald-diamond",name:"الماس زمردی",nameEn:"Emerald Diamond",value:150000000,demand:4,emoji:"💎",imageUrl:"https://bloxfruitsvalues.com/media/20/20fde4c7f57cd6f52c44d658596591d3.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-topaz-diamond",name:"الماس توپازی",nameEn:"Topaz Diamond",value:10000000,demand:1,emoji:"💎",imageUrl:"https://bloxfruitsvalues.com/media/8b/8be4b53680bf260e320cf3d9c47a6431.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-ruby-diamond",name:"الماس یاقوتی",nameEn:"Ruby Diamond",value:80000000,demand:4,emoji:"💎",imageUrl:"https://bloxfruitsvalues.com/media/33/3301204e6135500c2348946c0176c75f.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-dragon-token",name:"توکن دراگون",nameEn:"Dragon Token",value:null,demand:4,emoji:"🐉",imageUrl:"https://bloxfruitsvalues.com/media/4e/4e1a235160d54beefdce9f194f21059a.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-eclipse",name:"اکلیپس",nameEn:"Eclipse",value:null,agreement:true,demand:10,emoji:"🌘",imageUrl:"https://bloxfruitsvalues.com/media/ac/acc270fec49283a230c40b3f80db4d40.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-super-spirit-pain",name:"درد روح برتر",nameEn:"Super Spirit Pain",value:3330000000,demand:8,emoji:"💢",imageUrl:"https://bloxfruitsvalues.com/media/a4/a45e3748def634bff5c1bb0ccb0c0060.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-torment-pain",name:"درد عذاب",nameEn:"Torment Pain",value:80000000,demand:4,emoji:"💢",imageUrl:"https://bloxfruitsvalues.com/media/aa/aa6d24163bd1745f6d36c2ff7de791ed.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-sadness-pain",name:"درد اندوه",nameEn:"Sadness Pain",value:680000000,demand:6,emoji:"💢",imageUrl:"https://bloxfruitsvalues.com/media/1e/1ec890e70435781448b1c47bf093abb5.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-frustration-pain",name:"درد ناکامی",nameEn:"Frustration Pain",value:350000000,demand:5,emoji:"💢",imageUrl:"https://bloxfruitsvalues.com/media/39/393166fbdf30872de9a2b856fd62cdb6.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-celestial-pain",name:"درد آسمانی",nameEn:"Celestial Pain",value:1410000000,demand:8,emoji:"💢",imageUrl:"https://bloxfruitsvalues.com/media/e1/e1ac0dcbb727a9d56c68a10c46f02dc0.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-requiem-eagle",name:"عقاب مرثیه",nameEn:"Requiem Eagle",value:190000000,demand:4,emoji:"🦅",imageUrl:"https://bloxfruitsvalues.com/media/f0/f0a90bf7702c6b4fe783f4a62c0a14b7.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-glacier-eagle",name:"عقاب یخچالی",nameEn:"Glacier Eagle",value:25000000,demand:2,emoji:"🦅",imageUrl:"https://bloxfruitsvalues.com/media/58/58122e043fa08cddd8ac4564effd023b.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-matrix-eagle",name:"عقاب ماتریسی",nameEn:"Matrix Eagle",value:340000000,demand:5,emoji:"🦅",imageUrl:"https://bloxfruitsvalues.com/media/62/62f87064d2b3735ea55f9885dd6d96fa.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-celebration-bomb",name:"بمب جشن",nameEn:"Celebration Bomb",value:15000000,demand:2,emoji:"💣",imageUrl:"https://bloxfruitsvalues.com/media/c3/c37cd11fdcf1fb77d966d737a54c4648.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-azura-bomb",name:"بمب آزورا",nameEn:"Azura Bomb",value:470000000,demand:4,emoji:"💣",imageUrl:"https://bloxfruitsvalues.com/media/4c/4c99a07ed67be85de09cd36868a3235b.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-thermite-bomb",name:"بمب ترمیت",nameEn:"Thermite Bomb",value:400000000,demand:4,emoji:"💣",imageUrl:"https://bloxfruitsvalues.com/media/8a/8ad5bce9d4969394e31e77589302a753.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"limited-nuclear-bomb",name:"بمب هسته‌ای",nameEn:"Nuclear Bomb",value:440000000,demand:4,emoji:"💣",imageUrl:"https://bloxfruitsvalues.com/media/ff/ff21d695d1a1ff4db8addd8d870a048a.webp?w=256&format=webp&v=unmarked-v1"}
+    ];
+    const gamepasses = [
+      {id:"gamepass-fruit-notifier",name:"اعلان‌دهندهٔ میوه",nameEn:"Fruit Notifier",value:2640000000,demand:9,emoji:"🔔",imageUrl:"https://bloxfruitsvalues.com/media/08/08aa91155980fef55921e056d60f9bdd.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-dark-blade",name:"شمشیر تاریک",nameEn:"Dark Blade",value:780000000,demand:9,emoji:"🗡️",imageUrl:"https://bloxfruitsvalues.com/media/ca/ca452c3c6850d4b3345c79479b3ba582.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-mythical-scrolls",name:"طومار اسطوره‌ای",nameEn:"Mythical Scrolls",value:1110000000,demand:4,emoji:"📜",imageUrl:"https://bloxfruitsvalues.com/media/8b/8bd6aeff2715fc746eadcd2eaa4dc589.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-legendary-scrolls",name:"طومار افسانه‌ای",nameEn:"Legendary Scrolls",value:510000000,demand:3,emoji:"📜",imageUrl:"https://bloxfruitsvalues.com/media/78/7893763bd73a8acdcb7e6385b0149fb8.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-fruit-storage",name:"فضای نگهداری +۱ میوه",nameEn:"+1 Fruit Storage",value:270000000,demand:10,emoji:"🎒",imageUrl:"https://bloxfruitsvalues.com/media/16/16450356a7ac8a3ba11e787a75a20c54.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-double-mastery",name:"دوبرابر تجربهٔ مهارت",nameEn:"2x Mastery",value:300000000,demand:10,emoji:"⚔️",imageUrl:"https://bloxfruitsvalues.com/media/21/21d484f6afb37aff3f13ae042f6d0b70.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-double-money",name:"دوبرابر پول",nameEn:"2x Money",value:300000000,demand:10,emoji:"💰",imageUrl:"https://bloxfruitsvalues.com/media/18/1863299bbb572d16bd20f1bf6aaf3bfc.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-boss-drops",name:"دوبرابر جایزهٔ باس",nameEn:"2x Boss Drops",value:180000000,demand:8,emoji:"🎁",imageUrl:"https://bloxfruitsvalues.com/media/45/453f7c26593d7b059fa7f7e488a41856.webp?w=256&format=webp&v=unmarked-v1"},
+      {id:"gamepass-fast-boats",name:"قایق‌های سریع",nameEn:"Fast Boats",value:180000000,demand:9,emoji:"🚤",imageUrl:"https://bloxfruitsvalues.com/media/69/699876a877e58a4743054336775602d3.webp?w=256&format=webp&v=unmarked-v1"}
+    ];
+    limiteds.forEach(function(item) { item.category = "limited"; item.categoryFa = "محدود"; item.type = "آیتم کلکسیونی"; item.color = "#f4efff"; });
+    gamepasses.forEach(function(item) { item.category = "gamepass"; item.categoryFa = "گیم‌پس"; item.type = "مزیت بازی"; item.color = "#eaf7ff"; });
+    fruits.forEach(function(item) { item.category = "fruit"; item.categoryFa = "میوه"; });
+    const allItems = fruits.concat(limiteds, gamepasses);
+
     const rarityColors = {"اسطوره‌ای":"#9a70ec","افسانه‌ای":"#e6ad46","کمیاب":"#438fe0","غیرمعمولی":"#53ae82","معمولی":"#aab0bf"};
     const filters = ["همه","اسطوره‌ای","افسانه‌ای","کمیاب","غیرمعمولی","معمولی"];
-    let activeFilter = "همه";
+    let activeCategory = "all";
+    let activeRarity = "همه";
     let myOffer = [];
     let theirOffer = [];
     const numberFa = new Intl.NumberFormat("fa-IR");
@@ -547,6 +616,8 @@
     }
     function fullValue(value) { return numberFa.format(value); }
     function fruitById(id) { return fruits.find(function(fruit) { return fruit.id === id; }); }
+    function itemById(id) { return allItems.find(function(item) { return item.id === id; }); }
+    function displayValue(item) { return item.value === null || item.value === undefined ? (item.agreement ? "توافقی" : "اعلام نشده") : compactValue(item.value); }
     const sourceNames = {
       "west-dragon":"West Dragon","east-dragon":"East Dragon","kitsune":"Kitsune","control":"Control",
       "yeti":"Yeti","gas":"Gas","tiger":"Tiger","lightning":"Lightning","venom":"Venom","dough":"Dough",
@@ -557,6 +628,7 @@
       "blizzard":"Blizzard","creation":"Creation","phoenix":"Phoenix","sound":"Sound","spider":"Spider","love":"Love",
       "quake":"Quake","magnet":"Magnet"
     };
+    fruits.forEach(function(item) { item.nameEn = sourceNames[item.id]; });
     const sourceIdByName = {};
     Object.keys(sourceNames).forEach(function(id) {
       sourceIdByName[sourceNames[id].toLowerCase().replace(/[^a-z0-9]/g, "")] = id;
@@ -565,8 +637,9 @@
       const slug = sourceNames[fruit.id].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       return "https://fruityblox.com/images/fruits/" + encodeURIComponent(slug) + ".webp";
     }
-    function trustedImageUrl(candidate, fruit) {
-      if (!candidate) return fruitFallbackImage(fruit);
+    function itemFallbackImage(item) { return item.category === "fruit" ? fruitFallbackImage(item) : ""; }
+    function trustedImageUrl(candidate, item) {
+      if (!candidate) return itemFallbackImage(item);
       try {
         const url = new URL(String(candidate), "https://bloxfruitsvalues.com/");
         const host = url.hostname.toLowerCase();
@@ -575,13 +648,13 @@
           host === "gameful.com" || host.endsWith(".gameful.com");
         if (url.protocol === "https:" && approvedHost) return url.href;
       } catch (error) {}
-      return fruitFallbackImage(fruit);
+      return itemFallbackImage(item);
     }
-    function fruitImageMarkup(fruit, className) {
-      const fallback = fruitFallbackImage(fruit);
-      const primary = trustedImageUrl(fruit.imageUrl, fruit);
+    function itemImageMarkup(item, className) {
+      const fallback = itemFallbackImage(item);
+      const primary = trustedImageUrl(item.imageUrl, item);
       return '<img class="fruit-art ' + className + '" src="' + primary + '" data-fallback-src="' + fallback + '" alt="" loading="lazy" decoding="async">' +
-        '<span class="emoji-fallback ' + className + '-fallback" aria-hidden="true" hidden>' + fruit.emoji + '</span>';
+        '<span class="emoji-fallback ' + className + '-fallback" aria-hidden="true" hidden>' + item.emoji + '</span>';
     }
     function bindFruitImageFallbacks(root) {
       root.querySelectorAll("img.fruit-art").forEach(function(image) {
@@ -601,7 +674,7 @@
       const hero = document.querySelector(".hero");
       hero.querySelectorAll("[data-hero-fruit]").forEach(function(container) {
         const fruit = fruitById(container.dataset.heroFruit);
-        if (fruit) container.innerHTML = fruitImageMarkup(fruit, "hero-fruit-art");
+        if (fruit) container.innerHTML = itemImageMarkup(fruit, "hero-fruit-art");
       });
       bindFruitImageFallbacks(hero);
     }
@@ -712,58 +785,95 @@
         const fruit = fruitById(id);
         const tag = index === 0 ? "بیشترین تقاضا" : index === 1 ? "ارزش بالا" : "محبوب بین بازیکن‌ها";
         const foot = "تقاضا " + numberFa.format(fruit.demand) + " از ۱۰";
-        return '<article class="feature-card ' + (index === 0 ? "featured" : "") + '">' + fruitImageMarkup(fruit, "feature-art") + '<span class="feature-tag">' + tag + '</span><h3>' + fruit.name + '</h3><strong class="feature-value">' + compactValue(fruit.value) + '</strong><div class="feature-foot">' + foot + '</div></article>';
+        return '<article class="feature-card ' + (index === 0 ? "featured" : "") + '">' + itemImageMarkup(fruit, "feature-art") + '<span class="feature-tag">' + tag + '</span><h3>' + fruit.name + '</h3><strong class="feature-value">' + compactValue(fruit.value) + '</strong><div class="feature-foot">' + foot + '</div></article>';
       }).join("");
       bindFruitImageFallbacks(document.getElementById("featured-list"));
     }
 
-    function renderFilters() {
-      document.getElementById("filter-row").innerHTML = filters.map(function(filter) {
-        const active = filter === activeFilter ? " active" : "";
-        return '<button class="filter-chip' + active + '" type="button" data-filter="' + filter + '" aria-pressed="' + (filter === activeFilter) + '">' + filter + '</button>';
+    function renderCategories() {
+      const options = [
+        {id:"all",label:"همهٔ آیتم‌ها",count:allItems.length},
+        {id:"fruit",label:"میوه‌ها",count:fruits.length},
+        {id:"limited",label:"محدودها",count:limiteds.length},
+        {id:"gamepass",label:"گیم‌پس‌ها",count:gamepasses.length}
+      ];
+      document.getElementById("category-row").innerHTML = options.map(function(option) {
+        const active = option.id === activeCategory ? " active" : "";
+        return '<button class="filter-chip category-chip' + active + '" type="button" data-category="' + option.id + '" aria-pressed="' + (option.id === activeCategory) + '">' +
+          option.label + '<small>' + numberFa.format(option.count) + '</small></button>';
       }).join("");
-      document.getElementById("filter-row").querySelectorAll("button").forEach(function(button) {
+      document.getElementById("category-row").querySelectorAll("[data-category]").forEach(function(button) {
         button.addEventListener("click", function() {
-          activeFilter = button.dataset.filter;
+          activeCategory = button.dataset.category;
+          activeRarity = "همه";
+          renderCategories();
           renderFilters();
           renderFruits();
         });
       });
     }
 
-    function getVisibleFruits() {
-      const query = document.getElementById("search-input").value.trim();
-      const order = document.getElementById("sort-select").value;
-      let visible = fruits.filter(function(fruit) {
-        const matchesName = !query || fruit.name.includes(query);
-        const matchesFilter = activeFilter === "همه" || fruit.rarity === activeFilter;
-        return matchesName && matchesFilter;
+    function renderFilters() {
+      const filterRow = document.getElementById("filter-row");
+      filterRow.hidden = activeCategory !== "fruit";
+      if (filterRow.hidden) return;
+      filterRow.innerHTML = filters.map(function(filter) {
+        const active = filter === activeRarity ? " active" : "";
+        return '<button class="filter-chip' + active + '" type="button" data-filter="' + filter + '" aria-pressed="' + (filter === activeRarity) + '">' + filter + '</button>';
+      }).join("");
+      filterRow.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() {
+          activeRarity = button.dataset.filter;
+          renderFilters();
+          renderFruits();
+        });
       });
-      if (order === "value-desc") visible.sort(function(a,b) { return b.value - a.value; });
-      if (order === "value-asc") visible.sort(function(a,b) { return a.value - b.value; });
-      if (order === "demand-desc") visible.sort(function(a,b) { return b.demand - a.demand || b.value - a.value; });
+    }
+
+    function getVisibleItems() {
+      const query = document.getElementById("search-input").value.trim().toLocaleLowerCase();
+      const order = document.getElementById("sort-select").value;
+      let visible = allItems.filter(function(item) {
+        const matchesName = !query || (item.name + " " + (item.nameEn || "")).toLocaleLowerCase().includes(query);
+        const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+        const matchesRarity = activeRarity === "همه" || (item.category === "fruit" && item.rarity === activeRarity);
+        return matchesName && matchesCategory && matchesRarity;
+      });
+      const numberValue = function(item) { return Number.isFinite(item.value) ? item.value : -1; };
+      if (order === "value-desc") visible.sort(function(a,b) { return numberValue(b) - numberValue(a); });
+      if (order === "value-asc") visible.sort(function(a,b) {
+        if (!Number.isFinite(a.value)) return 1;
+        if (!Number.isFinite(b.value)) return -1;
+        return a.value - b.value;
+      });
+      if (order === "demand-desc") visible.sort(function(a,b) { return b.demand - a.demand || numberValue(b) - numberValue(a); });
       if (order === "name-asc") visible.sort(function(a,b) { return a.name.localeCompare(b.name, "fa"); });
       return visible;
     }
 
     function renderFruits() {
-      const visible = getVisibleFruits();
+      const visible = getVisibleItems();
       const grid = document.getElementById("fruit-grid");
-      document.getElementById("result-count").textContent = numberFa.format(visible.length) + " میوه";
+      document.getElementById("result-count").textContent = numberFa.format(visible.length) + " آیتم";
       if (!visible.length) {
-        grid.innerHTML = '<div class="empty-state">میوه‌ای با این نام پیدا نشد. نام دیگری را جست‌وجو کن.</div>';
+        grid.innerHTML = '<div class="empty-state">موردی با این نام پیدا نشد. نام دیگری را جست‌وجو کن.</div>';
         return;
       }
-      grid.innerHTML = visible.map(function(fruit) {
-        return '<article class="fruit-card" style="--fruit-bg:' + fruit.color + ';--rarity:' + (rarityColors[fruit.rarity] || "#aaa") + '">' +
-          '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + fruitImageMarkup(fruit, "fruit-card-art") + '</span><div><h3 class="fruit-name">' + fruit.name + '</h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + fruit.rarity + '</span></div></div>' +
-          '<div class="card-value-row"><div><strong class="card-value">' + compactValue(fruit.value) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(fruit.demand) + ' از ۱۰</span><span class="demand-track"><i style="width:' + (fruit.demand * 10) + '%"></i></span></div></div>' +
-          '<div class="card-bottom"><span class="fruit-type">' + fruit.type + '</span><button class="calc-add" type="button" data-add-fruit="' + fruit.id + '">رفتن به محاسبه‌گر ←</button></div></article>';
+      grid.innerHTML = visible.map(function(item) {
+        const rarity = item.category === "fruit" ? item.rarity : item.categoryFa;
+        const type = item.type;
+        const rarityColor = item.category === "fruit" ? (rarityColors[item.rarity] || "#aaa") : (item.category === "limited" ? "#bb78dc" : "#438fe0");
+        return '<article class="fruit-card" style="--fruit-bg:' + item.color + ';--rarity:' + rarityColor + '">' +
+          '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + itemImageMarkup(item, "fruit-card-art") + '</span><div><h3 class="fruit-name">' + item.name + '</h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + rarity + '</span></div></div>' +
+          '<div class="card-value-row"><div><strong class="card-value">' + displayValue(item) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(item.demand) + ' از ۱۰</span><span class="demand-track"><i style="width:' + (item.demand * 10) + '%"></i></span></div></div>' +
+          '<div class="card-bottom"><span class="fruit-type">' + type + '</span>' +
+          (Number.isFinite(item.value) ? '<button class="calc-add" type="button" data-add-item="' + item.id + '">رفتن به محاسبه‌گر ←</button>' : '<span class="fruit-type">' + (item.agreement ? "قیمت توافقی" : "بدون برآورد") + '</span>') +
+          '</div></article>';
       }).join("");
       bindFruitImageFallbacks(grid);
-      grid.querySelectorAll("[data-add-fruit]").forEach(function(button) {
+      grid.querySelectorAll("[data-add-item]").forEach(function(button) {
         button.addEventListener("click", function() {
-          document.getElementById("fruit-select").value = button.dataset.addFruit;
+          document.getElementById("fruit-select").value = button.dataset.addItem;
           document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
         });
       });
@@ -771,26 +881,30 @@
 
     function renderFruitSelect() {
       const select = document.getElementById("fruit-select");
-      const ordered = fruits.slice().sort(function(a,b) { return a.name.localeCompare(b.name, "fa"); });
-      select.innerHTML = '<option value="">یک میوه انتخاب کن…</option>' + ordered.map(function(fruit) {
-        return '<option value="' + fruit.id + '">' + fruit.name + ' · ' + compactValue(fruit.value) + '</option>';
+      const ordered = allItems.filter(function(item) { return Number.isFinite(item.value); })
+        .sort(function(a,b) { return a.name.localeCompare(b.name, "fa"); });
+      select.innerHTML = '<option value="">یک آیتم انتخاب کن…</option>' + ordered.map(function(item) {
+        return '<option value="' + item.id + '">' + item.name + ' · ' + compactValue(item.value) + '</option>';
       }).join("");
     }
 
     function sumOffer(offer) {
-      return offer.reduce(function(total, id) { return total + fruitById(id).value; }, 0);
+      return offer.reduce(function(total, id) {
+        const item = itemById(id);
+        return total + (item && Number.isFinite(item.value) ? item.value : 0);
+      }, 0);
     }
     function renderOffer(side, offer) {
       const list = document.getElementById(side + "-items");
       const total = sumOffer(offer);
       document.getElementById(side + "-total").textContent = "جمع: " + compactValue(total);
       if (!offer.length) {
-        list.innerHTML = '<div class="trade-empty">هنوز میوه‌ای اضافه نشده.</div>';
+        list.innerHTML = '<div class="trade-empty">هنوز آیتمی اضافه نشده.</div>';
         return;
       }
       list.innerHTML = offer.map(function(id, index) {
-        const fruit = fruitById(id);
-        return '<div class="trade-item"><span class="trade-art" aria-hidden="true">' + fruitImageMarkup(fruit, "trade-item-art") + '</span><span>' + fruit.name + '</span><strong>' + compactValue(fruit.value) + '</strong><button class="remove-item" type="button" data-remove-side="' + side + '" data-remove-index="' + index + '" aria-label="حذف ' + fruit.name + '">×</button></div>';
+        const item = itemById(id);
+        return '<div class="trade-item"><span class="trade-art" aria-hidden="true">' + itemImageMarkup(item, "trade-item-art") + '</span><span>' + item.name + '</span><strong>' + compactValue(item.value) + '</strong><button class="remove-item" type="button" data-remove-side="' + side + '" data-remove-index="' + index + '" aria-label="حذف ' + item.name + '">×</button></div>';
       }).join("");
       bindFruitImageFallbacks(list);
       list.querySelectorAll("[data-remove-side]").forEach(function(button) {
@@ -810,7 +924,7 @@
       const explanation = document.getElementById("calc-explanation");
       status.className = "result-status neutral";
       if (!myOffer.length || !theirOffer.length) {
-        explanation.textContent = "برای شروع، یک میوه به هر طرف اضافه کن.";
+        explanation.textContent = "برای شروع، یک آیتم به هر طرف اضافه کن.";
         status.textContent = "منتظر پیشنهادها";
         return;
       }
@@ -833,7 +947,7 @@
 
     function addSelected(side) {
       const id = document.getElementById("fruit-select").value;
-      if (!id) {
+      if (!id || !Number.isFinite(itemById(id).value)) {
         document.getElementById("fruit-select").focus();
         return;
       }
@@ -843,6 +957,7 @@
 
     renderHeroFruitImages();
     renderFeatured();
+    renderCategories();
     renderFilters();
     renderFruits();
     renderFruitSelect();
