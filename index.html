@@ -288,6 +288,48 @@
     .reference-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
     .reference-arrow { color: #b9aaff; font-size: 16px; }
     .reference-note { margin: 11px 2px 0; color: #8793b2; font-size: 10px; }
+    .value-library { margin: 0 0 46px; }
+    .library-shell {
+      padding: 22px;
+      border: 1px solid rgba(174,164,255,.17);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(24,31,54,.98), rgba(15,21,39,.98));
+      box-shadow: 0 18px 50px rgba(0,0,0,.2);
+    }
+    .library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .library-search { flex: 1; min-width: 180px; }
+    .library-search input { width: 100%; height: 42px; padding: 0 14px; border: 1px solid rgba(197,205,240,.13); border-radius: 12px; outline: none; color: var(--text); background: rgba(7,11,25,.36); font-size: 11px; }
+    .library-search input:focus, .library-form input:focus, .library-form select:focus { border-color: rgba(160,140,255,.78); box-shadow: 0 0 0 3px rgba(142,118,255,.12); }
+    .library-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { min-height: 34px; padding: 0 11px; border: 1px solid rgba(197,205,240,.12); border-radius: 999px; color: #b6bfd9; background: rgba(255,255,255,.025); cursor: pointer; font-size: 9px; font-weight: 800; }
+    .filter-chip[aria-pressed="true"] { border-color: rgba(166,146,255,.48); color: #f5f2ff; background: rgba(142,118,255,.17); }
+    .library-form { display: grid; grid-template-columns: minmax(130px,1.2fr) minmax(130px,.8fr) minmax(125px,.7fr) auto auto; align-items: end; gap: 9px; margin-bottom: 17px; padding: 14px; border: 1px solid rgba(197,205,240,.09); border-radius: 15px; background: rgba(255,255,255,.025); }
+    .form-field { display: grid; gap: 5px; color: #aeb8d2; font-size: 9px; font-weight: 700; }
+    .library-form input, .library-form select { width: 100%; height: 39px; padding: 0 10px; border: 1px solid rgba(197,205,240,.12); border-radius: 10px; outline: none; color: #f5f6ff; background: #11172a; font: inherit; font-size: 10px; }
+    #value-amount-input { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+    .library-form input::placeholder { color: #7984a4; }
+    .library-form select option { color: #f5f6ff; background: #11172a; }
+    .library-submit { min-height: 39px; padding: 0 13px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(110deg,#8062f5,#6950dd); cursor: pointer; font: inherit; font-size: 10px; font-weight: 900; }
+    .library-cancel { min-height: 39px; padding: 0 11px; border: 1px solid rgba(197,205,240,.12); border-radius: 10px; color: #c3cbe2; background: transparent; cursor: pointer; font: inherit; font-size: 9px; }
+    .library-status { display: flex; justify-content: space-between; gap: 10px; margin: 0 2px 10px; color: #929db9; font-size: 9px; }
+    .library-count { color: #cfc5ff; font-weight: 900; }
+    .value-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .value-card { min-width: 0; padding: 13px; border: 1px solid rgba(197,205,240,.1); border-radius: 15px; background: linear-gradient(145deg,rgba(30,37,66,.92),rgba(18,24,43,.94)); transition: transform .18s ease,border-color .18s ease; }
+    .value-card:hover { transform: translateY(-2px); border-color: rgba(171,156,255,.34); }
+    .value-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .value-card-controls { display: inline-flex; align-items: center; gap: 4px; }
+    .value-category { padding: 4px 8px; border: 1px solid rgba(171,156,255,.16); border-radius: 999px; color: #c9beff; background: rgba(142,118,255,.08); font-size: 8px; font-weight: 800; }
+    .value-remove, .value-edit { width: 27px; height: 27px; border: 1px solid transparent; border-radius: 8px; color: #8f9ab6; background: transparent; cursor: pointer; font-size: 12px; }
+    .value-edit:hover { color: #d3c9ff; border-color: rgba(171,156,255,.18); background: rgba(142,118,255,.08); }
+    .value-remove:hover { color: #ffabab; border-color: rgba(255,156,156,.18); background: rgba(255,110,110,.07); }
+    .value-name { overflow: hidden; margin: 9px 0 2px; color: #f4f3ff; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+    .value-amount { color: #a8f0dd; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .value-amount small { margin-inline-start: 4px; color: #97a4c3; font-size: 9px; font-weight: 500; }
+    .value-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
+    .value-action { min-height: 32px; border: 1px solid rgba(197,205,240,.1); border-radius: 9px; color: #d6d9eb; background: rgba(255,255,255,.035); cursor: pointer; font: inherit; font-size: 9px; font-weight: 800; }
+    .value-action:hover { border-color: rgba(171,156,255,.35); background: rgba(142,118,255,.1); }
+    .library-empty { grid-column: 1/-1; padding: 22px 16px; border: 1px dashed rgba(188,198,233,.16); border-radius: 13px; color: #a4aec9; text-align: center; font-size: 10px; }
+    .library-note { margin: 12px 2px 0; color: #8894b2; font-size: 9px; }
     .footer { display: flex; justify-content: space-between; gap: 15px; padding: 18px 0 24px; border-top: 1px solid rgba(198,205,239,.09); color: #7884a2; font-size: 9px; }
     .footer a { color: #a9b5d2; text-decoration: none; }
     .toast {
@@ -315,7 +357,7 @@
       .page { width: min(100% - 26px, 620px); }
       .site-header { min-height: 75px; }
       .header-nav { gap: 14px; font-size: 11px; }
-      .header-nav a:first-child { display: none; }
+      .header-nav a:nth-child(2) { display: none; }
       .hero { grid-template-columns: 1fr; gap: 5px; min-height: auto; margin-top: 18px; padding: 30px 26px 20px; border-radius: 22px; }
       .hero-copy > p:not(.eyebrow) { font-size: 12px; }
       .hero-visual { min-height: 160px; }
@@ -327,6 +369,10 @@
       .result-card { grid-template-columns: 1fr; }
       .reference-grid { grid-template-columns: 1fr; gap: 8px; }
       .reference-card { min-height: 74px; }
+      .value-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .library-form { grid-template-columns: 1fr 1fr; }
+      .library-form .form-name { grid-column: 1/-1; }
+      .library-toolbar { align-items: stretch; flex-direction: column; }
     }
     @media (max-width: 460px) {
       .page { width: calc(100% - 20px); }
@@ -339,6 +385,11 @@
       .hero-actions { display: grid; grid-template-columns: 1fr; }
       .button { width: 100%; }
       .calculator-card { padding: 12px; border-radius: 17px; }
+      .library-shell { padding: 13px; border-radius: 17px; }
+      .library-form { grid-template-columns: 1fr; padding: 11px; }
+      .library-form .form-name { grid-column: auto; }
+      .value-cards { grid-template-columns: 1fr; }
+      .library-status { flex-direction: column; }
       .calculator-top { align-items: flex-start; flex-direction: column; }
       .trade-side { padding: 13px 10px; }
       .entry-head { display: none; }
@@ -364,7 +415,7 @@
         <span class="brand-copy"><strong>معامله‌یار</strong><small>دستیار فارسی Blox Fruits</small></span>
       </a>
       <nav class="header-nav" aria-label="پیوندهای اصلی">
-        <a href="#references">فهرست‌ها</a>
+        <a href="#values">ارزش‌های من</a>
         <a href="#calculator">محاسبه‌گر</a>
         <a class="header-link" href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">فهرست ارزش‌ها <span aria-hidden="true">↗</span></a>
       </nav>
@@ -420,6 +471,38 @@
           </a>
         </div>
         <p class="reference-note">این سایت ارزش‌ها را خودکار دریافت نمی‌کند؛ هر عدد را در منبع بررسی و اینجا دستی وارد کن.</p>
+      </section>
+
+      <section class="value-library" id="values" aria-labelledby="values-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">فهرست شخصی تو</p>
+            <h2 id="values-title">ارزش‌ها را اینجا ببین و ذخیره کن</h2>
+            <p class="section-help">عددها را از مرجع بررسی کن و ارزش‌های خودت را اضافه کن تا همیشه در این صفحه نمایش داده شوند.</p>
+          </div>
+          <span class="local-badge"><i aria-hidden="true"></i> ذخیره روی همین دستگاه</span>
+        </div>
+        <div class="library-shell">
+          <div class="library-toolbar">
+            <label class="library-search"><span class="sr-only">جست‌وجو در ارزش‌های ذخیره‌شده</span><input id="value-search" type="search" placeholder="جست‌وجوی میوه یا آیتم…" autocomplete="off"></label>
+            <div class="library-filters" role="group" aria-label="فیلتر دستهٔ آیتم">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">همه</button>
+              <button class="filter-chip" type="button" data-filter="fruit" aria-pressed="false">میوه‌ها</button>
+              <button class="filter-chip" type="button" data-filter="limited" aria-pressed="false">محدود</button>
+              <button class="filter-chip" type="button" data-filter="gamepass" aria-pressed="false">گیم‌پس</button>
+            </div>
+          </div>
+          <form class="library-form" id="value-form">
+            <label class="form-field form-name">نام آیتم<input id="value-name" type="text" maxlength="80" placeholder="مثلاً نام میوه…" required></label>
+            <label class="form-field">دسته<select id="value-category"><option value="fruit">میوه</option><option value="limited">آیتم محدود</option><option value="gamepass">گیم‌پس</option></select></label>
+            <label class="form-field">ارزش به میلیون<input id="value-amount-input" type="text" inputmode="decimal" placeholder="مثلاً 2400 یا 2.4B" required></label>
+            <button class="library-submit" id="value-submit" type="submit">＋ ذخیرهٔ ارزش</button>
+            <button class="library-cancel" id="value-cancel" type="button" hidden>لغو ویرایش</button>
+          </form>
+          <div class="library-status"><span id="library-message">هنوز ارزشی ذخیره نشده؛ اولین موردت را اضافه کن.</span><span class="library-count" id="value-count">۰ آیتم</span></div>
+          <div class="value-cards" id="value-cards" aria-live="polite"></div>
+          <p class="library-note">این فهرست شخصی است و فقط در مرورگر همین دستگاه ذخیره می‌شود؛ ارزش‌هایش از سایت دیگری دریافت نمی‌شوند.</p>
+        </div>
       </section>
 
       <section class="calculator" id="calculator" aria-labelledby="calculator-title">
@@ -499,9 +582,13 @@
     (function () {
       "use strict";
       const STORAGE_KEY = "moamelayar-custom-trades-v1";
+      const VALUE_KEY = "moamelayar-custom-values-v1";
       const sides = ["mine", "theirs"];
       const numberFa = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
       let state = { mine: [], theirs: [] };
+      let valueLibrary = [];
+      let activeFilter = "all";
+      let editingValueId = null;
       let toastTimer = null;
 
       function parseLocalizedNumber(value) {
@@ -563,6 +650,118 @@
         return { mine: [], theirs: [] };
       }
 
+      function cleanValueItem(item) {
+        const safeItem = item && typeof item === "object" ? item : {};
+        const category = ["fruit", "limited", "gamepass"].includes(safeItem.category) ? safeItem.category : "fruit";
+        return {
+          id: typeof safeItem.id === "string" ? safeItem.id.slice(0, 80) : makeId(),
+          name: typeof safeItem.name === "string" ? safeItem.name.trim().slice(0, 80) : "",
+          category: category,
+          value: Math.max(0, parseValueInMillions(safeItem.value))
+        };
+      }
+
+      function readValueLibrary() {
+        try {
+          const saved = window.localStorage.getItem(VALUE_KEY);
+          const parsed = saved ? JSON.parse(saved) : [];
+          return Array.isArray(parsed) ? parsed.slice(0, 100).map(cleanValueItem).filter(function (item) { return item.name && item.value > 0; }) : [];
+        } catch (error) { return []; }
+      }
+
+      function saveValueLibrary() {
+        try { window.localStorage.setItem(VALUE_KEY, JSON.stringify(valueLibrary)); } catch (error) { notify("ذخیره در مرورگر در دسترس نیست."); }
+      }
+
+      function categoryName(category) {
+        return category === "limited" ? "آیتم محدود" : category === "gamepass" ? "گیم‌پس" : "میوه";
+      }
+
+      function renderValueLibrary() {
+        const cards = document.getElementById("value-cards");
+        const search = document.getElementById("value-search").value.trim().toLocaleLowerCase();
+        const visible = valueLibrary.filter(function (item) {
+          return (activeFilter === "all" || item.category === activeFilter) && (!search || item.name.toLocaleLowerCase().includes(search));
+        });
+        document.getElementById("value-count").textContent = numberFa.format(valueLibrary.length) + " آیتم";
+        document.getElementById("library-message").textContent = valueLibrary.length ? "ارزش‌های ذخیره‌شدهٔ تو؛ برای پیشنهاد معامله از دکمه‌ها استفاده کن." : "هنوز ارزشی ذخیره نشده؛ اولین موردت را اضافه کن.";
+        cards.replaceChildren();
+        if (!visible.length) {
+          const empty = document.createElement("div");
+          empty.className = "library-empty";
+          empty.textContent = valueLibrary.length ? "موردی با این جست‌وجو پیدا نشد." : "عددها را دستی وارد کن تا فهرست شخصی‌ات اینجا نمایش داده شود.";
+          cards.appendChild(empty);
+          return;
+        }
+        visible.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className = "value-card";
+          const top = document.createElement("div");
+          top.className = "value-card-top";
+          const category = document.createElement("span");
+          category.className = "value-category";
+          category.textContent = categoryName(item.category);
+          const remove = document.createElement("button");
+          remove.className = "value-remove";
+          remove.type = "button";
+          remove.textContent = "×";
+          remove.setAttribute("aria-label", "حذف ارزش " + item.name);
+          remove.addEventListener("click", function () {
+            valueLibrary = valueLibrary.filter(function (saved) { return saved.id !== item.id; });
+            if (editingValueId === item.id) resetValueForm();
+            saveValueLibrary();
+            renderValueLibrary();
+            notify("ارزش از فهرست شخصی حذف شد.");
+          });
+          const edit = document.createElement("button");
+          edit.className = "value-edit";
+          edit.type = "button";
+          edit.textContent = "✎";
+          edit.setAttribute("aria-label", "ویرایش ارزش " + item.name);
+          edit.addEventListener("click", function () {
+            editingValueId = item.id;
+            document.getElementById("value-name").value = item.name;
+            document.getElementById("value-category").value = item.category;
+            document.getElementById("value-amount-input").value = numberFa.format(item.value);
+            document.getElementById("value-submit").textContent = "ذخیرهٔ تغییرات";
+            document.getElementById("value-cancel").hidden = false;
+            document.getElementById("value-form").scrollIntoView({ behavior: "smooth", block: "center" });
+            document.getElementById("value-name").focus();
+          });
+          const controls = document.createElement("span");
+          controls.className = "value-card-controls";
+          controls.append(edit, remove);
+          top.append(category, controls);
+          const name = document.createElement("h3");
+          name.className = "value-name";
+          name.textContent = item.name;
+          const amount = document.createElement("div");
+          amount.className = "value-amount";
+          amount.textContent = formatTotal(item.value);
+          const unit = document.createElement("small");
+          unit.textContent = "ارزش واردشده";
+          amount.appendChild(unit);
+          const actions = document.createElement("div");
+          actions.className = "value-actions";
+          [["mine", "＋ دادن"], ["theirs", "＋ گرفتن"]].forEach(function (action) {
+            const button = document.createElement("button");
+            button.className = "value-action";
+            button.type = "button";
+            button.textContent = action[1];
+            button.addEventListener("click", function () {
+              if (state[action[0]].length >= 40) { notify("برای هر طرف حداکثر ۴۰ آیتم می‌توانی وارد کنی."); return; }
+              state[action[0]].push({ id: makeId(), name: item.name, value: item.value, quantity: 1 });
+              renderAll();
+              saveState();
+              notify("آیتم به پیشنهاد معامله اضافه شد.");
+            });
+            actions.appendChild(button);
+          });
+          card.append(top, name, amount, actions);
+          cards.appendChild(card);
+        });
+      }
+
       function notify(message) {
         const toast = document.getElementById("toast");
         toast.textContent = message;
@@ -579,6 +778,13 @@
         if (!Number.isFinite(valueInMillions) || valueInMillions <= 0) return "۰";
         if (valueInMillions >= 1000) return numberFa.format(valueInMillions / 1000) + " میلیارد";
         return numberFa.format(valueInMillions) + " میلیون";
+      }
+
+      function resetValueForm() {
+        editingValueId = null;
+        document.getElementById("value-form").reset();
+        document.getElementById("value-submit").textContent = "＋ ذخیرهٔ ارزش";
+        document.getElementById("value-cancel").hidden = true;
       }
 
       function sideTotal(side) {
@@ -747,8 +953,36 @@
         }
       });
 
+      document.getElementById("value-search").addEventListener("input", renderValueLibrary);
+      document.querySelectorAll(".filter-chip").forEach(function (button) {
+        button.addEventListener("click", function () {
+          activeFilter = button.dataset.filter;
+          document.querySelectorAll(".filter-chip").forEach(function (chip) { chip.setAttribute("aria-pressed", String(chip === button)); });
+          renderValueLibrary();
+        });
+      });
+      document.getElementById("value-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("value-name").value.trim();
+        const category = document.getElementById("value-category").value;
+        const value = parseValueInMillions(document.getElementById("value-amount-input").value);
+        if (!name || !Number.isFinite(value) || value <= 0) { notify("نام و یک ارزش بزرگ‌تر از صفر وارد کن."); return; }
+        if (!editingValueId && valueLibrary.length >= 100) { notify("فهرست شخصی تا ۱۰۰ آیتم را نگه می‌دارد."); return; }
+        const nextItem = { id: editingValueId || makeId(), name: name.slice(0, 80), category: category, value: value };
+        if (editingValueId) valueLibrary = valueLibrary.map(function (item) { return item.id === editingValueId ? nextItem : item; });
+        else valueLibrary.push(nextItem);
+        saveValueLibrary();
+        renderValueLibrary();
+        const wasEditing = Boolean(editingValueId);
+        resetValueForm();
+        notify(wasEditing ? "تغییرات ارزش ذخیره شد." : "ارزش در فهرست شخصی ذخیره شد.");
+      });
+      document.getElementById("value-cancel").addEventListener("click", resetValueForm);
+
       state = readState();
       renderAll();
+      valueLibrary = readValueLibrary();
+      renderValueLibrary();
     })();
   </script>
 </body>
