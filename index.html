@@ -294,6 +294,14 @@
     .detail-rank button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--white); font-size: 17px; }
     .detail-rank .detail-favorite-button { border-radius: 11px; color: var(--muted); font-size: 16px; }
     .detail-rank .detail-favorite-button[aria-pressed="true"] { border-color: #f0dcaa; color: #b47d00; background: #fff7df; }
+    .detail-rank .detail-share-button { border-radius: 11px; color: var(--purple); font-size: 16px; }
+    .detail-share-result { display: grid; gap: 7px; margin-top: 9px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--white); }
+    .detail-share-result[hidden] { display: none; }
+    .detail-share-status { color: var(--muted); font-size: 10px; }
+    .detail-share-field { display: flex; align-items: center; gap: 7px; }
+    .detail-share-field label { flex: 0 0 auto; color: var(--muted); font-size: 10px; }
+    .detail-share-url { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 9px; padding: 8px 9px; color: var(--ink); background: var(--white); direction: ltr; text-align: left; font-size: 10px; }
+    .detail-copy-again { flex: 0 0 auto; border: 0; border-radius: 9px; padding: 8px 10px; color: #171a34; background: #aa9aff; font-size: 10px; font-weight: 800; }
     .detail-price-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 17px; background: rgba(124,98,255,.045); }
     .detail-form-switch { display: inline-flex; gap: 3px; margin-bottom: 7px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
     .detail-form-switch[hidden] { display: none; }
@@ -727,7 +735,7 @@
             <h2 class="detail-name" id="detail-name"></h2>
           </div>
         </div>
-        <div class="detail-rank"><button id="detail-prev" type="button" aria-label="آیتم قبلی">‹</button><span id="detail-rank-label"></span><button id="detail-next" type="button" aria-label="آیتم بعدی">›</button><button class="detail-favorite-button" id="detail-favorite-button" type="button" aria-pressed="false" aria-label="افزودن به علاقه‌مندی‌ها">☆</button></div>
+        <div class="detail-rank"><button id="detail-prev" type="button" aria-label="آیتم قبلی">‹</button><span id="detail-rank-label"></span><button id="detail-next" type="button" aria-label="آیتم بعدی">›</button><button class="detail-favorite-button" id="detail-favorite-button" type="button" aria-pressed="false" aria-label="افزودن به علاقه‌مندی‌ها">☆</button><button class="detail-share-button" id="detail-share-button" type="button" aria-label="ساخت پیوند قابل‌ارسال برای این آیتم" title="اشتراک‌گذاری پیوند">↗</button></div>
       </div>
       <div class="detail-price-row">
         <div class="detail-price-copy">
@@ -735,6 +743,10 @@
           <span class="detail-price-label" id="detail-price-label"></span><strong class="detail-price" id="detail-price"></strong><span class="detail-price-range" id="detail-range"></span>
         </div>
         <button class="detail-calc-button" id="detail-calc" type="button">رفتن به محاسبه‌گر ←</button>
+      </div>
+      <div class="detail-share-result" id="detail-share-result" hidden>
+        <span class="detail-share-status" id="detail-share-status" role="status" aria-live="polite"></span>
+        <div class="detail-share-field"><label for="detail-share-url">پیوند آمادهٔ فرستادن</label><input class="detail-share-url" id="detail-share-url" type="text" readonly><button class="detail-copy-again" id="detail-copy-again" type="button">کپی دوباره</button></div>
       </div>
       <div class="detail-tabs" role="tablist" aria-label="نمای جزئیات آیتم">
         <button class="detail-tab" id="detail-tab-overview" role="tab" aria-selected="true" aria-controls="detail-panel" data-detail-tab="overview" type="button">نمای کلی</button>
@@ -1382,6 +1394,29 @@
       if (!dialog.open) dialog.showModal();
     }
 
+    function shareItemLink(item) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("v");
+      url.searchParams.set("item", item.id);
+      if (item.id === "east-dragon" && activeDetailForm === "permanent") url.searchParams.set("form", "permanent");
+      else url.searchParams.delete("form");
+      url.hash = "values";
+      return url.toString();
+    }
+
+    async function copyShareLink() {
+      const urlField = document.getElementById("detail-share-url");
+      const status = document.getElementById("detail-share-status");
+      try {
+        await navigator.clipboard.writeText(urlField.value);
+        status.textContent = "پیوند کپی شد؛ حالا می‌توانی آن را برای دوستت بفرستی.";
+      } catch (error) {
+        status.textContent = "برای فرستادن، پیوند داخل کادر را انتخاب و کپی کن.";
+        urlField.focus();
+        urlField.select();
+      }
+    }
+
     function renderFruitSelect() {
       const select = document.getElementById("fruit-select");
       const ordered = allItems.filter(function(item) { return Number.isFinite(item.value); })
@@ -1528,6 +1563,16 @@
     document.getElementById("detail-favorite-button").addEventListener("click", function() {
       if (activeDetailItem) toggleFavorite(activeDetailItem.id);
     });
+    document.getElementById("detail-share-button").addEventListener("click", async function() {
+      if (!activeDetailItem) return;
+      const result = document.getElementById("detail-share-result");
+      document.getElementById("detail-share-url").value = shareItemLink(activeDetailItem);
+      result.hidden = false;
+      document.getElementById("detail-share-status").textContent = "در حال آماده‌کردن پیوند…";
+      await copyShareLink();
+    });
+    document.getElementById("detail-copy-again").addEventListener("click", copyShareLink);
+    document.getElementById("detail-share-url").addEventListener("focus", function() { this.select(); });
     document.querySelectorAll("[data-detail-form]").forEach(function(button) {
       button.addEventListener("click", function() {
         activeDetailForm = button.dataset.detailForm;
@@ -1555,6 +1600,16 @@
       detailDialog.close();
       document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
     });
+    const sharedParams = new URLSearchParams(window.location.search);
+    const sharedItemId = sharedParams.get("item");
+    if (sharedItemId && itemById(sharedItemId)) {
+      openItemDetails(sharedItemId);
+      if (sharedItemId === "east-dragon" && sharedParams.get("form") === "permanent") {
+        activeDetailForm = "permanent";
+        renderDetailPrice();
+        renderItemDetails("overview");
+      }
+    }
   </script>
 </body>
 </html>
