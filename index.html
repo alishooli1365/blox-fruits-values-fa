@@ -255,6 +255,18 @@
     .result-status { color: #c8f7d8; font-weight: 900; }
     .result-status.loss { color: #ffb4bd; }
     .result-status.neutral { color: #d5d0ff; }
+    .calc-share-bar { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 28px; border-top: 1px solid rgba(255,255,255,.08); }
+    .calc-share-copy strong, .calc-share-copy span { display: block; }
+    .calc-share-copy strong { color: #f2f0ff; font-size: 11px; }
+    .calc-share-copy span { margin-top: 2px; color: #aab3ce; font-size: 10px; }
+    .calc-share-button, .calc-copy-again { flex: 0 0 auto; border: 0; border-radius: 10px; padding: 10px 13px; color: #171a34; background: #b9edcc; font-size: 10px; font-weight: 900; }
+    .calc-share-button:disabled { cursor: not-allowed; opacity: .48; }
+    .calc-share-result { display: grid; gap: 7px; padding: 0 28px 16px; }
+    .calc-share-result[hidden] { display: none; }
+    .calc-share-status { color: #c5cbe0; font-size: 10px; }
+    .calc-share-field { display: flex; align-items: center; gap: 8px; }
+    .calc-share-field label { flex: 0 0 auto; color: #aab3ce; font-size: 10px; }
+    .calc-share-url { min-width: 0; flex: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; padding: 9px 10px; color: #f2f0ff; background: rgba(8,13,31,.5); direction: ltr; text-align: left; font-size: 10px; }
 
     .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .guide-card { padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: white; }
@@ -438,6 +450,12 @@
       .trade-side { min-height: 130px; padding: 13px; }
       .calc-result { align-items: start; flex-direction: column; gap: 4px; padding: 13px 18px; }
       .calc-threshold-note { padding: 0 18px 15px; }
+      .calc-share-bar { align-items: stretch; flex-direction: column; gap: 9px; padding: 13px 16px; }
+      .calc-share-button { width: 100%; }
+      .calc-share-result { padding: 0 16px 14px; }
+      .calc-share-field { align-items: stretch; flex-wrap: wrap; }
+      .calc-share-field label { width: 100%; }
+      .calc-copy-again { width: 100%; }
       .guide-grid { grid-template-columns: 1fr; gap: 9px; }
       .guide-card { padding: 15px; }
       footer { margin-top: 55px; }
@@ -679,6 +697,14 @@
         <div class="calc-result">
           <span id="calc-explanation">برای شروع، یک آیتم به هر طرف اضافه کن.</span>
           <span class="result-status neutral" id="calc-status">منتظر پیشنهادها</span>
+        </div>
+        <div class="calc-share-bar">
+          <div class="calc-share-copy"><strong>این مقایسه را بفرست</strong><span>لینک، آیتم‌های هر دو طرف را برای دوستت باز می‌کند.</span></div>
+          <button class="calc-share-button" id="share-trade-button" type="button" disabled>↗ کپی پیوند معامله</button>
+        </div>
+        <div class="calc-share-result" id="calc-share-result" hidden>
+          <span class="calc-share-status" id="calc-share-status" role="status" aria-live="polite"></span>
+          <div class="calc-share-field"><label for="calc-share-url">پیوند آمادهٔ فرستادن</label><input class="calc-share-url" id="calc-share-url" type="text" readonly><button class="calc-copy-again" id="calc-copy-again" type="button">کپی دوباره</button></div>
         </div>
         <div class="calc-threshold-note">این ابزار اختلاف تا ۱۰٪ را نزدیک در نظر می‌گیرد؛ نتیجهٔ نهایی به توافق بازیکن‌ها بستگی دارد.</div>
       </div>
@@ -1469,6 +1495,13 @@
     function renderCalculator() {
       renderOffer("mine", myOffer);
       renderOffer("theirs", theirOffer);
+      const shareTradeButton = document.getElementById("share-trade-button");
+      shareTradeButton.disabled = !myOffer.length || !theirOffer.length;
+      const shareResult = document.getElementById("calc-share-result");
+      if (!shareResult.hidden) {
+        shareResult.hidden = true;
+        document.getElementById("calc-share-status").textContent = "";
+      }
       const mine = sumOffer(myOffer);
       const theirs = sumOffer(theirOffer);
       const status = document.getElementById("calc-status");
@@ -1499,6 +1532,35 @@
       }
     }
 
+    function buildTradeShareUrl() {
+      const url = new URL(window.location.href);
+      ["v","item","form","mine","theirs"].forEach(function(key) { url.searchParams.delete(key); });
+      url.searchParams.set("mine", myOffer.join(","));
+      url.searchParams.set("theirs", theirOffer.join(","));
+      url.hash = "calculator";
+      return url.toString();
+    }
+
+    async function copyTradeShareUrl() {
+      const field = document.getElementById("calc-share-url");
+      const status = document.getElementById("calc-share-status");
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "پیوند معامله کپی شد؛ آن را برای دوستت بفرست.";
+      } catch (error) {
+        status.textContent = "برای فرستادن، پیوند داخل کادر را انتخاب و کپی کن.";
+        field.focus();
+        field.select();
+      }
+    }
+
+    function parseSharedOffer(value) {
+      return (value || "").split(",").slice(0,20).filter(function(id) {
+        const item = itemById(id);
+        return item && Number.isFinite(item.value);
+      });
+    }
+
     function addSelected(side) {
       const id = document.getElementById("fruit-select").value;
       if (!id || !Number.isFinite(itemById(id).value)) {
@@ -1520,6 +1582,15 @@
     document.getElementById("sort-select").addEventListener("change", renderFruits);
     document.getElementById("add-mine").addEventListener("click", function() { addSelected("mine"); });
     document.getElementById("add-theirs").addEventListener("click", function() { addSelected("theirs"); });
+    document.getElementById("share-trade-button").addEventListener("click", async function() {
+      if (!myOffer.length || !theirOffer.length) return;
+      document.getElementById("calc-share-url").value = buildTradeShareUrl();
+      document.getElementById("calc-share-result").hidden = false;
+      document.getElementById("calc-share-status").textContent = "در حال آماده‌کردن پیوند…";
+      await copyTradeShareUrl();
+    });
+    document.getElementById("calc-copy-again").addEventListener("click", copyTradeShareUrl);
+    document.getElementById("calc-share-url").addEventListener("focus", function() { this.select(); });
     document.getElementById("sync-now").addEventListener("click", refreshLiveValues);
     const backToTop = document.getElementById("back-to-top");
     function updateBackToTop() { backToTop.hidden = window.scrollY < 500; }
@@ -1601,6 +1672,11 @@
       document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
     });
     const sharedParams = new URLSearchParams(window.location.search);
+    if (sharedParams.has("mine") || sharedParams.has("theirs")) {
+      myOffer = parseSharedOffer(sharedParams.get("mine"));
+      theirOffer = parseSharedOffer(sharedParams.get("theirs"));
+      renderCalculator();
+    }
     const sharedItemId = sharedParams.get("item");
     if (sharedItemId && itemById(sharedItemId)) {
       openItemDetails(sharedItemId);
