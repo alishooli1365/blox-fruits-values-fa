@@ -174,6 +174,9 @@
     .category-chip.active small { color: #d9d4ff; }
     .filter-chip:hover { border-color: #cfc8ff; color: #6556d8; }
     .filter-chip.active { color: white; border-color: var(--navy); background: var(--navy); }
+    .favorite-filter { display: inline-flex; align-items: center; gap: 7px; }
+    .favorite-filter small { color: #9299ab; font-size: 9px; }
+    .favorite-filter.active small { color: #d9d4ff; }
     .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; color: #77819a; background: #fafbfe; border-top: 1px solid #f0f1f6; border-bottom: 1px solid #f0f1f6; font-size: 11px; }
     .data-mark { display: inline-flex; align-items: center; gap: 7px; }
     .data-mark:before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #e6ad46; }
@@ -186,9 +189,13 @@
     .fruit-card { position: relative; min-width: 0; padding: 15px; border: 1px solid #eff0f5; border-radius: 16px; background: white; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .fruit-card:hover { transform: translateY(-3px); border-color: #dcd6ff; box-shadow: 0 12px 25px rgba(34,43,83,.08); }
     .card-top { display: flex; align-items: center; gap: 11px; }
+    .card-top > div { flex: 1; min-width: 0; }
     .fruit-visual { flex: 0 0 auto; display: grid; place-items: center; width: 47px; height: 47px; overflow: hidden; border-radius: 15px; background: var(--fruit-bg, #f1efff); font-size: 25px; }
     .fruit-card-art { width: 43px; height: 43px; object-fit: contain; }
     .fruit-card-art-fallback { font-size: 24px; }
+    .favorite-button { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid #e9eaf2; border-radius: 10px; color: #9299ab; background: white; font-size: 18px; line-height: 1; }
+    .favorite-button:hover { border-color: #ead29a; color: #b47d00; background: #fffaf0; }
+    .favorite-button[aria-pressed="true"] { border-color: #f0dcaa; color: #b47d00; background: #fff7df; }
     .fruit-name { overflow: hidden; margin: 0; font-size: 13px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
     .fruit-name button { display: block; max-width: 100%; overflow: hidden; padding: 0; border: 0; color: inherit; background: transparent; font: inherit; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
     .fruit-name button:hover { color: var(--purple); }
@@ -285,7 +292,13 @@
     .detail-name { margin: 3px 0 0; color: var(--ink); font-size: clamp(20px,3vw,28px); line-height: 1.35; }
     .detail-rank { display: flex; align-items: center; gap: 8px; color: var(--muted); white-space: nowrap; }
     .detail-rank button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--white); font-size: 17px; }
+    .detail-rank .detail-favorite-button { border-radius: 11px; color: var(--muted); font-size: 16px; }
+    .detail-rank .detail-favorite-button[aria-pressed="true"] { border-color: #f0dcaa; color: #b47d00; background: #fff7df; }
     .detail-price-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 17px; background: rgba(124,98,255,.045); }
+    .detail-form-switch { display: inline-flex; gap: 3px; margin-bottom: 7px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+    .detail-form-switch[hidden] { display: none; }
+    .detail-form-button { min-height: 27px; border: 0; border-radius: 999px; padding: 4px 11px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 800; }
+    .detail-form-button[aria-pressed="true"] { color: #171a34; background: #aa9aff; }
     .detail-price-label { display: block; color: var(--muted); font-size: 11px; }
     .detail-price { display: inline-block; margin-inline-end: 8px; color: var(--ink); font-size: 30px; font-weight: 900; line-height: 1.3; }
     .detail-price-range { color: var(--muted); font-size: 11px; }
@@ -714,10 +727,13 @@
             <h2 class="detail-name" id="detail-name"></h2>
           </div>
         </div>
-        <div class="detail-rank"><button id="detail-prev" type="button" aria-label="آیتم قبلی">‹</button><span id="detail-rank-label"></span><button id="detail-next" type="button" aria-label="آیتم بعدی">›</button></div>
+        <div class="detail-rank"><button id="detail-prev" type="button" aria-label="آیتم قبلی">‹</button><span id="detail-rank-label"></span><button id="detail-next" type="button" aria-label="آیتم بعدی">›</button><button class="detail-favorite-button" id="detail-favorite-button" type="button" aria-pressed="false" aria-label="افزودن به علاقه‌مندی‌ها">☆</button></div>
       </div>
       <div class="detail-price-row">
-        <div><span class="detail-price-label">ارزش فعلی · Regular</span><strong class="detail-price" id="detail-price"></strong><span class="detail-price-range" id="detail-range"></span></div>
+        <div class="detail-price-copy">
+          <div class="detail-form-switch" id="detail-form-switch" role="group" aria-label="انتخاب نوع ارزش" hidden><button class="detail-form-button" type="button" data-detail-form="regular" aria-pressed="true">معمولی</button><button class="detail-form-button" type="button" data-detail-form="permanent" aria-pressed="false">دائمی</button></div>
+          <span class="detail-price-label" id="detail-price-label"></span><strong class="detail-price" id="detail-price"></strong><span class="detail-price-range" id="detail-range"></span>
+        </div>
         <button class="detail-calc-button" id="detail-calc" type="button">رفتن به محاسبه‌گر ←</button>
       </div>
       <div class="detail-tabs" role="tablist" aria-label="نمای جزئیات آیتم">
@@ -864,6 +880,13 @@
     let myOffer = [];
     let theirOffer = [];
     const numberFa = new Intl.NumberFormat("fa-IR");
+    const favoriteStorageKey = "mivehyar-favorites";
+    let showFavoritesOnly = false;
+    let favoriteIds = new Set();
+    try {
+      const storedFavorites = JSON.parse(window.localStorage.getItem(favoriteStorageKey) || "[]");
+      if (Array.isArray(storedFavorites)) favoriteIds = new Set(storedFavorites.filter(function(id) { return allItems.some(function(item) { return item.id === id; }); }));
+    } catch (error) {}
 
     function compactValue(value) {
       if (value >= 1000000000) return numberFa.format(value / 1000000000) + " میلیارد";
@@ -875,6 +898,23 @@
     function fruitById(id) { return fruits.find(function(fruit) { return fruit.id === id; }); }
     function itemById(id) { return allItems.find(function(item) { return item.id === id; }); }
     function displayValue(item) { return item.value === null || item.value === undefined ? (item.agreement ? "توافقی" : "اعلام نشده") : compactValue(item.value); }
+    function updateDetailFavoriteButton() {
+      const button = document.getElementById("detail-favorite-button");
+      if (!button || !activeDetailItem) return;
+      const favorite = favoriteIds.has(activeDetailItem.id);
+      button.textContent = favorite ? "★" : "☆";
+      button.setAttribute("aria-pressed", String(favorite));
+      button.setAttribute("aria-label", (favorite ? "حذف " : "افزودن ") + activeDetailItem.name + " " + (favorite ? "از" : "به") + " علاقه‌مندی‌ها");
+      button.title = favorite ? "حذف از علاقه‌مندی‌ها" : "ذخیره در علاقه‌مندی‌ها";
+    }
+    function toggleFavorite(id) {
+      if (favoriteIds.has(id)) favoriteIds.delete(id);
+      else favoriteIds.add(id);
+      try { window.localStorage.setItem(favoriteStorageKey, JSON.stringify(Array.from(favoriteIds))); } catch (error) {}
+      renderCategories();
+      renderFruits();
+      updateDetailFavoriteButton();
+    }
     const sourceNames = {
       "west-dragon":"West Dragon","east-dragon":"East Dragon","kitsune":"Kitsune","control":"Control",
       "yeti":"Yeti","gas":"Gas","tiger":"Tiger","lightning":"Lightning","venom":"Venom","dough":"Dough",
@@ -1063,7 +1103,7 @@
         const active = option.id === activeCategory ? " active" : "";
         return '<button class="filter-chip category-chip' + active + '" type="button" data-category="' + option.id + '" aria-pressed="' + (option.id === activeCategory) + '">' +
           option.label + '<small>' + numberFa.format(option.count) + '</small></button>';
-      }).join("");
+      }).join("") + '<button class="filter-chip category-chip favorite-filter' + (showFavoritesOnly ? " active" : "") + '" type="button" data-favorites-filter aria-pressed="' + showFavoritesOnly + '" title="علاقه‌مندی‌ها فقط در همین مرورگر ذخیره می‌شوند">★ ذخیره‌شده‌ها<small>' + numberFa.format(favoriteIds.size) + '</small></button>';
       document.getElementById("category-row").querySelectorAll("[data-category]").forEach(function(button) {
         button.addEventListener("click", function() {
           activeCategory = button.dataset.category;
@@ -1072,6 +1112,11 @@
           renderFilters();
           renderFruits();
         });
+      });
+      document.getElementById("category-row").querySelector("[data-favorites-filter]").addEventListener("click", function() {
+        showFavoritesOnly = !showFavoritesOnly;
+        renderCategories();
+        renderFruits();
       });
     }
 
@@ -1099,7 +1144,8 @@
         const matchesName = !query || (item.name + " " + (item.nameEn || "")).toLocaleLowerCase().includes(query);
         const matchesCategory = activeCategory === "all" || item.category === activeCategory;
         const matchesRarity = activeRarity === "همه" || (item.category === "fruit" && item.rarity === activeRarity);
-        return matchesName && matchesCategory && matchesRarity;
+        const matchesFavorites = !showFavoritesOnly || favoriteIds.has(item.id);
+        return matchesName && matchesCategory && matchesRarity && matchesFavorites;
       });
       const numberValue = function(item) { return Number.isFinite(item.value) ? item.value : -1; };
       if (order === "value-desc") visible.sort(function(a,b) { return numberValue(b) - numberValue(a); });
@@ -1126,15 +1172,16 @@
       const grid = document.getElementById("fruit-grid");
       document.getElementById("result-count").textContent = numberFa.format(visible.length) + " آیتم";
       if (!visible.length) {
-        grid.innerHTML = '<div class="empty-state">موردی با این نام پیدا نشد. نام دیگری را جست‌وجو کن.</div>';
+        grid.innerHTML = showFavoritesOnly && favoriteIds.size === 0 ? '<div class="empty-state">هنوز آیتمی ذخیره نکردی. روی ستارهٔ کارت‌ها بزن تا اینجا ببینیشان.</div>' : '<div class="empty-state">موردی پیدا نشد. نام دیگری را جست‌وجو کن یا دسته‌بندی را عوض کن.</div>';
         return;
       }
       grid.innerHTML = visible.map(function(item) {
         const rarity = item.category === "fruit" ? item.rarity : item.categoryFa;
         const type = item.type;
         const rarityColor = item.category === "fruit" ? (rarityColors[item.rarity] || "#aaa") : (item.category === "limited" ? "#bb78dc" : "#438fe0");
+        const favorite = favoriteIds.has(item.id);
         return '<article class="fruit-card" style="--fruit-bg:' + item.color + ';--rarity:' + rarityColor + '">' +
-          '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + itemImageMarkup(item, "fruit-card-art") + '</span><div><h3 class="fruit-name"><button type="button" data-detail-item="' + item.id + '" aria-haspopup="dialog" aria-label="جزئیات ' + item.name + '">' + item.name + '</button></h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + rarity + '</span></div></div>' +
+          '<div class="card-top"><span class="fruit-visual" aria-hidden="true">' + itemImageMarkup(item, "fruit-card-art") + '</span><div><h3 class="fruit-name"><button type="button" data-detail-item="' + item.id + '" aria-haspopup="dialog" aria-label="جزئیات ' + item.name + '">' + item.name + '</button></h3><span class="fruit-rarity"><i class="rarity-dot"></i>' + rarity + '</span></div><button class="favorite-button" type="button" data-favorite-item="' + item.id + '" aria-pressed="' + favorite + '" aria-label="' + (favorite ? "حذف " + item.name + " از" : "افزودن " + item.name + " به") + ' علاقه‌مندی‌ها" title="' + (favorite ? "حذف از علاقه‌مندی‌ها" : "ذخیره در علاقه‌مندی‌ها") + '">' + (favorite ? "★" : "☆") + '</button></div>' +
           itemTrendMarkup(item) +
           '<div class="card-value-row"><div><strong class="card-value">' + displayValue(item) + '</strong><span class="value-caption">ارزش تخمینی معامله</span></div><div class="demand"><span class="demand-label">تقاضا</span><span class="demand-num">' + numberFa.format(item.demand) + ' از ۱۰</span><span class="demand-track" role="meter" aria-label="تقاضا" aria-valuemin="1" aria-valuemax="10" aria-valuenow="' + item.demand + '"><i style="width:' + (item.demand * 10) + '%"></i></span></div></div>' +
           '<div class="card-bottom"><span class="fruit-type">' + type + '</span>' +
@@ -1144,6 +1191,9 @@
       bindFruitImageFallbacks(grid);
       grid.querySelectorAll("[data-detail-item]").forEach(function(button) {
         button.addEventListener("click", function() { openItemDetails(button.dataset.detailItem); });
+      });
+      grid.querySelectorAll("[data-favorite-item]").forEach(function(button) {
+        button.addEventListener("click", function() { toggleFavorite(button.dataset.favoriteItem); });
       });
       grid.querySelectorAll("[data-add-item]").forEach(function(button) {
         button.addEventListener("click", function() {
@@ -1178,17 +1228,30 @@
       {date:"2026-11-02",from:2970000000,to:2250000000},
       {date:"2026-10-22",from:2910000000,to:2970000000}
     ];
+    const eastDragonPermanentPoints = [
+      {date:"2026-11-15",value:8050000000},{date:"2026-11-15",value:5040000000},
+      {date:"2026-11-25",value:5640000000},{date:"2026-12-09",value:5640000000}
+    ];
+    const eastDragonPermanentChanges = [
+      {date:"2026-11-25",from:5040000000,to:5640000000},
+      {date:"2026-11-15",from:8050000000,to:5040000000}
+    ];
     const eastDragonListings = {active:10031,wanted:1730,offered:1135,trades30:376,rangeLow:2330000000,rangeHigh:2480000000,snapshot:"۹ دسامبر ۲۰۲۶"};
     let activeDetailItem = null;
     let activeDetailGroup = [];
     let activeDetailIndex = 0;
     let activeDetailTab = "overview";
     let activeDetailRange = "30d";
+    let activeDetailForm = "regular";
 
     function detailSourceUrl(item) {
       const englishName = sourceNames[item.id];
       const slug = englishName ? englishName.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") : "";
       return slug ? "https://bloxfruitsvalues.com/items/" + slug : "https://bloxfruitsvalues.com/value-list";
+    }
+    function detailFormSourceUrl(item) {
+      const url = detailSourceUrl(item);
+      return item.id === "east-dragon" && activeDetailForm === "permanent" ? url + "?form=Permanent" : url;
     }
     function detailDate(date) {
       return new Intl.DateTimeFormat("fa-IR", {day:"numeric",month:"short"}).format(new Date(date + "T00:00:00Z"));
@@ -1199,16 +1262,17 @@
       return compactValue(Math.round(item.value * .9 / unit) * unit) + " — " + compactValue(Math.round(item.value * 1.1 / unit) * unit) + " · حدود تقریبی ±۱۰٪";
     }
     function detailEmpty(message, item) {
-      return '<div class="detail-empty"><div>' + message + '<br><a class="detail-source-link" href="' + detailSourceUrl(item) + '" target="_blank" rel="noopener noreferrer">بازکردن صفحهٔ منبع ↗</a></div></div>';
+      return '<div class="detail-empty"><div>' + message + '<br><a class="detail-source-link" href="' + detailFormSourceUrl(item) + '" target="_blank" rel="noopener noreferrer">بازکردن صفحهٔ منبع ↗</a></div></div>';
     }
-    function renderEastDragonChart(range) {
+    function renderEastDragonChart(range, form) {
+      const historyPoints = form === "permanent" ? eastDragonPermanentPoints : eastDragonHistoryPoints;
       const end = new Date("2026-12-09T00:00:00Z").getTime();
       const days = range === "7d" ? 7 : range === "30d" ? 30 : range === "90d" ? 90 : range === "1y" ? 365 : null;
-      const start = days === null ? new Date(eastDragonHistoryPoints[0].date + "T00:00:00Z").getTime() : end - days * 86400000;
-      let points = eastDragonHistoryPoints.filter(function(point) { return new Date(point.date + "T00:00:00Z").getTime() >= start; });
-      const before = eastDragonHistoryPoints.filter(function(point) { return new Date(point.date + "T00:00:00Z").getTime() < start; }).slice(-1)[0];
+      const start = days === null ? new Date(historyPoints[0].date + "T00:00:00Z").getTime() : end - days * 86400000;
+      let points = historyPoints.filter(function(point) { return new Date(point.date + "T00:00:00Z").getTime() >= start; });
+      const before = historyPoints.filter(function(point) { return new Date(point.date + "T00:00:00Z").getTime() < start; }).slice(-1)[0];
       if (before) points.unshift(before);
-      if (points.length < 2) points = [eastDragonHistoryPoints[eastDragonHistoryPoints.length - 2], eastDragonHistoryPoints[eastDragonHistoryPoints.length - 1]];
+      if (points.length < 2) points = [historyPoints[historyPoints.length - 2], historyPoints[historyPoints.length - 1]];
       const min = Math.min.apply(null, points.map(function(point) { return point.value; }));
       const max = Math.max.apply(null, points.map(function(point) { return point.value; }));
       const padding = Math.max((max - min) * .12, 10000000);
@@ -1232,9 +1296,31 @@
       }).join("");
       const firstLabel = detailDate(points[0].date);
       const lastLabel = detailDate(points[points.length - 1].date);
-      return '<div class="detail-chart-card"><div class="detail-chart-head"><div><h3>ارزش در طول زمان</h3><span class="detail-chart-caption">تاریخچهٔ ثبت‌شدهٔ دراگون شرقی</span></div><span class="detail-chart-change">−۶۰ میلیون · ۲۵ نوامبر</span></div>' +
+      const isPermanent = form === "permanent";
+      const changeLabel = isPermanent ? "+۶۰۰ میلیون · ۲۵ نوامبر" : "−۶۰ میلیون · ۲۵ نوامبر";
+      const caption = isPermanent ? "تاریخچهٔ ارزش دائمی دراگون شرقی" : "تاریخچهٔ ارزش معمولی دراگون شرقی";
+      const sourceNote = isPermanent ? "۲ تغییر دائمی در منبع ثبت شده؛ آخرین تغییر ۲۵ نوامبر است. تصویر منبع: ۹ دسامبر ۲۰۲۶." : "نمودار از تغییرهای ثبت‌شدهٔ منبع تا ۹ دسامبر ۲۰۲۶ ساخته شده است.";
+      return '<div class="detail-chart-card"><div class="detail-chart-head"><div><h3>ارزش در طول زمان</h3><span class="detail-chart-caption">' + caption + '</span></div><span class="detail-chart-change">' + changeLabel + '</span></div>' +
         '<svg class="detail-chart" viewBox="0 0 620 205" role="img" aria-label="نمودار تغییر ارزش دراگون شرقی در بازهٔ انتخاب‌شده">' + gridLines + '<path class="area" d="' + areaPath + '"/><path class="line" d="' + linePath + '"/><circle class="end-dot" cx="' + coords[coords.length - 1].x.toFixed(1) + '" cy="' + coords[coords.length - 1].y.toFixed(1) + '" r="5"/><text class="axis-label" x="' + plotLeft + '" y="183">' + firstLabel + '</text><text class="axis-label" x="' + plotRight + '" y="183" text-anchor="end">' + lastLabel + '</text></svg>' +
-        '<div class="detail-chart-ranges">' + rangeButtons + '</div><div class="detail-chart-source">نمودار از تاریخچهٔ ثبت‌شدهٔ منبع تا ۹ دسامبر ۲۰۲۶ ساخته شده است.</div></div>';
+        '<div class="detail-chart-ranges">' + rangeButtons + '</div><div class="detail-chart-source">' + sourceNote + '</div></div>';
+    }
+    function renderDetailPrice() {
+      if (!activeDetailItem) return;
+      const item = activeDetailItem;
+      const hasPermanentValue = item.id === "east-dragon";
+      const permanent = hasPermanentValue && activeDetailForm === "permanent";
+      const value = permanent ? 5640000000 : item.value;
+      const formSwitch = document.getElementById("detail-form-switch");
+      formSwitch.hidden = !hasPermanentValue;
+      formSwitch.querySelectorAll("[data-detail-form]").forEach(function(button) {
+        button.setAttribute("aria-pressed", String(button.dataset.detailForm === activeDetailForm));
+      });
+      document.getElementById("detail-price-label").textContent = permanent ? "ارزش دائمی · Permanent" : "ارزش فعلی · معمولی";
+      document.getElementById("detail-price").textContent = Number.isFinite(value) ? compactValue(value) : displayValue(item);
+      document.getElementById("detail-range").textContent = permanent ? "تقاضا ۹ از ۱۰ · بیش‌پرداخت" : detailRangeFor(item);
+      document.getElementById("detail-history-count").textContent = item.id !== "east-dragon" ? "—" : permanent ? "۲" : "۴۰";
+      document.getElementById("detail-calc").textContent = permanent ? "محاسبه با ارزش معمولی ←" : "رفتن به محاسبه‌گر ←";
+      document.getElementById("detail-calc").disabled = !Number.isFinite(item.value);
     }
     function renderItemDetails(tabName) {
       if (!activeDetailItem) return;
@@ -1246,27 +1332,35 @@
       const snapshot = item.id === "east-dragon" ? eastDragonListings : null;
       if (tabName === "overview") {
         const trend = (item.trends || []).map(function(key) { return trendDetails[key]; }).find(Boolean);
-        const demandLabel = item.demand >= 8 ? "زیاد" : item.demand >= 5 ? "متوسط" : "کم";
-        const chart = item.id === "east-dragon" ? renderEastDragonChart(activeDetailRange) : detailEmpty("تاریخچهٔ عددی این آیتم در فید آفلاین موجود نیست.", item);
-        panel.innerHTML = chart + '<div class="detail-stats-grid"><div class="detail-stat"><span>تقاضا</span><strong>' + numberFa.format(item.demand) + ' از ۱۰ · ' + demandLabel + '</strong></div><div class="detail-stat"><span>روند منبع</span><strong>' + (trend ? trend.label : "ثبت نشده") + '</strong></div><div class="detail-stat"><span>وضعیت ارزش</span><strong>' + (Number.isFinite(item.value) ? "ارزش ثبت‌شده" : item.agreement ? "قیمت توافقی" : "اعلام نشده") + '</strong></div></div>';
+        const permanent = item.id === "east-dragon" && activeDetailForm === "permanent";
+        const demand = permanent ? 9 : item.demand;
+        const demandLabel = demand >= 8 ? "زیاد" : demand >= 5 ? "متوسط" : "کم";
+        const selectedTrend = permanent ? "بیش‌پرداخت" : (trend ? trend.label : "ثبت نشده");
+        const chart = item.id === "east-dragon" ? renderEastDragonChart(activeDetailRange, activeDetailForm) : detailEmpty("تاریخچهٔ عددی این آیتم در فید آفلاین موجود نیست.", item);
+        panel.innerHTML = chart + '<div class="detail-stats-grid"><div class="detail-stat"><span>تقاضا</span><strong>' + numberFa.format(demand) + ' از ۱۰ · ' + demandLabel + '</strong></div><div class="detail-stat"><span>روند منبع</span><strong>' + selectedTrend + '</strong></div><div class="detail-stat"><span>وضعیت ارزش</span><strong>' + (Number.isFinite(item.value) ? (permanent ? "ارزش دائمی ثبت‌شده" : "ارزش معمولی ثبت‌شده") : item.agreement ? "قیمت توافقی" : "اعلام نشده") + '</strong></div></div>';
         panel.querySelectorAll("[data-detail-range]").forEach(function(button) { button.addEventListener("click", function() { activeDetailRange = button.dataset.detailRange; renderItemDetails("overview"); }); });
         return;
       }
       if (tabName === "listings") {
         panel.innerHTML = snapshot ? '<p class="detail-listing-note">آمار آگهی‌های دراگون شرقی · تصویر منبع در ' + snapshot.snapshot + ' · این شمارش زنده نیست.</p><div class="detail-listing-grid">' +
-          '<div class="detail-stat"><span>آگهی‌های فعال</span><strong>' + numberFa.format(snapshot.active) + '</strong></div><div class="detail-stat"><span>درخواست این هفته</span><strong>' + numberFa.format(snapshot.wanted) + '</strong></div><div class="detail-stat"><span>پیشنهاد این هفته</span><strong>' + numberFa.format(snapshot.offered) + '</strong></div><div class="detail-stat"><span>معامله در ۳۰ روز</span><strong>' + numberFa.format(snapshot.trades30) + '</strong></div><div class="detail-stat"><span>بازهٔ معمول معامله</span><strong>' + compactValue(snapshot.rangeLow) + ' – ' + compactValue(snapshot.rangeHigh) + '</strong></div></div><a class="detail-source-link" href="' + detailSourceUrl(item) + '" target="_blank" rel="noopener noreferrer">دیدن آگهی‌های به‌روز در منبع ↗</a>' : detailEmpty("آمار آگهی‌های زنده در فید عمومی این سایت موجود نیست.", item);
+          '<div class="detail-stat"><span>آگهی‌های فعال</span><strong>' + numberFa.format(snapshot.active) + '</strong></div><div class="detail-stat"><span>درخواست این هفته</span><strong>' + numberFa.format(snapshot.wanted) + '</strong></div><div class="detail-stat"><span>پیشنهاد این هفته</span><strong>' + numberFa.format(snapshot.offered) + '</strong></div><div class="detail-stat"><span>معامله در ۳۰ روز</span><strong>' + numberFa.format(snapshot.trades30) + '</strong></div><div class="detail-stat"><span>بازهٔ معمول معامله</span><strong>' + compactValue(snapshot.rangeLow) + ' – ' + compactValue(snapshot.rangeHigh) + '</strong></div></div><a class="detail-source-link" href="' + detailFormSourceUrl(item) + '" target="_blank" rel="noopener noreferrer">دیدن آگهی‌های به‌روز در منبع ↗</a>' : detailEmpty("آمار آگهی‌های زنده در فید عمومی این سایت موجود نیست.", item);
         return;
       }
-      panel.innerHTML = item.id === "east-dragon" ? '<p class="detail-listing-note">۶ تغییر اخیر از ۴۰ رکورد گزارش‌شده در منبع. نمودار کامل تا ۹ دسامبر ۲۰۲۶ ذخیره شده است.</p><div class="detail-history-list">' + eastDragonChanges.map(function(change) {
+      const permanent = item.id === "east-dragon" && activeDetailForm === "permanent";
+      const changes = permanent ? eastDragonPermanentChanges : eastDragonChanges;
+      const historySummary = permanent ? "۲ تغییر ارزش دائمی از منبع ثبت شده؛ آخرین تغییر ۲۵ نوامبر ۲۰۲۶ است." : "۶ تغییر اخیر از ۴۰ رکورد گزارش‌شده در منبع. نمودار تا ۹ دسامبر ۲۰۲۶ ذخیره شده است.";
+      const historyUrl = detailSourceUrl(item) + "/history" + (permanent ? "?form=Permanent" : "");
+      panel.innerHTML = item.id === "east-dragon" ? '<p class="detail-listing-note">' + historySummary + '</p><div class="detail-history-list">' + changes.map(function(change) {
         const difference = change.to - change.from;
         const sign = difference > 0 ? "+" : "−";
         return '<div class="detail-history-row"><strong>' + detailDate(change.date) + ' · ' + sign + compactValue(Math.abs(difference)) + '</strong><span>' + compactValue(change.from) + ' ← ' + compactValue(change.to) + '</span></div>';
-      }).join("") + '</div><a class="detail-source-link" href="' + detailSourceUrl(item) + '/history" target="_blank" rel="noopener noreferrer">دیدن تاریخچهٔ منبع ↗</a>' : detailEmpty("آرشیو تاریخچهٔ این آیتم هنوز در نسخهٔ آفلاین موجود نیست.", item);
+      }).join("") + '</div><a class="detail-source-link" href="' + historyUrl + '" target="_blank" rel="noopener noreferrer">دیدن تاریخچهٔ منبع ↗</a>' : detailEmpty("آرشیو تاریخچهٔ این آیتم هنوز در نسخهٔ آفلاین موجود نیست.", item);
     }
     function openItemDetails(id) {
       const item = itemById(id);
       if (!item) return;
       activeDetailItem = item;
+      activeDetailForm = "regular";
       activeDetailGroup = allItems.filter(function(candidate) { return candidate.category === item.category; }).sort(function(a,b) {
         if (!Number.isFinite(a.value)) return 1;
         if (!Number.isFinite(b.value)) return -1;
@@ -1280,10 +1374,8 @@
       document.getElementById("detail-rarity").textContent = item.category === "fruit" ? (item.rarity + (item.type ? " · " + item.type : "")) : (item.categoryFa || "آیتم کلکسیونی");
       document.getElementById("detail-name").textContent = item.name;
       document.getElementById("detail-rank-label").textContent = "#" + numberFa.format(activeDetailIndex + 1) + " از " + numberFa.format(activeDetailGroup.length);
-      document.getElementById("detail-price").textContent = displayValue(item);
-      document.getElementById("detail-range").textContent = detailRangeFor(item);
-      document.getElementById("detail-history-count").textContent = item.id === "east-dragon" ? "۴۰" : "—";
-      document.getElementById("detail-calc").disabled = !Number.isFinite(item.value);
+      renderDetailPrice();
+      updateDetailFavoriteButton();
       activeDetailRange = "30d";
       renderItemDetails("overview");
       const dialog = document.getElementById("item-dialog");
@@ -1433,6 +1525,16 @@
     });
     const detailDialog = document.getElementById("item-dialog");
     document.getElementById("detail-close").addEventListener("click", function() { detailDialog.close(); });
+    document.getElementById("detail-favorite-button").addEventListener("click", function() {
+      if (activeDetailItem) toggleFavorite(activeDetailItem.id);
+    });
+    document.querySelectorAll("[data-detail-form]").forEach(function(button) {
+      button.addEventListener("click", function() {
+        activeDetailForm = button.dataset.detailForm;
+        renderDetailPrice();
+        renderItemDetails(activeDetailTab);
+      });
+    });
     detailDialog.addEventListener("click", function(event) { if (event.target === detailDialog) detailDialog.close(); });
     document.querySelectorAll("[data-detail-tab]").forEach(function(button) {
       button.addEventListener("click", function() { renderItemDetails(button.dataset.detailTab); });
