@@ -2,988 +2,958 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101329">
-  <meta name="description" content="ابزار فارسی و شخصی برای مقایسهٔ معامله‌های Blox Fruits با ارزش‌هایی که خودت وارد می‌کنی.">
-  <title>معامله‌یار | محاسبه‌گر شخصی Blox Fruits</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1526">
+  <meta name="description" content="راهنمای فارسی ارزش‌های تخمینی معامله در بازی Blox Fruits به همراه جست‌وجو و ماشین‌حساب معامله.">
+  <title>ارزش‌های بلوکس فروتس | راهنمای معامله</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0c1020;
-      --panel: #141a30;
-      --panel-2: #1b223d;
-      --line: rgba(189, 198, 239, .12);
-      --muted: #9ba5c3;
-      --soft: #c8cdea;
-      --text: #f7f8ff;
-      --violet: #9276ff;
-      --violet-2: #7051ed;
-      --cyan: #72e4e0;
-      --green: #56d6ad;
-      --orange: #ffbf75;
-      --shadow: 0 28px 80px rgba(0,0,0,.32);
+      --bg: #0b1526;
+      --surface: #111f34;
+      --surface-raised: #172941;
+      --surface-soft: #132239;
+      --line: rgba(174, 199, 230, .12);
+      --text: #f2f6fc;
+      --muted: #91a4be;
+      --teal: #58dec9;
+      --teal-deep: #27bcae;
+      --gold: #ffca6a;
+      --red: #ff8c91;
+      --blue: #7bb5ff;
+      --radius: 20px;
+      font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-width: 320px;
-      color: var(--text);
       background:
-        radial-gradient(ellipse at 9% 7%, rgba(94,78,196,.22), transparent 29rem),
-        radial-gradient(ellipse at 91% 27%, rgba(36,135,154,.14), transparent 31rem),
+        radial-gradient(ellipse at 52% -12%, rgba(34, 172, 164, .14), transparent 36rem),
+        radial-gradient(ellipse at 85% 4%, rgba(34, 144, 156, .1), transparent 30rem),
+        radial-gradient(ellipse at 0% 30%, rgba(54, 97, 169, .09), transparent 28rem),
+        linear-gradient(rgba(184, 211, 238, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 211, 238, .018) 1px, transparent 1px),
         var(--bg);
-      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
-      line-height: 1.65;
+      background-size: auto, auto, auto, 48px 48px, 48px 48px;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.75;
     }
-    a { color: inherit; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .page { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
-    .site-header {
-      min-height: 92px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid rgba(198,205,239,.09);
+    button, input, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(88, 222, 201, .65);
+      outline-offset: 3px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-mark {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 47px;
-      height: 47px;
-      overflow: hidden;
-      border: 1px solid rgba(178,161,255,.38);
-      border-radius: 15px;
-      color: #fff;
-      background: linear-gradient(145deg, #9176ff, #5a49c7);
-      box-shadow: 0 8px 24px rgba(111,82,236,.25);
-      font-size: 22px;
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(11, 21, 38, .76); backdrop-filter: blur(18px); transition: background .25s ease, box-shadow .25s ease; }
+    .topbar.is-scrolled { background: rgba(8, 17, 31, .95); box-shadow: 0 12px 34px rgba(0, 0, 0, .18); }
+    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; color: #092328; background: linear-gradient(145deg, #7bf0cf, #37b8c6); box-shadow: 0 6px 20px rgba(48, 204, 190, .18); transition: transform .25s ease, box-shadow .25s ease; }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 8px 26px rgba(48, 204, 190, .3); }
+    .brand-mark svg { width: 23px; height: 23px; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; line-height: 1.3; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #b5c4d7; font-size: 13px; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta, .button-primary { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 10px 17px; border: 0; border-radius: 12px; color: #062425; background: var(--teal); font-weight: 800; font-size: 13px; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    .nav-cta:hover, .button-primary:hover { background: #79ead6; transform: translateY(-1px); }
+    .hero { position: relative; overflow: hidden; padding: 72px 0 62px; }
+    .hero:before, .hero:after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(95, 191, 197, .08); border-radius: 50%; }
+    .hero:before { width: 520px; height: 520px; left: -200px; top: -260px; box-shadow: 0 0 0 60px rgba(95, 191, 197, .025), 0 0 0 120px rgba(95, 191, 197, .02); }
+    .hero:after { width: 260px; height: 260px; left: 19%; bottom: -220px; }
+    .hero-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(300px, .86fr); align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid rgba(88, 222, 201, .2); border-radius: 999px; color: #a2eddf; background: rgba(48, 172, 161, .08); font-size: 11px; font-weight: 700; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 12px var(--teal); }
+    h1 { max-width: 660px; margin: 19px 0 14px; font-size: clamp(36px, 5vw, 59px); line-height: 1.28; letter-spacing: -1.5px; }
+    h1 em { color: var(--teal); background: linear-gradient(95deg, #73f0d1, #5bd6e8 60%, #a2b6ff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: normal; }
+    .hero-copy { max-width: 560px; margin: 0; color: #9caec5; font-size: 15px; line-height: 2; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button-primary { min-height: 46px; padding-inline: 20px; }
+    .button-secondary { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: 9px 18px; border: 1px solid rgba(188, 208, 234, .18); border-radius: 12px; color: #d9e4f2; background: rgba(255,255,255,.025); font-size: 13px; font-weight: 700; transition: border-color .18s ease, background .18s ease; }
+    .button-secondary:hover { border-color: rgba(88,222,201,.42); background: rgba(88,222,201,.06); }
+    .hero-footnote { margin: 16px 0 0; color: #7489a4; font-size: 11px; }
+    .showcase { position: relative; padding: 21px; border: 1px solid rgba(178, 205, 232, .14); border-radius: 25px; background: linear-gradient(155deg, rgba(26, 49, 71, .94), rgba(15, 29, 49, .93)); box-shadow: 0 24px 70px rgba(0, 0, 0, .24); }
+    .showcase:before { content: ""; position: absolute; width: 110px; height: 110px; left: -28px; bottom: -32px; z-index: -1; border-radius: 50%; background: rgba(56, 194, 180, .11); filter: blur(25px); }
+    .showcase-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .showcase-label { color: #95a8c0; font-size: 12px; }
+    .update-tag { padding: 4px 8px; border-radius: 8px; color: #a0e6d8; background: rgba(64, 190, 173, .12); font-size: 10px; }
+    .spotlight { display: flex; align-items: center; gap: 17px; margin: 21px 0 18px; padding: 17px; border: 1px solid rgba(202, 221, 242, .09); border-radius: 17px; background: rgba(6, 15, 29, .35); }
+    .fruit-glyph { display: grid; flex: 0 0 auto; place-items: center; width: 60px; height: 60px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: linear-gradient(145deg, rgba(94, 214, 185, .15), rgba(81, 127, 204, .2)); font-size: 30px; }
+    .spotlight-name { margin: 0; font-size: 16px; }
+    .spotlight-en { color: #8498b2; font-size: 10px; }
+    .spotlight-value { margin-right: auto; text-align: left; white-space: nowrap; }
+    .spotlight-value strong { display: block; color: var(--gold); font-size: 20px; direction: ltr; unicode-bidi: isolate; }
+    .spotlight-value span { color: #8498b2; font-size: 10px; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .mini-stat { padding: 12px 11px; border-radius: 13px; background: rgba(255,255,255,.035); }
+    .mini-stat strong { display: block; color: #eef4fc; font-size: 16px; }
+    .mini-stat span { color: #8195ae; font-size: 10px; }
+    .section { padding: 56px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 22px; margin-bottom: 23px; }
+    .section-kicker { margin: 0 0 5px; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .2px; }
+    h2 { margin: 0; font-size: clamp(23px, 3vw, 31px); line-height: 1.4; letter-spacing: -.5px; }
+    .section-subtitle { max-width: 600px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .last-updated { display: inline-flex; flex-shrink: 0; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; color: #98abc2; background: rgba(17,31,52,.55); font-size: 11px; }
+    .last-updated svg { color: var(--teal); }
+    .toolbar { display: grid; grid-template-columns: minmax(210px, 1fr) auto auto; gap: 11px; margin-bottom: 16px; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; top: 50%; right: 14px; width: 17px; height: 17px; color: #8396b0; transform: translateY(-50%); pointer-events: none; }
+    .search-input, .sort-select, .item-select { width: 100%; min-height: 47px; border: 1px solid var(--line); border-radius: 13px; outline: none; color: var(--text); background: rgba(17,31,52,.8); }
+    .search-input { padding: 10px 42px 10px 14px; font-size: 12px; }
+    .search-input::placeholder { color: #7589a3; }
+    .search-input:focus, .sort-select:focus, .item-select:focus { border-color: rgba(88, 222, 201, .55); }
+    .sort-select { width: auto; min-width: 155px; padding: 8px 12px; color: #bfccdc; font-size: 12px; }
+    .filters { display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: rgba(17,31,52,.7); }
+    .filter-btn { min-height: 35px; padding: 5px 11px; border: 0; border-radius: 9px; color: #91a4bd; background: transparent; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { color: #ddfff8; background: rgba(52, 185, 173, .17); }
+    .filter-btn:hover:not(.active) { color: var(--text); background: rgba(255,255,255,.045); }
+    .results-line { display: flex; justify-content: space-between; align-items: center; margin: 5px 2px 13px; color: #8296af; font-size: 11px; }
+    .results-count strong { color: #c8d5e5; font-weight: 700; }
+    .results-actions { display: flex; align-items: center; gap: 15px; }
+    .favorite-filter { display: inline-flex; align-items: center; gap: 6px; padding: 5px 0 5px 4px; border: 0; color: #9aabc1; background: none; font-size: 11px; cursor: pointer; }
+    .favorite-filter.active, .favorite-filter:hover { color: var(--gold); }
+    .view-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: rgba(17,31,52,.7); }
+    .view-btn { min-height: 27px; padding: 3px 10px; border: 0; border-radius: 7px; color: #8296af; background: transparent; font-size: 10px; cursor: pointer; }
+    .view-btn.active { color: #dffff8; background: rgba(52,185,173,.16); }
+    .item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .item-card { position: relative; min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(19,35,57,.94), rgba(16,30,49,.94)); box-shadow: 0 7px 22px rgba(0,0,0,.08); transition: border-color .24s ease, transform .24s ease, background .24s ease, box-shadow .24s ease; }
+    .item-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 90% 0%, rgba(88,222,201,.1), transparent 55%); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+    .item-card > * { position: relative; }
+    .item-card:hover { border-color: rgba(88,222,201,.34); background: linear-gradient(145deg, rgba(23,43,66,.98), rgba(17,33,53,.98)); box-shadow: 0 18px 38px rgba(0,0,0,.2), 0 0 0 1px rgba(88,222,201,.04); transform: translateY(-4px); }
+    .item-card:hover::before { opacity: 1; }
+    .card-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .card-icon { display: grid; overflow: hidden; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.07); border-radius: 14px; background: var(--icon-bg, rgba(87, 201, 186, .11)); font-size: 23px; }
+    .card-icon img { display: block; width: 100%; height: 100%; padding: 3px; object-fit: contain; }
+    .card-name-wrap { min-width: 0; }
+    .card-name { overflow: hidden; margin: 0; font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .card-en { overflow: hidden; display: block; color: #7e92ac; font-size: 10px; direction: ltr; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+    .favorite-btn { display: grid; flex: 0 0 auto; place-items: center; width: 30px; height: 30px; margin-right: auto; border: 1px solid transparent; border-radius: 9px; color: #7185a0; background: transparent; cursor: pointer; }
+    .favorite-btn:hover { border-color: rgba(255,202,106,.15); color: var(--gold); background: rgba(255,202,106,.06); }
+    .favorite-btn.is-favorite { color: var(--gold); }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(177,201,228,.08); }
+    .type-pill { padding: 3px 7px; border-radius: 7px; color: #9bb0c8; background: rgba(255,255,255,.045); font-size: 9px; white-space: nowrap; }
+    .rarity { color: #95a8be; font-size: 10px; }
+    .card-value-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; margin-top: 10px; }
+    .value-label { display: block; color: #7186a0; font-size: 9px; }
+    .card-value { display: block; color: var(--gold); font-size: 15px; font-weight: 800; direction: rtl; }
+    .demand { color: #96a9c0; font-size: 10px; white-space: nowrap; }
+    .demand b { color: #c9d7e8; font-weight: 700; }
+    .trend { display: inline-block; margin-top: 8px; padding: 2px 7px; border-radius: 999px; font-size: 9px; }
+    .trend-stable { color: #a2b4ca; background: rgba(167,188,214,.09); }
+    .trend-overpaid { color: #ffd67f; background: rgba(255,202,106,.1); }
+    .trend-rising { color: #78e4c4; background: rgba(88,222,201,.1); }
+    .trend-underpaid { color: #9bbaff; background: rgba(123,181,255,.11); }
+    .trend-soon { color: #c1a8ff; background: rgba(162,130,255,.1); }
+    .card-add { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0 3px 4px; border: 0; color: #82daca; background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .card-add:hover { color: #b4fff0; }
+    .muted-add, .muted-add:hover { color: #73869f; cursor: default; }
+    .empty-state { grid-column: 1 / -1; padding: 42px 20px; border: 1px dashed rgba(174,199,230,.18); border-radius: 17px; color: #9aabc0; text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 3px; color: #d9e5f3; }
+    .item-grid.table-mode { display: block; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 17px; background: rgba(17,31,52,.78); }
+    .values-table { width: 100%; min-width: 820px; border-collapse: collapse; text-align: right; }
+    .values-table th { padding: 12px 14px; border-bottom: 1px solid var(--line); color: #8397b0; background: rgba(255,255,255,.02); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .values-table td { padding: 10px 14px; border-bottom: 1px solid rgba(174,199,230,.07); color: #a9b9cc; font-size: 11px; white-space: nowrap; }
+    .values-table tbody tr:last-child td { border-bottom: 0; }
+    .values-table tbody tr:hover { background: rgba(88,222,201,.035); }
+    .table-item { display: flex; align-items: center; gap: 10px; min-width: 195px; color: #e3ebf6; font-weight: 700; }
+    .table-item .card-icon { width: 36px; height: 36px; border-radius: 11px; }
+    .table-value { color: var(--gold); font-weight: 800; }
+    .table-actions { display: flex; align-items: center; gap: 10px; }
+    .calc-section { padding-top: 23px; }
+    .calc-shell { padding: 23px; border: 1px solid rgba(88, 222, 201, .13); border-radius: 22px; background: linear-gradient(145deg, rgba(17,35,55,.96), rgba(15,29,48,.96)); }
+    .calc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+    .calc-top .section-subtitle { margin-top: 4px; }
+    .clear-btn { padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; color: #9caec3; background: rgba(255,255,255,.025); font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .clear-btn:hover { color: #fff; border-color: rgba(255,255,255,.25); }
+    .trade-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .trade-side { min-width: 0; padding: 16px; border: 1px solid rgba(178,203,230,.1); border-radius: 16px; background: rgba(7,17,31,.35); }
+    .trade-side-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .trade-side-title { margin: 0; font-size: 13px; }
+    .trade-total { color: var(--gold); font-size: 16px; font-weight: 800; white-space: nowrap; }
+    .add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .item-select { min-height: 41px; padding: 7px 10px; color: #c8d5e5; font-size: 11px; }
+    .add-item-btn { padding: 7px 13px; border: 0; border-radius: 10px; color: #082426; background: var(--teal); font-size: 11px; font-weight: 800; cursor: pointer; }
+    .add-item-btn:hover { background: #7de9d5; }
+    .trade-items { min-height: 70px; margin-top: 11px; }
+    .trade-empty { display: grid; min-height: 64px; place-items: center; border: 1px dashed rgba(174,199,230,.12); border-radius: 11px; color: #7589a3; font-size: 10px; }
+    .trade-line { display: flex; justify-content: space-between; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid rgba(174,199,230,.08); }
+    .trade-line:last-child { border-bottom: 0; }
+    .trade-line-main { min-width: 0; }
+    .trade-line-name { display: block; overflow: hidden; color: #d7e2ef; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .trade-line-value { display: block; color: #8498b2; font-size: 9px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+    .qty-controls button { display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid var(--line); border-radius: 7px; color: #afbed0; background: rgba(255,255,255,.03); cursor: pointer; }
+    .qty-controls button:hover { border-color: rgba(88,222,201,.35); color: var(--teal); }
+    .qty { min-width: 15px; color: #d3deec; font-size: 10px; text-align: center; }
+    .trade-result { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 54px; margin-top: 15px; padding: 10px; border: 1px solid rgba(255,255,255,.06); border-radius: 12px; color: #b9c8d9; background: rgba(255,255,255,.025); text-align: center; font-size: 12px; }
+    .result-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 9px; color: var(--teal); background: rgba(88,222,201,.1); font-weight: 900; }
+    .trade-result[data-state="you"] .result-mark { color: #7fe4c7; background: rgba(88,222,201,.12); }
+    .trade-result[data-state="them"] .result-mark { color: #ffbd80; background: rgba(255,164,106,.1); }
+    .trade-result[data-state="fair"] .result-mark { color: #9fbcff; background: rgba(123,181,255,.12); }
+    .calc-note { margin: 11px 2px 0; color: #778ba4; font-size: 10px; }
+    .info-strip { display: grid; grid-template-columns: 1.1fr .9fr; gap: 13px; margin-top: 24px; }
+    .info-box { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(17,31,52,.65); }
+    .info-box h3 { margin: 0 0 6px; font-size: 13px; }
+    .info-box p { margin: 0; color: #91a4bc; font-size: 11px; line-height: 1.9; }
+    .source-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; color: var(--teal); font-size: 11px; font-weight: 700; }
+    .source-link:hover { color: #a0f3e2; }
+    .footer { margin-top: 22px; padding: 23px 0 29px; border-top: 1px solid var(--line); color: #72869f; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-brand { color: #b7c6d8; font-weight: 700; }
+    .toast { position: fixed; right: 50%; bottom: 22px; z-index: 30; padding: 10px 15px; border: 1px solid rgba(88,222,201,.26); border-radius: 11px; color: #ddfff8; background: #153044; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 11px; opacity: 0; transform: translate(50%, 12px); pointer-events: none; transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translate(50%, 0); }
+    .section { scroll-margin-top: 92px; }
+    .hero { background: linear-gradient(180deg, rgba(14,29,47,.28), transparent 78%); }
+    .showcase { border-color: rgba(151,221,223,.2); background: radial-gradient(circle at 90% 0%, rgba(64,190,181,.13), transparent 42%), linear-gradient(155deg, rgba(26,49,71,.96), rgba(15,29,49,.96)); box-shadow: 0 26px 74px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04); }
+    .spotlight { box-shadow: inset 0 1px rgba(255,255,255,.025); transition: border-color .25s ease, background .25s ease, transform .25s ease; }
+    .showcase:hover .spotlight { border-color: rgba(88,222,201,.2); background: rgba(6,15,29,.46); transform: translateY(-2px); }
+    .mini-stat { border: 1px solid rgba(255,255,255,.035); }
+    .section-heading { position: relative; }
+    .section-kicker { display: inline-flex; align-items: center; gap: 8px; }
+    .section-kicker::before { content: ""; width: 18px; height: 2px; border-radius: 3px; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .search-input, .sort-select, .item-select { box-shadow: inset 0 1px rgba(255,255,255,.025); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .search-wrap:focus-within .search-input, .sort-select:focus, .item-select:focus { border-color: rgba(88,222,201,.58); background: rgba(18,37,58,.96); box-shadow: 0 0 0 4px rgba(88,222,201,.08), inset 0 1px rgba(255,255,255,.04); }
+    .filters, .view-switch { box-shadow: inset 0 1px rgba(255,255,255,.025); }
+    .filter-btn.active, .view-btn.active { box-shadow: inset 0 0 0 1px rgba(88,222,201,.1), 0 3px 12px rgba(34,175,163,.08); }
+    .table-wrap { box-shadow: 0 14px 36px rgba(0,0,0,.12); }
+    .values-table th { position: sticky; top: 0; z-index: 1; backdrop-filter: blur(12px); }
+    .values-table tbody tr { transition: background .18s ease; }
+    .values-table tbody tr:hover { background: linear-gradient(90deg, rgba(88,222,201,.025), rgba(88,222,201,.07)); }
+    .calc-shell { position: relative; border-color: rgba(88,222,201,.2); background: radial-gradient(ellipse at 100% 0%, rgba(37,160,155,.11), transparent 42%), linear-gradient(145deg, rgba(17,35,55,.98), rgba(12,26,44,.98)); box-shadow: 0 20px 58px rgba(0,0,0,.14), inset 0 1px rgba(255,255,255,.035); }
+    .trade-side { transition: border-color .22s ease, background .22s ease, transform .22s ease; }
+    .trade-side:focus-within, .trade-side:hover { border-color: rgba(88,222,201,.24); background: rgba(7,17,31,.5); }
+    .trade-result { transition: border-color .25s ease, background .25s ease; }
+    .trade-result[data-state="you"] { border-color: rgba(88,222,201,.24); background: rgba(88,222,201,.045); }
+    .trade-result[data-state="them"] { border-color: rgba(255,164,106,.2); background: rgba(255,164,106,.035); }
+    .trade-result[data-state="fair"] { border-color: rgba(123,181,255,.2); background: rgba(123,181,255,.035); }
+    .info-box { box-shadow: 0 9px 26px rgba(0,0,0,.08); transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease; }
+    .info-box:hover { transform: translateY(-3px); border-color: rgba(88,222,201,.23); background: rgba(20,38,60,.78); box-shadow: 0 17px 34px rgba(0,0,0,.15); }
+    .source-link { position: relative; }
+    .source-link::after { content: ""; position: absolute; right: 0; bottom: -2px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .2s ease; }
+    .source-link:hover::after { transform: scaleX(1); }
+    .reveal-on-scroll { opacity: 0; translate: 0 20px; transition: opacity .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms), translate .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
+    .reveal-on-scroll.is-visible { opacity: 1; translate: 0 0; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes card-in { from { opacity: 0; translate: 0 9px; scale: .99; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    @keyframes float-soft { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(2deg); } }
+    @keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 8px var(--teal); } 50% { box-shadow: 0 0 17px var(--teal); } }
+    @keyframes orbit-glow { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(14px, 8px, 0) rotate(5deg); } }
+    @keyframes result-pop { from { opacity: 0; scale: .7; rotate: -10deg; } to { opacity: 1; scale: 1; rotate: 0; } }
+    .hero-layout > div > .eyebrow { animation: rise-in .55s both; }
+    .hero-layout h1 { animation: rise-in .6s .08s both; }
+    .hero-layout .hero-copy { animation: rise-in .6s .15s both; }
+    .hero-layout .hero-actions { animation: rise-in .6s .22s both; }
+    .hero-layout .hero-footnote { animation: rise-in .6s .29s both; }
+    .showcase { animation: rise-in .7s .16s both; }
+    .hero:before { animation: orbit-glow 12s ease-in-out infinite; }
+    .eyebrow-dot { animation: glow-pulse 2.4s ease-in-out infinite; }
+    .fruit-glyph { animation: float-soft 4.2s ease-in-out .7s infinite; }
+    .mini-stat { transition: transform .2s ease, background .2s ease; }
+    .mini-stat:hover { transform: translateY(-3px); background: rgba(255,255,255,.06); }
+    .item-card { animation: card-in .42s both; }
+    .item-card:nth-child(3n + 1) { animation-delay: .04s; }
+    .item-card:nth-child(3n + 2) { animation-delay: .09s; }
+    .item-card:nth-child(3n) { animation-delay: .14s; }
+    .card-icon img { transition: transform .25s ease; }
+    .item-card:hover .card-icon img { transform: scale(1.08) rotate(-3deg); }
+    .item-card:active { transform: translateY(0) scale(.995); }
+    .values-table tbody tr { animation: card-in .3s both; }
+    .trade-line { animation: card-in .28s both; }
+    .result-mark { animation: result-pop .32s cubic-bezier(.2,.8,.2,1) both; }
+    .filter-btn, .view-btn, .favorite-btn, .card-add, .qty-controls button { transition: transform .16s ease, color .18s ease, background .18s ease; }
+    .filter-btn:active, .view-btn:active, .favorite-btn:active, .card-add:active, .qty-controls button:active { transform: scale(.94); }
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1fr minmax(280px, .8fr); gap: 30px; }
+      .toolbar { grid-template-columns: 1fr auto; }
+      .filters { grid-column: 1 / -1; justify-content: center; }
+      .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    .brand-mark::after { content: ""; position: absolute; inset: -18px 22px 27px -15px; border: 1px solid rgba(255,255,255,.34); border-radius: 50%; }
-    .brand-copy { display: grid; line-height: 1.3; }
-    .brand-copy strong { font-size: 17px; letter-spacing: -.2px; }
-    .brand-copy small { margin-top: 4px; color: var(--muted); font-size: 11px; }
-    .header-nav { display: flex; align-items: center; gap: 25px; color: var(--soft); font-size: 13px; }
-    .header-nav a { text-decoration: none; transition: color .2s ease; }
-    .header-nav a:hover { color: #fff; }
-    .header-link { display: inline-flex; align-items: center; gap: 8px; color: #d9d1ff !important; }
-    .header-link span { color: var(--violet); font-size: 17px; }
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(230px, .75fr);
-      align-items: center;
-      gap: 34px;
-      min-height: 344px;
-      margin: 27px 0 38px;
-      padding: 47px 50px;
-      overflow: hidden;
-      border: 1px solid rgba(174,164,255,.16);
-      border-radius: 28px;
-      background:
-        radial-gradient(ellipse at 78% 46%, rgba(110,88,224,.2), transparent 34%),
-        linear-gradient(125deg, rgba(27,33,65,.96), rgba(19,27,49,.96) 58%, rgba(21,48,61,.9));
-      box-shadow: var(--shadow);
+    @media (max-width: 650px) {
+      .container { width: min(100% - 28px, 520px); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 14px; font-size: 11px; }
+      .nav-links a:first-child { display: none; }
+      .nav-cta { padding: 8px 10px; font-size: 10px; }
+      .brand { font-size: 12px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .hero { padding: 48px 0 39px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 27px; }
+      h1 { margin-top: 14px; font-size: 39px; }
+      .hero-copy { font-size: 13px; }
+      .showcase { max-width: 460px; }
+      .section { padding: 42px 0; }
+      .section-heading { display: block; }
+      .last-updated { margin-top: 10px; }
+      .results-line { align-items: flex-start; gap: 8px; }
+      .results-actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+      .toolbar { grid-template-columns: 1fr auto; gap: 8px; }
+      .sort-select { min-width: 128px; max-width: 145px; }
+      .filters { overflow-x: auto; justify-content: flex-start; }
+      .item-grid { gap: 8px; }
+      .item-card { padding: 11px; border-radius: 14px; }
+      .card-icon { width: 37px; height: 37px; border-radius: 12px; font-size: 19px; }
+      .card-name { font-size: 11px; }
+      .card-en { font-size: 9px; }
+      .favorite-btn { width: 27px; height: 27px; }
+      .card-value { font-size: 13px; }
+      .type-pill { font-size: 8px; }
+      .rarity, .demand { font-size: 9px; }
+      .calc-shell { padding: 15px; }
+      .trade-columns { grid-template-columns: 1fr; }
+      .info-strip { grid-template-columns: 1fr; }
     }
-    .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(205,198,255,.1); border-radius: 50%; }
-    .hero::before { width: 320px; height: 320px; left: -145px; top: -206px; }
-    .hero::after { width: 210px; height: 210px; left: -83px; top: -153px; }
-    .hero-copy { position: relative; z-index: 1; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 13px;
-      color: #b9aaff;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .2px;
-    }
-    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px rgba(114,228,224,.75); }
-    h1 { max-width: 650px; margin: 0; font-size: clamp(30px, 4vw, 45px); line-height: 1.35; letter-spacing: -.8px; }
-    h1 span { color: #ad9aff; }
-    .hero-copy > p:not(.eyebrow) { max-width: 600px; margin: 14px 0 0; color: #b5bfdc; font-size: 14px; line-height: 2; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 23px; }
-    .button {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 0 17px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      text-decoration: none;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 800;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { color: #fff; background: linear-gradient(110deg, #8062f5, #6950dd); box-shadow: 0 9px 24px rgba(105,80,221,.23); }
-    .button-secondary { color: #e2e5f7; border-color: rgba(205,211,241,.15); background: rgba(255,255,255,.035); }
-    .hero-visual { position: relative; z-index: 1; display: grid; place-items: center; min-height: 220px; }
-    .orbit { position: absolute; width: 226px; height: 226px; border: 1px solid rgba(184,171,255,.19); border-radius: 50%; transform: rotate(-22deg) scaleY(.58); }
-    .orbit::before, .orbit::after { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
-    .orbit::before { top: 23px; left: 26px; }
-    .orbit::after { right: 13px; bottom: 22px; width: 5px; height: 5px; background: #b9aaff; box-shadow: 0 0 13px #b9aaff; }
-    .hero-token {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 138px;
-      height: 138px;
-      border: 1px solid rgba(223,218,255,.38);
-      border-radius: 37px;
-      background: linear-gradient(145deg, rgba(145,122,255,.97), rgba(72,71,164,.97));
-      box-shadow: 0 28px 54px rgba(0,0,0,.28), 0 0 55px rgba(127,101,255,.22), inset 0 1px rgba(255,255,255,.3);
-      transform: rotate(-8deg);
-    }
-    .hero-token::before { content: ""; position: absolute; inset: 11px; border: 1px solid rgba(255,255,255,.25); border-radius: 28px; }
-    .hero-token b { font-size: 58px; font-weight: 500; transform: rotate(8deg); text-shadow: 0 8px 20px rgba(31,22,87,.33); }
-    .token-dot { position: absolute; left: 26px; bottom: 24px; width: 11px; height: 11px; border-radius: 4px; background: #91fff1; box-shadow: 0 0 15px rgba(145,255,241,.75); }
-    .token-spark { position: absolute; top: 28px; right: 24px; color: #e1d8ff; font-size: 17px; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; color: #98a5c5; font-size: 10px; }
-    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
-    .trust-row b { color: var(--green); font-size: 13px; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 2px 15px; }
-    .section-label { margin: 0 0 4px; color: #a996ff; font-size: 10px; font-weight: 900; letter-spacing: .8px; }
-    .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -.35px; }
-    .section-help { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
-    .local-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex: 0 0 auto;
-      padding: 8px 11px;
-      border: 1px solid rgba(86,214,173,.2);
-      border-radius: 999px;
-      color: #a5e8d1;
-      background: rgba(51,157,122,.085);
-      font-size: 10px;
-      font-weight: 800;
-    }
-    .local-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-    .calculator { margin: 0 0 50px; }
-    .calculator-card {
-      padding: 21px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(24,31,54,.97), rgba(17,22,40,.97));
-      box-shadow: 0 18px 50px rgba(0,0,0,.19);
-    }
-    .calculator-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .calculator-top p { margin: 0; color: #c2c9e1; font-size: 11px; }
-    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .small-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 35px;
-      padding: 0 11px;
-      border: 1px solid rgba(194,202,236,.13);
-      border-radius: 10px;
-      color: #d4daef;
-      background: rgba(255,255,255,.035);
-      cursor: pointer;
-      font-size: 10px;
-      font-weight: 800;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .small-button:hover { border-color: rgba(169,150,255,.5); background: rgba(142,118,255,.1); }
-    .small-button.danger:hover { border-color: rgba(255,145,145,.35); background: rgba(255,100,100,.08); }
-    .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .trade-side {
-      min-width: 0;
-      padding: 17px;
-      border: 1px solid rgba(195,205,239,.1);
-      border-radius: 17px;
-      background: rgba(255,255,255,.025);
-    }
-    .trade-side.mine { box-shadow: inset 0 2px rgba(146,118,255,.55); }
-    .trade-side.theirs { box-shadow: inset 0 2px rgba(114,228,224,.45); }
-    .side-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
-    .side-title { display: flex; align-items: center; gap: 10px; }
-    .side-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(193,200,235,.1); border-radius: 11px; color: #c8bbff; background: rgba(142,118,255,.12); font-size: 16px; }
-    .theirs .side-icon { color: var(--cyan); background: rgba(114,228,224,.09); }
-    .side-title h3 { margin: 0; font-size: 13px; }
-    .side-title small { display: block; margin-top: 1px; color: var(--muted); font-size: 9px; }
-    .side-total { direction: ltr; color: #f3f1ff; font-size: 13px; font-weight: 900; white-space: nowrap; }
-    .entry-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(90px, .72fr) minmax(72px, .52fr) 31px; gap: 7px; padding: 0 1px 5px; color: #8591b2; font-size: 9px; }
-    .entries { display: grid; gap: 8px; }
-    .entry-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(90px, .72fr) minmax(72px, .52fr) 31px; align-items: center; gap: 7px; }
-    .field { width: 100%; min-width: 0; height: 39px; padding: 0 10px; border: 1px solid rgba(197,205,240,.12); border-radius: 10px; outline: none; color: #f5f6ff; background: rgba(7,11,25,.35); font-size: 11px; transition: border-color .2s ease, box-shadow .2s ease; }
-    .field::placeholder { color: #7984a4; opacity: 1; }
-    .field:focus { border-color: rgba(160,140,255,.78); box-shadow: 0 0 0 3px rgba(142,118,255,.12); }
-    .value-field, .quantity-field { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
-    .remove-row { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid transparent; border-radius: 9px; color: #909bb7; background: transparent; cursor: pointer; font-size: 17px; }
-    .remove-row:hover { color: #ff9c9c; border-color: rgba(255,156,156,.17); background: rgba(255,110,110,.07); }
-    .add-row {
-      width: 100%;
-      min-height: 38px;
-      margin-top: 11px;
-      border: 1px dashed rgba(179,166,255,.27);
-      border-radius: 10px;
-      color: #c9beff;
-      background: rgba(142,118,255,.045);
-      cursor: pointer;
-      font-size: 10px;
-      font-weight: 800;
-      transition: background .2s ease, border-color .2s ease;
-    }
-    .add-row:hover { border-color: rgba(179,166,255,.55); background: rgba(142,118,255,.1); }
-    .add-row span { margin-inline-end: 5px; font-size: 14px; vertical-align: -1px; }
-    .side-empty { padding: 18px 6px; border: 1px dashed rgba(188,198,233,.1); border-radius: 10px; color: #8290af; text-align: center; font-size: 10px; }
-    .result-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(220px, .64fr);
-      align-items: center;
-      gap: 22px;
-      margin-top: 13px;
-      padding: 17px 19px;
-      border: 1px solid rgba(174,164,255,.14);
-      border-radius: 15px;
-      background: linear-gradient(105deg, rgba(123,94,236,.105), rgba(47,121,134,.07));
-    }
-    .result-title { margin: 0; font-size: 13px; }
-    .result-copy { margin: 4px 0 0; color: #a7b2d1; font-size: 10px; }
-    .result-difference { margin-top: 8px; color: #d8daf0; font-size: 11px; font-weight: 800; }
-    .balance { display: grid; gap: 7px; }
-    .balance-labels { display: flex; justify-content: space-between; gap: 10px; color: #abb5d1; font-size: 9px; }
-    .balance-labels span:first-child { color: #beadff; }
-    .balance-labels span:last-child { color: #9ce9e4; }
-    .balance-track { display: flex; direction: ltr; width: 100%; height: 9px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.07); }
-    .balance-mine { width: 50%; background: linear-gradient(90deg,#6554d9,#a088ff); transition: width .25s ease; }
-    .balance-theirs { flex: 1; background: linear-gradient(90deg,#53bfc1,#84e8d7); transition: width .25s ease; }
-    .unit-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255,191,117,.14);
-      border-radius: 12px;
-      color: #c4b79f;
-      background: rgba(255,191,117,.045);
-      font-size: 10px;
-    }
-    .unit-note b { color: var(--orange); font-size: 14px; line-height: 1.25; }
-    .reference-section { margin: 0 0 36px; }
-    .reference-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .reference-card {
-      display: flex; align-items: center; gap: 12px; min-height: 88px; padding: 15px;
-      border: 1px solid var(--line); border-radius: 16px; color: var(--text);
-      background: linear-gradient(120deg, rgba(23,31,56,.96), rgba(18,24,43,.96));
-      text-decoration: none; transition: transform .18s ease, border-color .18s ease, background .18s ease;
-    }
-    .reference-card:hover { transform: translateY(-2px); border-color: rgba(171,156,255,.42); background: linear-gradient(120deg, rgba(30,39,72,.98), rgba(21,32,54,.98)); }
-    .reference-icon { display: grid; place-items: center; flex: 0 0 43px; width: 43px; height: 43px; border: 1px solid rgba(171,156,255,.18); border-radius: 13px; background: rgba(142,118,255,.1); font-size: 22px; }
-    .reference-copy { min-width: 0; flex: 1; }
-    .reference-copy strong { display: block; font-size: 12px; }
-    .reference-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
-    .reference-arrow { color: #b9aaff; font-size: 16px; }
-    .reference-note { margin: 11px 2px 0; color: #8793b2; font-size: 10px; }
-    .value-library { margin: 0 0 46px; }
-    .library-shell {
-      padding: 22px;
-      border: 1px solid rgba(174,164,255,.17);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(24,31,54,.98), rgba(15,21,39,.98));
-      box-shadow: 0 18px 50px rgba(0,0,0,.2);
-    }
-    .library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
-    .library-search { flex: 1; min-width: 180px; }
-    .library-search input { width: 100%; height: 42px; padding: 0 14px; border: 1px solid rgba(197,205,240,.13); border-radius: 12px; outline: none; color: var(--text); background: rgba(7,11,25,.36); font-size: 11px; }
-    .library-search input:focus, .library-form input:focus, .library-form select:focus { border-color: rgba(160,140,255,.78); box-shadow: 0 0 0 3px rgba(142,118,255,.12); }
-    .library-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-chip { min-height: 34px; padding: 0 11px; border: 1px solid rgba(197,205,240,.12); border-radius: 999px; color: #b6bfd9; background: rgba(255,255,255,.025); cursor: pointer; font-size: 9px; font-weight: 800; }
-    .filter-chip[aria-pressed="true"] { border-color: rgba(166,146,255,.48); color: #f5f2ff; background: rgba(142,118,255,.17); }
-    .library-form { display: grid; grid-template-columns: minmax(130px,1.2fr) minmax(130px,.8fr) minmax(125px,.7fr) auto auto; align-items: end; gap: 9px; margin-bottom: 17px; padding: 14px; border: 1px solid rgba(197,205,240,.09); border-radius: 15px; background: rgba(255,255,255,.025); }
-    .form-field { display: grid; gap: 5px; color: #aeb8d2; font-size: 9px; font-weight: 700; }
-    .library-form input, .library-form select { width: 100%; height: 39px; padding: 0 10px; border: 1px solid rgba(197,205,240,.12); border-radius: 10px; outline: none; color: #f5f6ff; background: #11172a; font: inherit; font-size: 10px; }
-    #value-amount-input { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
-    .library-form input::placeholder { color: #7984a4; }
-    .library-form select option { color: #f5f6ff; background: #11172a; }
-    .library-submit { min-height: 39px; padding: 0 13px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(110deg,#8062f5,#6950dd); cursor: pointer; font: inherit; font-size: 10px; font-weight: 900; }
-    .library-cancel { min-height: 39px; padding: 0 11px; border: 1px solid rgba(197,205,240,.12); border-radius: 10px; color: #c3cbe2; background: transparent; cursor: pointer; font: inherit; font-size: 9px; }
-    .library-status { display: flex; justify-content: space-between; gap: 10px; margin: 0 2px 10px; color: #929db9; font-size: 9px; }
-    .library-count { color: #cfc5ff; font-weight: 900; }
-    .value-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
-    .value-card { min-width: 0; padding: 13px; border: 1px solid rgba(197,205,240,.1); border-radius: 15px; background: linear-gradient(145deg,rgba(30,37,66,.92),rgba(18,24,43,.94)); transition: transform .18s ease,border-color .18s ease; }
-    .value-card:hover { transform: translateY(-2px); border-color: rgba(171,156,255,.34); }
-    .value-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .value-card-controls { display: inline-flex; align-items: center; gap: 4px; }
-    .value-category { padding: 4px 8px; border: 1px solid rgba(171,156,255,.16); border-radius: 999px; color: #c9beff; background: rgba(142,118,255,.08); font-size: 8px; font-weight: 800; }
-    .value-remove, .value-edit { width: 27px; height: 27px; border: 1px solid transparent; border-radius: 8px; color: #8f9ab6; background: transparent; cursor: pointer; font-size: 12px; }
-    .value-edit:hover { color: #d3c9ff; border-color: rgba(171,156,255,.18); background: rgba(142,118,255,.08); }
-    .value-remove:hover { color: #ffabab; border-color: rgba(255,156,156,.18); background: rgba(255,110,110,.07); }
-    .value-name { overflow: hidden; margin: 9px 0 2px; color: #f4f3ff; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-    .value-amount { color: #a8f0dd; font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .value-amount small { margin-inline-start: 4px; color: #97a4c3; font-size: 9px; font-weight: 500; }
-    .value-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 11px; }
-    .value-action { min-height: 32px; border: 1px solid rgba(197,205,240,.1); border-radius: 9px; color: #d6d9eb; background: rgba(255,255,255,.035); cursor: pointer; font: inherit; font-size: 9px; font-weight: 800; }
-    .value-action:hover { border-color: rgba(171,156,255,.35); background: rgba(142,118,255,.1); }
-    .library-empty { grid-column: 1/-1; padding: 22px 16px; border: 1px dashed rgba(188,198,233,.16); border-radius: 13px; color: #a4aec9; text-align: center; font-size: 10px; }
-    .library-note { margin: 12px 2px 0; color: #8894b2; font-size: 9px; }
-    .footer { display: flex; justify-content: space-between; gap: 15px; padding: 18px 0 24px; border-top: 1px solid rgba(198,205,239,.09); color: #7884a2; font-size: 9px; }
-    .footer a { color: #a9b5d2; text-decoration: none; }
-    .toast {
-      position: fixed;
-      z-index: 5;
-      inset-inline-start: 50%;
-      bottom: 22px;
-      width: max-content;
-      max-width: calc(100vw - 28px);
-      padding: 11px 15px;
-      border: 1px solid rgba(196,206,245,.17);
-      border-radius: 12px;
-      color: white;
-      background: #202746;
-      box-shadow: 0 14px 40px rgba(0,0,0,.35);
-      font-size: 11px;
-      opacity: 0;
-      transform: translate(-50%, 12px);
-      pointer-events: none;
-      transition: opacity .2s ease, transform .2s ease;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%,0); }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    @media (max-width: 760px) {
-      .page { width: min(100% - 26px, 620px); }
-      .site-header { min-height: 75px; }
-      .header-nav { gap: 14px; font-size: 11px; }
-      .header-nav a:nth-child(2) { display: none; }
-      .hero { grid-template-columns: 1fr; gap: 5px; min-height: auto; margin-top: 18px; padding: 30px 26px 20px; border-radius: 22px; }
-      .hero-copy > p:not(.eyebrow) { font-size: 12px; }
-      .hero-visual { min-height: 160px; }
-      .orbit { width: 180px; height: 180px; }
-      .hero-token { width: 110px; height: 110px; border-radius: 30px; }
-      .hero-token b { font-size: 48px; }
-      .section-head { align-items: flex-start; flex-direction: column; }
-      .trade-grid { grid-template-columns: 1fr; }
-      .result-card { grid-template-columns: 1fr; }
-      .reference-grid { grid-template-columns: 1fr; gap: 8px; }
-      .reference-card { min-height: 74px; }
-      .value-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .library-form { grid-template-columns: 1fr 1fr; }
-      .library-form .form-name { grid-column: 1/-1; }
-      .library-toolbar { align-items: stretch; flex-direction: column; }
-    }
-    @media (max-width: 460px) {
-      .page { width: calc(100% - 20px); }
-      .brand-copy strong { font-size: 15px; }
-      .brand-copy small { font-size: 9px; }
-      .header-nav { gap: 8px; }
-      .header-link { font-size: 10px !important; }
-      .hero { padding: 24px 19px 14px; }
-      h1 { font-size: 30px; }
-      .hero-actions { display: grid; grid-template-columns: 1fr; }
-      .button { width: 100%; }
-      .calculator-card { padding: 12px; border-radius: 17px; }
-      .library-shell { padding: 13px; border-radius: 17px; }
-      .library-form { grid-template-columns: 1fr; padding: 11px; }
-      .library-form .form-name { grid-column: auto; }
-      .value-cards { grid-template-columns: 1fr; }
-      .library-status { flex-direction: column; }
-      .calculator-top { align-items: flex-start; flex-direction: column; }
-      .trade-side { padding: 13px 10px; }
-      .entry-head { display: none; }
-      .entry-row { grid-template-columns: minmax(0,1fr) minmax(85px,.72fr) 30px; gap: 6px; }
-      .entry-row .name-field { grid-column: 1 / 3; grid-row: 1; }
-      .entry-row .value-field { grid-column: 1; grid-row: 2; }
-      .entry-row .quantity-field { grid-column: 2; grid-row: 2; }
-      .entry-row .remove-row { grid-column: 3; grid-row: 1 / 3; height: 35px; }
-      .field { height: 37px; }
-      .footer { flex-direction: column; }
+    @media (max-width: 390px) {
+      .nav-links { gap: 9px; }
+      .nav-links a:nth-child(2) { display: none; }
+      h1 { font-size: 35px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .sort-select { width: 100%; max-width: none; }
+      .item-grid { grid-template-columns: 1fr; }
+      .item-card { padding: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
     }
-
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="معامله‌یار، صفحهٔ اصلی">
-        <span class="brand-mark" aria-hidden="true">🍓</span>
-        <span class="brand-copy"><strong>معامله‌یار</strong><small>دستیار فارسی Blox Fruits</small></span>
+  <header class="topbar">
+    <nav class="nav container" aria-label="پیمایش اصلی">
+      <a class="brand" href="#top" aria-label="خانه ارزش‌های بلوکس فروتس">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12.6 5.1c2.6-2.8 5.9-1.8 6.5-1.5-.2 3.2-2.3 5.2-5.8 5.1M12.2 7.3c-1.3-2.1-3.2-3-5.6-2.6 0 2.5 1.5 4.2 4.4 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 8.1c-1.5-1.3-5.7-1-7.3 1.2-1.5 2.2-.3 7.1 2.1 9.8 1.5 1.7 3.3 2 5.2.9 1.9 1.1 3.7.8 5.2-.9 2.4-2.7 3.6-7.6 2.1-9.8-1.6-2.2-5.8-2.5-7.3-1.2Z" fill="currentColor" opacity=".83"/></svg>
+        </span>
+        <span>ارزش‌های بلوکس فروتس<small>راهنمای معامله به زبان فارسی</small></span>
       </a>
-      <nav class="header-nav" aria-label="پیوندهای اصلی">
-        <a href="#values">ارزش‌های من</a>
-        <a href="#calculator">محاسبه‌گر</a>
-        <a class="header-link" href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">فهرست ارزش‌ها <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+      <div class="nav-links">
+        <a href="#values">ارزش‌ها</a>
+        <a href="#calculator">ماشین‌حساب معامله</a>
+        <a href="#about">درباره</a>
+      </div>
+      <a class="nav-cta" href="#values">دیدن فهرست <span aria-hidden="true">←</span></a>
+    </nav>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><i aria-hidden="true"></i> ابزار فارسی مقایسهٔ معاملهٔ Blox Fruits</p>
-          <h1 id="hero-title">معامله‌ات را با <span>عددهای خودت</span> مقایسه کن</h1>
-          <p>ارزش به‌روز را در فهرست مرجع ببین، بعد اسم و عدد هر آیتم را اینجا وارد کن. جمع دو طرف فوراً حساب می‌شود و ورودی‌ها فقط روی همین دستگاه می‌مانند.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> راهنمای فارسی معامله در بازی</span>
+          <h1>قبل از معامله،<br><em>ارزش‌ها رو بسنج.</em></h1>
+          <p class="hero-copy">ارزش میوه‌ها و آیتم‌های محبوب رو یک‌جا ببین، بینشون جست‌وجو کن و دو پیشنهاد رو کنار هم مقایسه کن. ساده و کاملاً فارسی.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">دیدن فهرست ارزش‌ها <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" href="#calculator">رفتن به محاسبه‌گر <span aria-hidden="true">↓</span></a>
+            <a class="button-primary" href="#values">مشاهده ارزش‌ها <span aria-hidden="true">←</span></a>
+            <a class="button-secondary" href="#calculator">محاسبه یک معامله</a>
           </div>
-          <div class="trust-row" aria-label="ویژگی‌های ابزار">
-            <span><b aria-hidden="true">✓</b> ارزش‌های دستی</span>
-            <span><b aria-hidden="true">✓</b> ذخیره فقط در مرورگر</span>
-            <span><b aria-hidden="true">✓</b> مقایسهٔ جمع‌ها در لحظه</span>
-          </div>
+          <p class="hero-footnote">ارزش‌ها تخمینی و بر پایه‌ی معاملات جامعه‌ی بازیکنان هستند.</p>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="orbit"></div>
-          <div class="hero-token"><b>🍈</b><span class="token-dot"></span><span class="token-spark">✧</span></div>
-        </div>
-      </section>
-
-
-
-      <section class="reference-section" id="references" aria-labelledby="reference-title">
-        <div class="section-head">
-          <div>
-            <p class="section-label">فهرست ارزش‌ها</p>
-            <h2 id="reference-title">میوه، محدود یا گیم‌پس؟</h2>
-            <p class="section-help">برای دیدن عددهای فعلی، دسته را در منبع باز کن؛ بعد ارزش را دستی وارد کن.</p>
+        <aside class="showcase" aria-label="نمونه ارزش یک میوه">
+          <div class="showcase-top">
+            <span class="showcase-label">آیتم‌های محبوب این فهرست</span>
+            <span class="update-tag">آخرین بررسی: ۸ دسامبر ۲۰۲۶</span>
           </div>
-        </div>
-        <div class="reference-grid">
-          <a class="reference-card" href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">
-            <span class="reference-icon" aria-hidden="true">🍇</span>
-            <span class="reference-copy"><strong>میوه‌ها</strong><small>فهرست ارزش میوه‌ها</small></span>
-            <span class="reference-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="reference-card" href="https://bloxfruitsvalues.com/value-list/limiteds" target="_blank" rel="noopener noreferrer">
-            <span class="reference-icon" aria-hidden="true">🏆</span>
-            <span class="reference-copy"><strong>آیتم‌های محدود</strong><small>فهرست ارزش آیتم‌های محدود</small></span>
-            <span class="reference-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="reference-card" href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">
-            <span class="reference-icon" aria-hidden="true">🎟️</span>
-            <span class="reference-copy"><strong>گیم‌پس‌ها</strong><small>فهرست ارزش گیم‌پس‌ها</small></span>
-            <span class="reference-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <p class="reference-note">این سایت ارزش‌ها را خودکار دریافت نمی‌کند؛ هر عدد را در منبع بررسی و اینجا دستی وارد کن.</p>
-      </section>
-
-      <section class="value-library" id="values" aria-labelledby="values-title">
-        <div class="section-head">
-          <div>
-            <p class="section-label">فهرست شخصی تو</p>
-            <h2 id="values-title">ارزش‌ها را اینجا ببین و ذخیره کن</h2>
-            <p class="section-help">عددها را از مرجع بررسی کن و ارزش‌های خودت را اضافه کن تا همیشه در این صفحه نمایش داده شوند.</p>
-          </div>
-          <span class="local-badge"><i aria-hidden="true"></i> ذخیره روی همین دستگاه</span>
-        </div>
-        <div class="library-shell">
-          <div class="library-toolbar">
-            <label class="library-search"><span class="sr-only">جست‌وجو در ارزش‌های ذخیره‌شده</span><input id="value-search" type="search" placeholder="جست‌وجوی میوه یا آیتم…" autocomplete="off"></label>
-            <div class="library-filters" role="group" aria-label="فیلتر دستهٔ آیتم">
-              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">همه</button>
-              <button class="filter-chip" type="button" data-filter="fruit" aria-pressed="false">میوه‌ها</button>
-              <button class="filter-chip" type="button" data-filter="limited" aria-pressed="false">محدود</button>
-              <button class="filter-chip" type="button" data-filter="gamepass" aria-pressed="false">گیم‌پس</button>
-            </div>
-          </div>
-          <form class="library-form" id="value-form">
-            <label class="form-field form-name">نام آیتم<input id="value-name" type="text" maxlength="80" placeholder="مثلاً نام میوه…" required></label>
-            <label class="form-field">دسته<select id="value-category"><option value="fruit">میوه</option><option value="limited">آیتم محدود</option><option value="gamepass">گیم‌پس</option></select></label>
-            <label class="form-field">ارزش به میلیون<input id="value-amount-input" type="text" inputmode="decimal" placeholder="مثلاً 2400 یا 2.4B" required></label>
-            <button class="library-submit" id="value-submit" type="submit">＋ ذخیرهٔ ارزش</button>
-            <button class="library-cancel" id="value-cancel" type="button" hidden>لغو ویرایش</button>
-          </form>
-          <div class="library-status"><span id="library-message">هنوز ارزشی ذخیره نشده؛ اولین موردت را اضافه کن.</span><span class="library-count" id="value-count">۰ آیتم</span></div>
-          <div class="value-cards" id="value-cards" aria-live="polite"></div>
-          <p class="library-note">این فهرست شخصی است و فقط در مرورگر همین دستگاه ذخیره می‌شود؛ ارزش‌هایش از سایت دیگری دریافت نمی‌شوند.</p>
-        </div>
-      </section>
-
-      <section class="calculator" id="calculator" aria-labelledby="calculator-title">
-        <div class="section-head">
-          <div>
-            <p class="section-label">محاسبه‌گر معامله</p>
-            <h2 id="calculator-title">دو پیشنهاد را کنار هم بگذار</h2>
-            <p class="section-help">برای هر مورد، اسم، ارزش و تعداد را وارد کن.</p>
-          </div>
-          <span class="local-badge"><i aria-hidden="true"></i> ورودی‌های شخصی تو</span>
-        </div>
-
-        <div class="calculator-card">
-          <div class="calculator-top">
-            <p>عددها با هر تغییر، دوباره محاسبه می‌شوند.</p>
-            <div class="top-actions">
-              <button class="small-button" id="share-trade" type="button"><span aria-hidden="true">↗</span> کپی پیوند معامله</button>
-              <button class="small-button danger" id="clear-trade" type="button"><span aria-hidden="true">⌫</span> پاک‌کردن همه</button>
-            </div>
-          </div>
-
-          <div class="trade-grid">
-            <section class="trade-side mine" aria-labelledby="mine-title">
-              <div class="side-head">
-                <div class="side-title">
-                  <span class="side-icon" aria-hidden="true">↑</span>
-                  <span><h3 id="mine-title">پیشنهاد تو</h3><small>چیزهایی که می‌دهی</small></span>
-                </div>
-                <strong class="side-total" id="mine-total">۰</strong>
-              </div>
-              <div class="entry-head" aria-hidden="true"><span>نام آیتم</span><span>ارزش · M/B</span><span>تعداد</span><span></span></div>
-              <div class="entries" id="mine-entries"></div>
-              <button class="add-row" type="button" data-side="mine"><span aria-hidden="true">＋</span> افزودن آیتم</button>
-            </section>
-
-            <section class="trade-side theirs" aria-labelledby="theirs-title">
-              <div class="side-head">
-                <div class="side-title">
-                  <span class="side-icon" aria-hidden="true">↓</span>
-                  <span><h3 id="theirs-title">پیشنهاد طرف مقابل</h3><small>چیزهایی که می‌گیری</small></span>
-                </div>
-                <strong class="side-total" id="theirs-total">۰</strong>
-              </div>
-              <div class="entry-head" aria-hidden="true"><span>نام آیتم</span><span>ارزش · M/B</span><span>تعداد</span><span></span></div>
-              <div class="entries" id="theirs-entries"></div>
-              <button class="add-row" type="button" data-side="theirs"><span aria-hidden="true">＋</span> افزودن آیتم</button>
-            </section>
-          </div>
-
-          <div class="result-card" aria-live="polite">
+          <div class="spotlight">
+            <div class="fruit-glyph" aria-hidden="true">🐉</div>
             <div>
-              <h3 class="result-title" id="result-title">برای شروع، آیتم‌ها و ارزش‌هایشان را وارد کن</h3>
-              <p class="result-copy" id="result-copy">این مقایسه فقط بر پایهٔ عددهایی است که خودت وارد می‌کنی.</p>
-              <div class="result-difference" id="result-difference">فاصلهٔ عددی: ۰</div>
+              <h2 class="spotlight-name">دراگون غربی</h2>
             </div>
-            <div class="balance" aria-label="نسبت جمع عددی دو پیشنهاد">
-              <div class="balance-labels"><span>پیشنهاد تو</span><span>طرف مقابل</span></div>
-              <div class="balance-track"><div class="balance-mine" id="mine-bar"></div><div class="balance-theirs" id="theirs-bar"></div></div>
+            <div class="spotlight-value"><strong>۲٫۸۸ میلیارد</strong><span>ارزش معامله</span></div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>۹۳</strong><span>آیتم در فهرست</span></div>
+            <div class="mini-stat"><strong>۳ دسته</strong><span>برای جست‌وجو</span></div>
+            <div class="mini-stat"><strong>۱۰۰٪</strong><span>رابط فارسی</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="values">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">فهرست ارزش‌ها</p>
+            <h2>آیتم موردنظرت رو پیدا کن</h2>
+            <p class="section-subtitle">نام فارسی یا انگلیسی رو جست‌وجو کن؛ می‌تونی فهرست رو بر اساس دسته، ارزش یا محبوبیت مرتب کنی.</p>
+          </div>
+          <span class="last-updated">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            نمونه ارزش‌ها: ۸ دسامبر ۲۰۲۶
+          </span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input class="search-input" id="search" type="search" placeholder="جست‌وجوی میوه یا آیتم…" autocomplete="off" aria-label="جست‌وجو در فهرست ارزش‌ها">
+          </label>
+          <select class="sort-select" id="sort" aria-label="مرتب‌سازی">
+            <option value="value-desc">بیشترین ارزش</option>
+            <option value="value-asc">کمترین ارزش</option>
+            <option value="demand-desc">بیشترین محبوبیت</option>
+            <option value="name">نام فارسی</option>
+          </select>
+          <div class="filters" role="group" aria-label="فیلتر دسته‌بندی">
+            <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">همه</button>
+            <button class="filter-btn" type="button" data-category="fruit" aria-pressed="false">میوه‌ها</button>
+            <button class="filter-btn" type="button" data-category="limited" aria-pressed="false">محدود</button>
+            <button class="filter-btn" type="button" data-category="gamepass" aria-pressed="false">گیم‌پس</button>
+          </div>
+        </div>
+        <div class="results-line">
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+          <div class="results-actions">
+            <button class="favorite-filter" id="favorite-filter" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> علاقه‌مندی‌ها</button>
+            <div class="view-switch" role="group" aria-label="نوع نمایش فهرست">
+              <button class="view-btn active" type="button" data-view="cards" aria-pressed="true">کارت‌ها</button>
+              <button class="view-btn" type="button" data-view="table" aria-pressed="false">جدول</button>
             </div>
           </div>
-
-          <div class="unit-note"><b aria-hidden="true">i</b><span>ارزش را به میلیون وارد کن یا پسوند <span dir="ltr">M</span>/<span dir="ltr">B</span> بنویس؛ مثلاً <span dir="ltr">2400</span> و <span dir="ltr">2.4B</span> یکسان‌اند. رقم‌های فارسی و انگلیسی پذیرفته می‌شوند.</span></div>
         </div>
-      </section>
+        <div class="item-grid" id="item-grid" aria-live="polite"></div>
+      </div>
+    </section>
 
+    <section class="section calc-section" id="calculator">
+      <div class="container">
+        <div class="calc-shell">
+          <div class="calc-top">
+            <div>
+              <p class="section-kicker">ماشین‌حساب معامله</p>
+              <h2>دو پیشنهاد رو با هم مقایسه کن</h2>
+              <p class="section-subtitle">آیتم‌ها رو به هر طرف اضافه کن تا جمع ارزش‌ها رو ببینی.</p>
+            </div>
+            <button class="clear-btn" id="clear-trade" type="button">پاک‌کردن فهرست</button>
+          </div>
+          <div class="trade-columns">
+            <section class="trade-side" aria-label="پیشنهاد تو">
+              <div class="trade-side-head"><h3 class="trade-side-title">پیشنهاد تو</h3><span class="trade-total" id="total-you">۰</span></div>
+              <div class="add-row"><select class="item-select" id="select-you" aria-label="انتخاب آیتم برای پیشنهاد تو"></select><button class="add-item-btn" data-side="you" type="button">افزودن</button></div>
+              <div class="trade-items" id="items-you"></div>
+            </section>
+            <section class="trade-side" aria-label="پیشنهاد طرف مقابل">
+              <div class="trade-side-head"><h3 class="trade-side-title">پیشنهاد طرف مقابل</h3><span class="trade-total" id="total-them">۰</span></div>
+              <div class="add-row"><select class="item-select" id="select-them" aria-label="انتخاب آیتم برای پیشنهاد طرف مقابل"></select><button class="add-item-btn" data-side="them" type="button">افزودن</button></div>
+              <div class="trade-items" id="items-them"></div>
+            </section>
+          </div>
+          <div class="trade-result" id="trade-result" data-state="empty" aria-live="polite"><span class="result-mark" aria-hidden="true">↔</span><span>برای شروع، به هر طرف یک آیتم اضافه کن.</span></div>
+          <p class="calc-note">این محاسبه فقط جمع عددی ارزش‌ها را می‌سنجد؛ محبوبیت و سلیقه‌ی هر بازیکن هم روی معامله اثر دارد.</p>
+        </div>
 
-    </main>
+        <div class="info-strip" id="about">
+          <article class="info-box">
+            <h3>ارزش‌ها از کجا آمده‌اند؟</h3>
+            <p>این صفحه ۹۳ آیتم میوه، محدود و گیم‌پس را بر پایه‌ی فهرست مرجع بررسی‌شده در ۸ دسامبر ۲۰۲۶ نشان می‌دهد. ارزش‌ها رسمی نیستند، ممکن است بین فهرست‌ها تفاوت داشته باشند و در این صفحه خودکار به‌روز نمی‌شوند.</p>
+            <a class="source-link" href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noopener noreferrer">دیدن فهرست مرجع <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="info-box">
+            <h3>یک نکته پیش از تأیید معامله</h3>
+            <p>تصویرهای اختصاصی آیتم‌ها از فایل‌های مرجع ارزش‌ها بارگذاری می‌شوند. اگر تصویری در دسترس نباشد، تصویر پایه‌ی همان میوه یا نگاره‌ی جایگزین نشان داده می‌شود. ارزش‌ها مطابق فهرست ۹۳ آیتمیِ به‌روزشده در ۸ دسامبر ۲۰۲۶ هستند و خودکار تازه نمی‌شوند. <a href="https://bloxfruitsvalues.com/value-list" target="_blank" rel="noreferrer">منبع تصویرها و ارزش‌ها</a></p>
+            <a class="source-link" href="https://fruityblox.com/trading" target="_blank" rel="noopener noreferrer">دیدن فهرست تصویری میوه‌ها <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <span>معامله‌یار · محاسبه بر پایهٔ ورودی کاربر</span>
-      <span>این ابزار مستقل است و با هر معامله‌ای، بررسی شخصی انجام بده.</span>
-    </footer>
-  </div>
+  <footer class="footer">
+    <div class="container footer-inner"><span class="footer-brand">ارزش‌های بلوکس فروتس</span><span>یک راهنمای هواداری؛ وابسته به سازندگان بازی یا Roblox نیست.</span></div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      "use strict";
-      const STORAGE_KEY = "moamelayar-custom-trades-v1";
-      const VALUE_KEY = "moamelayar-custom-values-v1";
-      const sides = ["mine", "theirs"];
-      const numberFa = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
-      let state = { mine: [], theirs: [] };
-      let valueLibrary = [];
-      let activeFilter = "all";
-      let editingValueId = null;
-      let toastTimer = null;
+    const makeIconImage = (icon, color) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="18" fill="${color}"/><circle cx="40" cy="40" r="29" fill="rgba(255,255,255,.045)"/><text x="40" y="43" text-anchor="middle" dominant-baseline="middle" font-size="36" font-family="Arial">${icon}</text></svg>`)}`;
+    const makeItem = (id,name,en,category,rarity,value,demand,trend,icon,color,slug=null) => {
+      const fallbackImage = makeIconImage(icon,color);
+      const baseImage = slug ? `https://fruityblox.com/images/fruits/${slug}.webp` : "";
+      return {id,name,en,category,rarity,value,demand,trend,icon,color,fallbackImage,baseImage,wikiImage:"",image:baseImage || fallbackImage};
+    };
+    const items = [
+      makeItem("dragon-west","دراگون غربی","West Dragon","fruit","افسانه‌ای",2880000000,8,"stable","🐉","rgba(250,124,92,.18)","west-dragon"),
+      makeItem("dragon-east","دراگون شرقی","East Dragon","fruit","افسانه‌ای",2400000000,8,"stable","🐲","rgba(246,105,91,.18)","east-dragon"),
+      makeItem("kitsune","کیتسونه","Kitsune","fruit","افسانه‌ای",480000000,9,"overpaid","🦊","rgba(248,159,88,.18)","kitsune"),
+      makeItem("control","کنترل","Control","fruit","افسانه‌ای",90000000,7,"stable","🌀","rgba(177,117,242,.18)","control"),
+      makeItem("magnet","مگنت","Magnet","fruit","افسانه‌ای",330000000,8,"soon","🧲","rgba(119,155,255,.18)","magnet"),
+      makeItem("yeti","یتی","Yeti","fruit","افسانه‌ای",70000000,6,"underpaid","❄️","rgba(113,203,238,.18)","yeti"),
+      makeItem("gas","گاز","Gas","fruit","افسانه‌ای",60000000,10,"overpaid","☁️","rgba(143,211,150,.18)","gas"),
+      makeItem("tiger","تایگر","Tiger","fruit","افسانه‌ای",80000000,7,"underpaid","🐅","rgba(255,174,77,.18)","tiger"),
+      makeItem("lightning","لایتنینگ","Lightning","fruit","افسانه‌ای",20000000,6,"stable","⚡","rgba(255,221,104,.18)","lightning"),
+      makeItem("venom","ونوم","Venom","fruit","افسانه‌ای",100000000,7,"soon","🐍","rgba(170,116,232,.18)","venom"),
+      makeItem("dough","خمیر","Dough","fruit","افسانه‌ای",30000000,10,"overpaid","🍩","rgba(250,176,114,.18)","dough"),
+      makeItem("pain","پین","Pain","fruit","افسانه‌ای",10000000,5,"stable","💢","rgba(239,111,128,.18)","pain"),
+      makeItem("trex","تی‌رکس","T-Rex","fruit","افسانه‌ای",20000000,8,"stable","🦖","rgba(110,216,138,.18)","t-rex"),
+      makeItem("gravity","گراویتی","Gravity","fruit","افسانه‌ای",10000000,5,"stable","🪐","rgba(126,149,255,.18)","gravity"),
+      makeItem("mammoth","ماموت","Mammoth","fruit","افسانه‌ای",10000000,5,"stable","🦣","rgba(183,148,119,.18)","mammoth"),
+      makeItem("spirit","اسپیریت","Spirit","fruit","افسانه‌ای",10000000,7,"stable","👻","rgba(171,139,255,.18)","spirit"),
+      makeItem("shadow","شدو","Shadow","fruit","افسانه‌ای",6500000,5,"stable","🌑","rgba(101,111,177,.2)","shadow"),
+      makeItem("portal","پورتال","Portal","fruit","افسانه‌ای",10000000,10,"overpaid","🟣","rgba(167,119,250,.18)","portal"),
+      makeItem("buddha","بودا","Buddha","fruit","افسانه‌ای",10000000,10,"overpaid","✨","rgba(255,217,105,.18)","buddha"),
+      makeItem("blizzard","بلاززارد","Blizzard","fruit","افسانه‌ای",5000000,5,"stable","🌨️","rgba(114,196,255,.18)","blizzard"),
+      makeItem("creation","کرییشن","Creation","fruit","افسانه‌ای",2000000,2,"stable","🪄","rgba(186,146,255,.18)","creation"),
+      makeItem("phoenix","فونیکس","Phoenix","fruit","افسانه‌ای",2750000,3,"stable","🔥","rgba(255,132,80,.18)","phoenix"),
+      makeItem("sound","ساوند","Sound","fruit","افسانه‌ای",2500000,4,"stable","🔊","rgba(94,199,235,.18)","sound"),
+      makeItem("spider","اسپایدر","Spider","fruit","افسانه‌ای",1500000,2,"stable","🕷️","rgba(160,130,255,.18)","spider"),
+      makeItem("love","لاو","Love","fruit","افسانه‌ای",1500000,3,"stable","💗","rgba(255,110,164,.18)","love"),
+      makeItem("magma","ماگما","Magma","fruit","کمیاب",1150000,5,"overpaid","🌋","rgba(255,100,80,.18)","magma"),
+      makeItem("quake","کوئیک","Quake","fruit","افسانه‌ای",1000000,2,"stable","🌊","rgba(93,186,238,.18)","quake"),
+      makeItem("diamond","دایموند","Diamond","fruit","غیرمعمول",1000000,2,"stable","💎","rgba(108,211,231,.18)","diamond"),
+      makeItem("light","لایت","Light","fruit","کمیاب",800000,2,"stable","☀️","rgba(255,226,116,.18)","light"),
+      makeItem("ghost","گوست","Ghost","fruit","کمیاب",800000,1,"stable","👻","rgba(188,198,255,.18)","ghost"),
+      makeItem("eagle","ایگل","Eagle","fruit","غیرمعمول",800000,2,"stable","🦅","rgba(132,188,147,.18)","eagle"),
+      makeItem("rubber","رابر","Rubber","fruit","کمیاب",700000,1,"stable","🟠","rgba(255,146,100,.18)","rubber"),
+      makeItem("ice","آیس","Ice","fruit","غیرمعمول",550000,2,"stable","🧊","rgba(108,207,255,.18)","ice"),
+      makeItem("sand","سند","Sand","fruit","غیرمعمول",420000,1,"stable","🏜️","rgba(225,190,116,.18)","sand"),
+      makeItem("dark","دارک","Dark","fruit","غیرمعمول",400000,1,"stable","🌘","rgba(121,129,183,.2)","dark"),
+      makeItem("flame","فلیم","Flame","fruit","غیرمعمول",250000,1,"stable","🔥","rgba(255,121,73,.18)","flame"),
+      makeItem("spike","اسپایک","Spike","fruit","معمولی",180000,1,"stable","📌","rgba(225,126,126,.18)","spike"),
+      makeItem("smoke","اسموک","Smoke","fruit","معمولی",100000,1,"stable","💨","rgba(182,194,210,.18)","smoke"),
+      makeItem("bomb","بامب","Bomb","fruit","معمولی",80000,1,"stable","💣","rgba(103,183,134,.18)","bomb"),
+      makeItem("spring","اسپرینگ","Spring","fruit","معمولی",60000,1,"stable","🌀","rgba(112,199,158,.18)","spring"),
+      makeItem("blade","بلید","Blade","fruit","معمولی",50000,1,"stable","🗡️","rgba(179,192,208,.18)","blade"),
+      makeItem("spin","اسپین","Spin","fruit","معمولی",7500,1,"stable","🌪️","rgba(123,197,223,.18)","spin"),
+      makeItem("rocket","راکت","Rocket","fruit","معمولی",5000,1,"stable","🚀","rgba(252,152,105,.18)","rocket"),
 
-      function parseLocalizedNumber(value) {
-        const normalized = String(value == null ? "" : value)
-          .trim()
-          .replace(/[۰-۹]/g, function (digit) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)); })
-          .replace(/[٠-٩]/g, function (digit) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)); })
-          .replace(/[٬,،\s]/g, "")
-          .replace(/٫/g, ".");
-        const parsed = Number(normalized);
-        return Number.isFinite(parsed) ? parsed : 0;
+      makeItem("perm-dragon-token","توکن دائمی دراگون","Permanent Dragon Token","limited","محدود",null,6,"overpaid","🐉","rgba(242,132,97,.18)","west-dragon"),
+      makeItem("hellfire-gas","گاز جهنمی","Hellfire Gas","limited","محدود",110000000,7,"soon","🔥","rgba(255,108,72,.18)","gas"),
+      makeItem("doghouse","خانه سگ (شکست قاب)","Doghouse (Frame Break)","limited","محدود",11520000000,7,"soon","🏠","rgba(198,146,105,.18)","blade"),
+      makeItem("rabid-dog-blade","تیغه سگ هار","Rabid Dog Blade","limited","محدود",18240000000,6,"soon","🐕","rgba(245,138,95,.18)","blade"),
+      makeItem("dog-blade","تیغه سگ","Dog Blade","limited","محدود",1650000000,7,"soon","🐕","rgba(228,156,100,.18)","blade"),
+      makeItem("fiend-yeti","یتی دیو","Fiend Yeti","limited","محدود",1280000000,8,"soon","👹","rgba(151,115,210,.18)","yeti"),
+      makeItem("galaxy-kitsune","کیتسونه آسمانی کهکشانی","Galaxy Empyrean Kitsune","limited","محدود",10560000000,10,"overpaid","🌌","rgba(154,120,255,.2)","kitsune"),
+      makeItem("ember-dragon","دراگون غربی اخگری","Ember West Dragon","limited","محدود",7680000000,10,"rising","🐉","rgba(255,127,83,.2)","west-dragon"),
+      makeItem("crimson-kitsune","کیتسونه آسمانی سرخ","Crimson Empyrean Kitsune","limited","محدود",8220000000,10,"rising","🦊","rgba(239,88,102,.2)","kitsune"),
+      makeItem("vibes-frame-break","وایبز (شکست قاب)","Vibes (Frame Break)","limited","محدود",11840000000,7,"soon","🌈","rgba(192,123,255,.2)"),
+      makeItem("arcsteel-magnet","مگنت فولادآهنی","Arcsteel Magnet","limited","محدود",2800000000,8,"soon","🧲","rgba(119,155,255,.2)","magnet"),
+      makeItem("runic-fiend","دیو رونیک","Runic Fiend","limited","محدود",2490000000,9,"stable","🔮","rgba(163,126,243,.2)","yeti"),
+      makeItem("starlight-gravity","گراویتی نورستاره","Starlight Gravity","limited","محدود",320000000,8,"stable","🌟","rgba(126,149,255,.2)","gravity"),
+      makeItem("scarlet-ghost","گوست سرخ","Scarlet Ghost","limited","محدود",20000000,2,"stable","👻","rgba(248,103,133,.2)","ghost"),
+      makeItem("lime-blade","بلید لیمویی","Lime Blade","limited","محدود",10000000,1,"stable","🗡️","rgba(157,217,104,.2)","blade"),
+      makeItem("meme-meme","میم‌میم","Meme-Meme","limited","محدود",6330000000,7,"stable","🎭","rgba(226,114,206,.2)"),
+      makeItem("divine-portal","پورتال الهی","Divine Portal","limited","محدود",2190000000,8,"soon","🟣","rgba(167,119,250,.2)","portal"),
+      makeItem("parrot","طوطی","Parrot","limited","محدود",7860000000,4,"stable","🦜","rgba(94,216,148,.2)"),
+      makeItem("purple-lightning","لایتنینگ بنفش","Purple Lightning","limited","محدود",5580000000,7,"stable","⚡","rgba(171,120,252,.2)","lightning"),
+      makeItem("red-lightning","لایتنینگ قرمز","Red Lightning","limited","محدود",2160000000,7,"soon","⚡","rgba(255,105,105,.2)","lightning"),
+      makeItem("yellow-lightning","لایتنینگ زرد","Yellow Lightning","limited","محدود",140000000,10,"soon","⚡","rgba(255,221,104,.2)","lightning"),
+      makeItem("green-lightning","لایتنینگ سبز","Green Lightning","limited","محدود",200000000,8,"stable","⚡","rgba(113,225,143,.2)","lightning"),
+      makeItem("werewolf","گرگینه","Werewolf","limited","محدود",800000000,6,"stable","🐺","rgba(166,145,198,.2)","tiger"),
+      makeItem("rose-quartz-diamond","دایموند کوارتز صورتی","Rose Quartz Diamond","limited","محدود",180000000,5,"stable","💎","rgba(255,148,202,.2)","diamond"),
+      makeItem("emerald-diamond","دایموند زمردی","Emerald Diamond","limited","محدود",150000000,4,"stable","💎","rgba(97,221,162,.2)","diamond"),
+      makeItem("topaz-diamond","دایموند توپاز","Topaz Diamond","limited","محدود",10000000,1,"stable","💎","rgba(255,198,95,.2)","diamond"),
+      makeItem("ruby-diamond","دایموند یاقوتی","Ruby Diamond","limited","محدود",80000000,4,"stable","💎","rgba(242,89,117,.2)","diamond"),
+      makeItem("dragon-token","توکن دراگون","Dragon Token","limited","محدود",null,4,"overpaid","🐉","rgba(242,132,97,.18)","west-dragon"),
+      makeItem("eclipse","کسوف","Eclipse","limited","محدود",null,10,"overpaid","🌘","rgba(101,111,177,.2)"),
+      makeItem("super-spirit-pain","پین اسپیریت برتر","Super Spirit Pain","limited","محدود",3330000000,8,"soon","✨","rgba(192,142,255,.2)","pain"),
+      makeItem("torment-pain","پین عذاب","Torment Pain","limited","محدود",80000000,4,"stable","💢","rgba(195,114,235,.2)","pain"),
+      makeItem("sadness-pain","پین اندوه","Sadness Pain","limited","محدود",680000000,6,"stable","💧","rgba(114,174,238,.2)","pain"),
+      makeItem("frustration-pain","پین سرخوردگی","Frustration Pain","limited","محدود",350000000,5,"stable","💢","rgba(236,113,137,.2)","pain"),
+      makeItem("celestial-pain","پین آسمانی","Celestial Pain","limited","محدود",1410000000,8,"soon","🌠","rgba(179,144,255,.2)","pain"),
+      makeItem("eagle-requiem","ایگل مرثیه","Eagle Requiem","limited","محدود",190000000,4,"stable","🦅","rgba(144,171,233,.2)","eagle"),
+      makeItem("eagle-glacier","ایگل یخی","Eagle Glacier","limited","محدود",25000000,2,"stable","🦅","rgba(129,205,241,.2)","eagle"),
+      makeItem("eagle-matrix","ایگل ماتریکس","Eagle Matrix","limited","محدود",340000000,5,"stable","🦅","rgba(136,164,230,.2)","eagle"),
+      makeItem("celebration-bomb","بمب جشن","Celebration Bomb","limited","محدود",15000000,2,"stable","💣","rgba(255,189,92,.2)","bomb"),
+      makeItem("azura-bomb","بمب آزورا","Azura Bomb","limited","محدود",470000000,4,"stable","💣","rgba(96,164,235,.2)","bomb"),
+      makeItem("thermite-bomb","بمب ترمایت","Thermite Bomb","limited","محدود",400000000,4,"stable","💣","rgba(246,123,91,.2)","bomb"),
+      makeItem("nuclear-bomb","بمب هسته‌ای","Nuclear Bomb","limited","محدود",440000000,4,"stable","☢️","rgba(143,205,112,.2)","bomb"),
+
+      makeItem("fruit-notifier","ردیاب میوه","Fruit Notifier","gamepass","گیم‌پس",2640000000,9,"stable","🔔","rgba(255,194,91,.2)"),
+      makeItem("dark-blade","تیغه تاریک","Dark Blade","gamepass","گیم‌پس",780000000,9,"stable","⚔️","rgba(132,143,255,.2)"),
+      makeItem("mythical-scrolls","طومارهای افسانه‌ای","Mythical Scrolls","gamepass","گیم‌پس",1110000000,4,"stable","📜","rgba(229,177,105,.2)"),
+      makeItem("legendary-scrolls","طومارهای کمیاب","Legendary Scrolls","gamepass","گیم‌پس",510000000,3,"stable","📜","rgba(220,173,112,.2)"),
+      makeItem("fruit-storage","یک جایگاه میوه","+1 Fruit Storage","gamepass","گیم‌پس",270000000,10,"overpaid","🎒","rgba(86,209,178,.2)"),
+      makeItem("mastery","۲ برابر مهارت","2x Mastery","gamepass","گیم‌پس",300000000,10,"overpaid","📖","rgba(229,177,105,.2)"),
+      makeItem("money","۲ برابر پول","2x Money","gamepass","گیم‌پس",300000000,10,"overpaid","🪙","rgba(246,204,98,.2)"),
+      makeItem("boss-drops","۲ برابر جایزه باس","2x Boss Drops","gamepass","گیم‌پس",180000000,8,"overpaid","🛡️","rgba(240,140,110,.2)"),
+      makeItem("fast-boats","قایق‌های سریع","Fast Boats","gamepass","گیم‌پس",180000000,9,"overpaid","⛵","rgba(89,186,242,.2)")
+    ];
+    const imageFiles = {
+      "dragon-west":"Dragon (West) Fruit.png",
+      "dragon-east":"Dragon (East) Fruit.png",
+      kitsune:"Kitsune Fruit.png", control:"Control Fruit.png", magnet:"Magnet Fruit.png", yeti:"Yeti Fruit.png",
+      gas:"Gas Fruit.png", tiger:"Tiger Fruit.png", lightning:"Lightning Fruit.png", venom:"Venom Fruit.png",
+      dough:"Dough Fruit.png", pain:"Pain Fruit.png", trex:"T-Rex Fruit.png", gravity:"Gravity Fruit.png",
+      mammoth:"Mammoth Fruit.png", spirit:"Spirit Fruit.png", shadow:"Shadow Fruit.png", portal:"Portal Fruit.png",
+      buddha:"Buddha Fruit.png", blizzard:"Blizzard Fruit.png", creation:"Creation Fruit.png", phoenix:"Phoenix Fruit.png",
+      sound:"Sound Fruit.png", spider:"Spider Fruit.png", love:"Love Fruit.png", magma:"Magma Fruit.png",
+      quake:"Quake Fruit.png", diamond:"Diamond Fruit.png", light:"Light Fruit.png", ghost:"Ghost Fruit.png",
+      eagle:"Eagle Fruit.png", rubber:"Rubber Fruit.png", ice:"Ice Fruit.png", sand:"Sand Fruit.png",
+      dark:"Dark Fruit.png", flame:"Flame Fruit.png", spike:"Spike Fruit.png", smoke:"Smoke Fruit.png",
+      bomb:"Bomb Fruit.png", spring:"Spring Fruit.png", blade:"Blade Fruit.png", spin:"Spin Fruit.png", rocket:"Rocket Fruit.png",
+      "perm-dragon-token":"Dragon Token (Permanent).png",
+      "hellfire-gas":"Hellfire Fruit.png",
+      doghouse:"Doghouse (Frame Break) Profile Background.png",
+      "rabid-dog-blade":"Rabid Skin.png",
+      "dog-blade":"Dog Blade.png",
+      "fiend-yeti":"Fiend Fruit.png",
+      "galaxy-kitsune":"Empyrean Fruit (Galaxy).png",
+      "ember-dragon":"Ember Dragon Fruit (West).png",
+      "crimson-kitsune":"Empyrean Fruit.png",
+      "vibes-frame-break":"Vibes (Frame Break) Profile Background.png",
+      "arcsteel-magnet":"Arcsteel Magnet Fruit.png",
+      "runic-fiend":"Runic Fiend Fruit.png",
+      "starlight-gravity":"Starlight Gravity Fruit.png",
+      "scarlet-ghost":"Scarlet Ghost Fruit.png",
+      "lime-blade":"Lime Blade Fruit.png",
+      "meme-meme":"Meme Fruit.png",
+      "divine-portal":"Divine Portal Fruit.png",
+      parrot:"ParrotMug.png",
+      "purple-lightning":"Purple Lightning Fruit.png",
+      "red-lightning":"Red Lightning Fruit.png",
+      "yellow-lightning":"Yellow Lightning Fruit.png",
+      "green-lightning":"Green Lightning Fruit.png",
+      werewolf:"Werewolf Fruit.png",
+      "rose-quartz-diamond":"Rose Quartz Diamond Fruit.png",
+      "emerald-diamond":"Emerald Diamond Fruit.png",
+      "topaz-diamond":"Topaz Diamond Fruit.png",
+      "ruby-diamond":"Ruby Diamond Fruit.png",
+      "dragon-token":"Dragon Token (Physical).png",
+      eclipse:"Dragon (West) Eclipse.png",
+      "super-spirit-pain":"Super Spirit Pain Fruit.png",
+      "torment-pain":"Torment Fruit.png",
+      "sadness-pain":"Sadness Fruit.png",
+      "frustration-pain":"Frustration Fruit.png",
+      "celestial-pain":"Celestial Fruit.png",
+      "eagle-requiem":"Requiem Eagle Fruit.png",
+      "eagle-glacier":"Glacier Eagle Fruit.png",
+      "eagle-matrix":"Matrix Eagle Fruit.png",
+      "celebration-bomb":"Celebration Bomb Fruit.png",
+      "azura-bomb":"Azura Bomb Fruit.png",
+      "thermite-bomb":"Thermite Bomb Fruit.png",
+      "nuclear-bomb":"Nuclear Bomb Fruit.png",
+      "fruit-notifier":"BadgeFruitNotifier.png",
+      "dark-blade":"BadgeDarkBlade.png",
+      "mythical-scrolls":"BadgeMythicalScrollx3.png",
+      "legendary-scrolls":"BadgeLegendaryScrollx5.png",
+      "fruit-storage":"BadgeFruitStorage.png",
+      mastery:"BadgeMasteryx2.png",
+      money:"BadgeMoneyx2.png",
+      "boss-drops":"BadgeBossDrops.png",
+      "fast-boats":"BadgeBoats.png"
+    };
+    for (const item of items) {
+      if (imageFiles[item.id]) {
+        item.wikiImage = `https://blox-fruits.fandom.com/wiki/Special:FilePath/${encodeURIComponent(imageFiles[item.id])}`;
+        item.image = item.wikiImage;
       }
+    }
+    const referenceImages = {
+      "arcsteel-magnet": "https://bloxfruitsvalues.com/media/01/013089b920afe6b3b4464d19d8e454c1.webp?format=webp&v=unmarked-v1&w=256",
+      "azura-bomb": "https://bloxfruitsvalues.com/media/4c/4c99a07ed67be85de09cd36868a3235b.webp?format=webp&v=unmarked-v1&w=256",
+      "blade": "https://bloxfruitsvalues.com/media/a3/a3de35a531fe40d2af9c2958846ebf6b.webp?format=webp&v=unmarked-v1&w=256",
+      "blizzard": "https://bloxfruitsvalues.com/media/fa/fa62f3569e90c38b5aefeee6fc2af9ce.webp?format=webp&v=unmarked-v1&w=256",
+      "bomb": "https://bloxfruitsvalues.com/media/3c/3cb952a84c4d20feb26b80707c6b0f17.webp?format=webp&v=unmarked-v1&w=256",
+      "boss-drops": "https://bloxfruitsvalues.com/media/45/453f7c26593d7b059fa7f7e488a41856.webp?format=webp&v=unmarked-v1&w=256",
+      "buddha": "https://bloxfruitsvalues.com/media/c7/c71b46da1bffcd3edf5d87d076c62f60.webp?format=webp&v=unmarked-v1&w=256",
+      "celebration-bomb": "https://bloxfruitsvalues.com/media/c3/c37cd11fdcf1fb77d966d737a54c4648.webp?format=webp&v=unmarked-v1&w=256",
+      "celestial-pain": "https://bloxfruitsvalues.com/media/e1/e1ac0dcbb727a9d56c68a10c46f02dc0.webp?format=webp&v=unmarked-v1&w=256",
+      "control": "https://bloxfruitsvalues.com/media/41/41ddcb1e5dba34a35a010c7d6cb45800.webp?format=webp&v=unmarked-v1&w=256",
+      "creation": "https://bloxfruitsvalues.com/media/52/5263bc08c5d387929a70e02a213d2569.webp?format=webp&v=unmarked-v1&w=256",
+      "crimson-kitsune": "https://bloxfruitsvalues.com/media/fe/fed7ecb544feb3a8179983c476f88c75.webp?format=webp&v=unmarked-v1&w=256",
+      "dark": "https://bloxfruitsvalues.com/media/d0/d0ccc7803d9a10384cf20fa33a1e6a9b.webp?format=webp&v=unmarked-v1&w=256",
+      "dark-blade": "https://bloxfruitsvalues.com/media/ca/ca452c3c6850d4b3345c79479b3ba582.webp?format=webp&v=unmarked-v1&w=256",
+      "diamond": "https://bloxfruitsvalues.com/media/9f/9f1c3cd85339a179dd6cfe90e5ed9485.webp?format=webp&v=unmarked-v1&w=256",
+      "divine-portal": "https://bloxfruitsvalues.com/media/d6/d65f47eaea34cf5f802024b179ba7ba4.webp?format=webp&v=unmarked-v1&w=256",
+      "dog-blade": "https://bloxfruitsvalues.com/media/74/74147de53f653420fa898ff4808e299d.webp?format=webp&v=unmarked-v1&w=256",
+      "doghouse": "https://bloxfruitsvalues.com/media/aa/aa573a9e5d42e8f5a2c2c8594d6a8686.webp?format=webp&v=unmarked-v1&w=256",
+      "dough": "https://bloxfruitsvalues.com/media/6b/6be0e12c04ffccf8b262a1c88d3e4424.webp?format=webp&v=unmarked-v1&w=256",
+      "dragon-east": "https://bloxfruitsvalues.com/media/c8/c8bf0f9c4b5577d113bbffe22dab99b3.webp?format=webp&v=unmarked-v1&w=256",
+      "dragon-token": "https://bloxfruitsvalues.com/media/4e/4e1a235160d54beefdce9f194f21059a.webp?format=webp&v=unmarked-v1&w=256",
+      "dragon-west": "https://bloxfruitsvalues.com/media/bb/bbe7a328bff2ff55843ded780eb26b8a.webp?format=webp&v=unmarked-v1&w=256",
+      "eagle": "https://bloxfruitsvalues.com/media/8e/8ebe1c3766f045be45d3811c970b2db5.webp?format=webp&v=unmarked-v1&w=256",
+      "eagle-glacier": "https://bloxfruitsvalues.com/media/58/58122e043fa08cddd8ac4564effd023b.webp?format=webp&v=unmarked-v1&w=256",
+      "eagle-matrix": "https://bloxfruitsvalues.com/media/62/62f87064d2b3735ea55f9885dd6d96fa.webp?format=webp&v=unmarked-v1&w=256",
+      "eagle-requiem": "https://bloxfruitsvalues.com/media/f0/f0a90bf7702c6b4fe783f4a62c0a14b7.webp?format=webp&v=unmarked-v1&w=256",
+      "eclipse": "https://bloxfruitsvalues.com/media/ac/acc270fec49283a230c40b3f80db4d40.webp?format=webp&v=unmarked-v1&w=256",
+      "ember-dragon": "https://bloxfruitsvalues.com/media/4b/4b24044ed040477ff153135f8e1ff57d.webp?format=webp&v=unmarked-v1&w=256",
+      "emerald-diamond": "https://bloxfruitsvalues.com/media/20/20fde4c7f57cd6f52c44d658596591d3.webp?format=webp&v=unmarked-v1&w=256",
+      "fast-boats": "https://bloxfruitsvalues.com/media/69/699876a877e58a4743054336775602d3.webp?format=webp&v=unmarked-v1&w=256",
+      "fiend-yeti": "https://bloxfruitsvalues.com/media/c1/c1444002375a4b37d47f24a079eeb78e.webp?format=webp&v=unmarked-v1&w=256",
+      "flame": "https://bloxfruitsvalues.com/media/05/054666a10f0fe62537f5fdd407c69e97.webp?format=webp&v=unmarked-v1&w=256",
+      "fruit-notifier": "https://bloxfruitsvalues.com/media/08/08aa91155980fef55921e056d60f9bdd.webp?format=webp&v=unmarked-v1&w=256",
+      "fruit-storage": "https://bloxfruitsvalues.com/media/16/16450356a7ac8a3ba11e787a75a20c54.webp?format=webp&v=unmarked-v1&w=256",
+      "frustration-pain": "https://bloxfruitsvalues.com/media/39/393166fbdf30872de9a2b856fd62cdb6.webp?format=webp&v=unmarked-v1&w=256",
+      "galaxy-kitsune": "https://bloxfruitsvalues.com/media/bb/bb04e782e4e209c3bdd3abb8710da6fe.webp?format=webp&v=unmarked-v1&w=256",
+      "gas": "https://bloxfruitsvalues.com/media/eb/eb6daf172104e9c2c8208001c7ab3c21.webp?format=webp&v=unmarked-v1&w=256",
+      "ghost": "https://bloxfruitsvalues.com/media/91/913d6aa9b705951045458b9cb1eb2eb8.webp?format=webp&v=unmarked-v1&w=256",
+      "gravity": "https://bloxfruitsvalues.com/media/21/2120ee8549f58961de6a6423c1d97a2b.webp?format=webp&v=unmarked-v1&w=256",
+      "green-lightning": "https://bloxfruitsvalues.com/media/42/42d22caa11ddac1b4d7a203d11dd5322.webp?format=webp&v=unmarked-v1&w=256",
+      "hellfire-gas": "https://bloxfruitsvalues.com/media/70/704048946858c0811d96340d4797fba4.webp?format=webp&v=unmarked-v1&w=256",
+      "ice": "https://bloxfruitsvalues.com/media/ce/ce0e945435f86438a3da6aa87efffaac.webp?format=webp&v=unmarked-v1&w=256",
+      "kitsune": "https://bloxfruitsvalues.com/media/47/474717ad37134c9724d1efd6db013685.webp?format=webp&v=unmarked-v1&w=256",
+      "legendary-scrolls": "https://bloxfruitsvalues.com/media/78/7893763bd73a8acdcb7e6385b0149fb8.webp?format=webp&v=unmarked-v1&w=256",
+      "light": "https://bloxfruitsvalues.com/media/dd/dd3d0167f048a64e9b29f1c2329e8fcc.webp?format=webp&v=unmarked-v1&w=256",
+      "lightning": "https://bloxfruitsvalues.com/media/d2/d2debee523059f6d1797fc6915ef90a7.webp?format=webp&v=unmarked-v1&w=256",
+      "lime-blade": "https://bloxfruitsvalues.com/media/60/608409944447e20584b0fdf183de7c73.webp?format=webp&v=unmarked-v1&w=256",
+      "love": "https://bloxfruitsvalues.com/media/62/62c0097ada165fca0583a5de68bee66e.webp?format=webp&v=unmarked-v1&w=256",
+      "magma": "https://bloxfruitsvalues.com/media/60/60c4318d4bf31ee5452bbe190ed91aec.webp?format=webp&v=unmarked-v1&w=256",
+      "magnet": "https://bloxfruitsvalues.com/media/60/60bcd8a13e511041f478d0902fcd17f7.webp?format=webp&v=unmarked-v1&w=256",
+      "mammoth": "https://bloxfruitsvalues.com/media/71/71de115cefb446ed83ffebd9501f7289.webp?format=webp&v=unmarked-v1&w=256",
+      "mastery": "https://bloxfruitsvalues.com/media/21/21d484f6afb37aff3f13ae042f6d0b70.webp?format=webp&v=unmarked-v1&w=256",
+      "meme-meme": "https://bloxfruitsvalues.com/media/cb/cb44a382d8914c7509a381c053332503.webp?format=webp&v=unmarked-v1&w=256",
+      "money": "https://bloxfruitsvalues.com/media/18/1863299bbb572d16bd20f1bf6aaf3bfc.webp?format=webp&v=unmarked-v1&w=256",
+      "mythical-scrolls": "https://bloxfruitsvalues.com/media/8b/8bd6aeff2715fc746eadcd2eaa4dc589.webp?format=webp&v=unmarked-v1&w=256",
+      "nuclear-bomb": "https://bloxfruitsvalues.com/media/ff/ff21d695d1a1ff4db8addd8d870a048a.webp?format=webp&v=unmarked-v1&w=256",
+      "pain": "https://bloxfruitsvalues.com/media/5d/5d7e2460a04f4eac3b630887325acc3f.webp?format=webp&v=unmarked-v1&w=256",
+      "parrot": "https://bloxfruitsvalues.com/media/99/9967f34c24c9d59df12e793340800f5c.webp?format=webp&v=unmarked-v1&w=256",
+      "phoenix": "https://bloxfruitsvalues.com/media/3a/3ae990df723d5aa594dc38efe17c9449.webp?format=webp&v=unmarked-v1&w=256",
+      "perm-dragon-token": "https://bloxfruitsvalues.com/media/e7/e761e5e279841eea6d4120bf5a3e0617.webp?format=webp&v=unmarked-v1&w=256",
+      "portal": "https://bloxfruitsvalues.com/media/43/43f3550344fbf1a39d575e59607b68df.webp?format=webp&v=unmarked-v1&w=256",
+      "purple-lightning": "https://bloxfruitsvalues.com/media/ee/ee6c4f0b3247a253784c6a77d17167f3.webp?format=webp&v=unmarked-v1&w=256",
+      "quake": "https://bloxfruitsvalues.com/media/3f/3f300a7cee2e011bbf6ddbf0acc93440.webp?format=webp&v=unmarked-v1&w=256",
+      "rabid-dog-blade": "https://bloxfruitsvalues.com/media/9f/9f501f55c0e69f9d3472a1df23bd4915.webp?format=webp&v=unmarked-v1&w=256",
+      "red-lightning": "https://bloxfruitsvalues.com/media/e9/e9230e4e99eeb9d77198dbe5ace5dbc2.webp?format=webp&v=unmarked-v1&w=256",
+      "rocket": "https://bloxfruitsvalues.com/media/4c/4cee3cbbf5a5d24b84c5ad1cf540de04.webp?format=webp&v=unmarked-v1&w=256",
+      "rose-quartz-diamond": "https://bloxfruitsvalues.com/media/d0/d0182f70031700172aebcf762482fb24.webp?format=webp&v=unmarked-v1&w=256",
+      "rubber": "https://bloxfruitsvalues.com/media/a0/a0be6406604bd66a51eb8f033acff41e.webp?format=webp&v=unmarked-v1&w=256",
+      "ruby-diamond": "https://bloxfruitsvalues.com/media/33/3301204e6135500c2348946c0176c75f.webp?format=webp&v=unmarked-v1&w=256",
+      "runic-fiend": "https://bloxfruitsvalues.com/media/82/8221c446c92b07eedcafd2adb99d34df.webp?format=webp&v=unmarked-v1&w=256",
+      "sadness-pain": "https://bloxfruitsvalues.com/media/1e/1ec890e70435781448b1c47bf093abb5.webp?format=webp&v=unmarked-v1&w=256",
+      "sand": "https://bloxfruitsvalues.com/media/ac/ac72dadf8e797024935a01c828475cd2.webp?format=webp&v=unmarked-v1&w=256",
+      "scarlet-ghost": "https://bloxfruitsvalues.com/media/c9/c9843a8f855d19a9c4b1cd82c718420e.webp?format=webp&v=unmarked-v1&w=256",
+      "shadow": "https://bloxfruitsvalues.com/media/d7/d7adcce4c04ecd0b5e0fab81ebcdfb45.webp?format=webp&v=unmarked-v1&w=256",
+      "smoke": "https://bloxfruitsvalues.com/media/7b/7b86ae5da4fd880e5aaff85cca2bfa08.webp?format=webp&v=unmarked-v1&w=256",
+      "sound": "https://bloxfruitsvalues.com/media/c5/c5c55070930002f96c5323f422d594c5.webp?format=webp&v=unmarked-v1&w=256",
+      "spider": "https://bloxfruitsvalues.com/media/09/097667a1ba899a33e72829064078d9cb.webp?format=webp&v=unmarked-v1&w=256",
+      "spike": "https://bloxfruitsvalues.com/media/df/df52cd2d63183e86170b2f11b68f108d.webp?format=webp&v=unmarked-v1&w=256",
+      "spin": "https://bloxfruitsvalues.com/media/ae/ae64c9c949c84f2d645fcae94da81902.webp?format=webp&v=unmarked-v1&w=256",
+      "spirit": "https://bloxfruitsvalues.com/media/dc/dc45dc50abe6313d244b6475ada121f7.webp?format=webp&v=unmarked-v1&w=256",
+      "spring": "https://bloxfruitsvalues.com/media/cc/ccfda2c690bffd49f074fe149bc2df2b.webp?format=webp&v=unmarked-v1&w=256",
+      "starlight-gravity": "https://bloxfruitsvalues.com/media/3a/3a5c964d4711947e04c477c4e943abff.webp?format=webp&v=unmarked-v1&w=256",
+      "super-spirit-pain": "https://bloxfruitsvalues.com/media/a4/a45e3748def634bff5c1bb0ccb0c0060.webp?format=webp&v=unmarked-v1&w=256",
+      "thermite-bomb": "https://bloxfruitsvalues.com/media/8a/8ad5bce9d4969394e31e77589302a753.webp?format=webp&v=unmarked-v1&w=256",
+      "tiger": "https://bloxfruitsvalues.com/media/ca/ca2622cf35c150c9ad0e4d745a179299.webp?format=webp&v=unmarked-v1&w=256",
+      "topaz-diamond": "https://bloxfruitsvalues.com/media/8b/8be4b53680bf260e320cf3d9c47a6431.webp?format=webp&v=unmarked-v1&w=256",
+      "torment-pain": "https://bloxfruitsvalues.com/media/aa/aa6d24163bd1745f6d36c2ff7de791ed.webp?format=webp&v=unmarked-v1&w=256",
+      "trex": "https://bloxfruitsvalues.com/media/2b/2bbafcc5046d8012d79f84ae2c722758.webp?format=webp&v=unmarked-v1&w=256",
+      "venom": "https://bloxfruitsvalues.com/media/01/0176da0d9de71c3b9cb8c6ae2c2e3451.webp?format=webp&v=unmarked-v1&w=256",
+      "vibes-frame-break": "https://bloxfruitsvalues.com/media/1b/1b1a59974b8483177801bb318aaa426c.webp?format=webp&v=unmarked-v1&w=256",
+      "werewolf": "https://bloxfruitsvalues.com/media/a9/a9140c1958425fb85780bd451e6594dc.webp?format=webp&v=unmarked-v1&w=256",
+      "yellow-lightning": "https://bloxfruitsvalues.com/media/b4/b4a637c2f4de202077153f3e8bc94fd3.webp?format=webp&v=unmarked-v1&w=256",
+      "yeti": "https://bloxfruitsvalues.com/media/d5/d58ffc4f27341d91ab164d0cfe155dcb.webp?format=webp&v=unmarked-v1&w=256",
+    };
+    for (const item of items) {
+      if (referenceImages[item.id]) {
+        const filename = referenceImages[item.id].split("/").pop().split("?")[0];
+        item.image = `assets/${filename}`;
+      } else if (item.baseImage) item.image = item.baseImage;
+    }
 
-      function parseValueInMillions(value) {
-        const raw = String(value == null ? "" : value).trim();
-        const match = raw.match(/([kmb])$/i);
-        const unit = match ? match[1].toLowerCase() : "m";
-        const amount = parseLocalizedNumber(match ? raw.slice(0, -1) : raw);
-        const multiplier = unit === "b" ? 1000 : unit === "k" ? 0.001 : 1;
-        return amount * multiplier;
+    const categoryNames = {fruit:"میوه", limited:"محدود", gamepass:"گیم‌پس"};
+    const trendNames = {stable:"باثبات", overpaid:"تقاضای اضافه", rising:"روند صعودی", underpaid:"کم‌ارزش‌گذاری‌شده", soon:"در حال بررسی"};
+    const trendClasses = {stable:"trend-stable", overpaid:"trend-overpaid", rising:"trend-rising", underpaid:"trend-underpaid", soon:"trend-soon"};
+    const fa = new Intl.NumberFormat("fa-IR", {maximumFractionDigits:2});
+    const number = value => fa.format(value);
+    function shortValue(value) {
+      if (value == null) return "بدون ارزش عددی";
+      if (value >= 1e9) return `${number(value / 1e9)} میلیارد`;
+      if (value >= 1e6) return `${number(value / 1e6)} میلیون`;
+      if (value >= 1e3) return `${number(value / 1e3)} هزار`;
+      return number(value);
+    }
+    const grid = document.getElementById("item-grid");
+    const count = document.getElementById("results-count");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    const favoriteFilter = document.getElementById("favorite-filter");
+    let category = "all";
+    let viewMode = "cards";
+    let favorites = new Set();
+    let onlyFavorites = false;
+    try { favorites = new Set(JSON.parse(localStorage.getItem("bf-persian-favorites") || "[]")); } catch (_) {}
+
+    function filteredItems() {
+      const query = search.value.trim().toLocaleLowerCase("fa");
+      const result = items.filter(item => {
+        const matchesQuery = !query || `${item.name} ${item.en} ${item.rarity}`.toLocaleLowerCase("fa").includes(query);
+        return matchesQuery && (category === "all" || item.category === category) && (!onlyFavorites || favorites.has(item.id));
+      });
+      const byValue = (a,b) => a.value == null ? (b.value == null ? 0 : 1) : b.value == null ? -1 : a.value - b.value;
+      if (sort.value === "value-asc") result.sort(byValue);
+      else if (sort.value === "demand-desc") result.sort((a,b) => b.demand - a.demand || byValue(a,b));
+      else if (sort.value === "name") result.sort((a,b) => a.name.localeCompare(b.name, "fa"));
+      else result.sort((a,b) => a.value == null ? (b.value == null ? 0 : 1) : b.value == null ? -1 : b.value - a.value);
+      return result;
+    }
+    function renderItems() {
+      const visible = filteredItems();
+      count.innerHTML = `<strong>${number(visible.length)}</strong> آیتم نمایش داده می‌شود`;
+      grid.classList.toggle("table-mode", viewMode === "table");
+      if (!visible.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>چیزی پیدا نشد</strong>عبارت جست‌وجو یا فیلتر رو تغییر بده.</div>`;
+        return;
       }
-
-      function makeId() {
-        return "row-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      const imageMarkup = item => `<span class="card-icon" style="--icon-bg:${item.color}" aria-hidden="true"><img src="${item.image}" data-wiki-image="${item.wikiImage}" data-base-image="${item.baseImage}" data-fallback="${item.fallbackImage}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.wikiImage&&this.dataset.wikiImage!==this.src){const backup=this.dataset.wikiImage;this.dataset.wikiImage='';this.src=backup}else if(this.dataset.baseImage&&this.dataset.baseImage!==this.src){const backup=this.dataset.baseImage;this.dataset.baseImage='';this.src=backup}else{this.onerror=null;this.src=this.dataset.fallback}"></span>`;
+      const favoriteMarkup = item => `<button class="favorite-btn ${favorites.has(item.id) ? "is-favorite" : ""}" type="button" data-favorite="${item.id}" aria-label="${favorites.has(item.id) ? "حذف از" : "افزودن به"} علاقه‌مندی‌ها" aria-pressed="${favorites.has(item.id)}">${favorites.has(item.id) ? "★" : "☆"}</button>`;
+      const addMarkup = item => item.value == null
+        ? `<span class="card-add muted-add">قیمت عددی ثبت نشده</span>`
+        : `<button class="card-add" type="button" data-add="${item.id}">افزودن به پیشنهاد تو <span aria-hidden="true">←</span></button>`;
+      if (viewMode === "table") {
+        grid.innerHTML = `<div class="table-wrap"><table class="values-table"><thead><tr><th>آیتم</th><th>دسته</th><th>کمیابی</th><th>ارزش تخمینی</th><th>محبوبیت</th><th>روند</th><th>مقایسه</th></tr></thead><tbody>${visible.map(item => `
+          <tr>
+            <td><div class="table-item">${imageMarkup(item)}<span>${item.name}</span></div></td>
+            <td>${categoryNames[item.category]}</td><td>${item.rarity}</td>
+            <td class="table-value">${shortValue(item.value)}</td>
+            <td>${number(item.demand)} از ۱۰</td>
+            <td><span class="trend ${trendClasses[item.trend]}">${trendNames[item.trend]}</span></td>
+            <td><div class="table-actions">${favoriteMarkup(item)}${addMarkup(item)}</div></td>
+          </tr>`).join("")}</tbody></table></div>`;
+        return;
       }
-
-      function cleanEntry(entry) {
-        const safeEntry = entry && typeof entry === "object" ? entry : {};
-        return {
-          id: typeof safeEntry.id === "string" ? safeEntry.id.slice(0, 80) : makeId(),
-          name: typeof safeEntry.name === "string" ? safeEntry.name.slice(0, 100) : "",
-          value: Math.max(0, parseLocalizedNumber(safeEntry.value)),
-          quantity: Math.max(1, Math.min(999, Math.floor(parseLocalizedNumber(safeEntry.quantity) || 1)))
-        };
+      grid.innerHTML = visible.map(item => `
+        <article class="item-card">
+          <div class="card-head">
+            ${imageMarkup(item)}
+            <div class="card-name-wrap"><h3 class="card-name">${item.name}</h3></div>
+            ${favoriteMarkup(item)}
+          </div>
+          <div class="card-meta"><span class="type-pill">${categoryNames[item.category]}</span><span class="rarity">${item.rarity}</span></div>
+          <div class="card-value-row"><div><span class="value-label">ارزش تخمینی معامله</span><strong class="card-value">${shortValue(item.value)}</strong></div><span class="demand">محبوبیت <b>${number(item.demand)} از ۱۰</b></span></div>
+          <div class="card-meta" style="margin-top:9px;padding-top:8px"><span class="trend ${trendClasses[item.trend]}">${trendNames[item.trend]}</span>${addMarkup(item)}</div>
+        </article>`).join("");
+    }
+    function saveFavorites() {
+      try { localStorage.setItem("bf-persian-favorites", JSON.stringify([...favorites])); } catch (_) {}
+    }
+    let toastTimer;
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+    document.querySelectorAll(".filter-btn").forEach(button => button.addEventListener("click", () => {
+      category = button.dataset.category;
+      document.querySelectorAll(".filter-btn").forEach(other => {
+        const active = other === button;
+        other.classList.toggle("active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+      renderItems();
+    }));
+    search.addEventListener("input", renderItems);
+    sort.addEventListener("change", renderItems);
+    favoriteFilter.addEventListener("click", () => {
+      onlyFavorites = !onlyFavorites;
+      favoriteFilter.classList.toggle("active", onlyFavorites);
+      favoriteFilter.setAttribute("aria-pressed", String(onlyFavorites));
+      favoriteFilter.firstElementChild.textContent = onlyFavorites ? "★" : "☆";
+      renderItems();
+    });
+    document.querySelectorAll(".view-btn").forEach(button => button.addEventListener("click", () => {
+      viewMode = button.dataset.view;
+      document.querySelectorAll(".view-btn").forEach(other => {
+        const active = other === button;
+        other.classList.toggle("active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+      renderItems();
+    }));
+    grid.addEventListener("click", event => {
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        const id = favoriteButton.dataset.favorite;
+        favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+        saveFavorites(); renderItems();
+        return;
       }
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) { addTradeItem("you", addButton.dataset.add); toast("به پیشنهاد تو اضافه شد."); }
+    });
 
-      function cleanState(candidate) {
-        const result = { mine: [], theirs: [] };
-        sides.forEach(function (side) {
-          const rows = candidate && Array.isArray(candidate[side]) ? candidate[side].slice(0, 40) : [];
-          result[side] = rows.map(cleanEntry);
-        });
-        return result;
+    const trade = {you:[], them:[]};
+    const itemById = id => items.find(item => item.id === id);
+    function fillSelects() {
+      const options = items.filter(item => item.value != null).slice().sort((a,b) => a.name.localeCompare(b.name, "fa")).map(item => `<option value="${item.id}">${item.name} — ${shortValue(item.value)}</option>`).join("");
+      ["select-you", "select-them"].forEach(id => { document.getElementById(id).innerHTML = options; });
+    }
+    function addTradeItem(side, id) {
+      const existing = trade[side].find(entry => entry.id === id);
+      if (existing) existing.qty += 1;
+      else trade[side].push({id, qty:1});
+      renderTrade();
+    }
+    function changeQuantity(side, id, delta) {
+      const entry = trade[side].find(row => row.id === id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) trade[side] = trade[side].filter(row => row.id !== id);
+      renderTrade();
+    }
+    function sideTotal(side) { return trade[side].reduce((sum, entry) => sum + itemById(entry.id).value * entry.qty, 0); }
+    function renderSide(side) {
+      const host = document.getElementById(`items-${side}`);
+      if (!trade[side].length) { host.innerHTML = `<div class="trade-empty">هنوز آیتمی اضافه نشده.</div>`; return; }
+      host.innerHTML = trade[side].map(entry => {
+        const item = itemById(entry.id);
+        return `<div class="trade-line"><div class="trade-line-main"><span class="trade-line-name">${item.name}</span><span class="trade-line-value">${shortValue(item.value)} برای هر آیتم</span></div><div class="qty-controls"><button type="button" data-qty="-1" data-side="${side}" data-id="${item.id}" aria-label="کم‌کردن تعداد ${item.name}">−</button><span class="qty">${number(entry.qty)}</span><button type="button" data-qty="1" data-side="${side}" data-id="${item.id}" aria-label="زیادکردن تعداد ${item.name}">+</button></div></div>`;
+      }).join("");
+    }
+    function renderTrade() {
+      renderSide("you"); renderSide("them");
+      const yours = sideTotal("you"), theirs = sideTotal("them");
+      document.getElementById("total-you").textContent = shortValue(yours);
+      document.getElementById("total-them").textContent = shortValue(theirs);
+      const result = document.getElementById("trade-result");
+      if (!yours || !theirs) {
+        result.dataset.state = "empty";
+        result.innerHTML = `<span class="result-mark" aria-hidden="true">↔</span><span>برای شروع، به هر طرف یک آیتم اضافه کن.</span>`;
+        return;
       }
+      const ratio = (yours - theirs) / Math.max(yours, theirs);
+      if (Math.abs(ratio) < .05) {
+        result.dataset.state = "fair";
+        result.innerHTML = `<span class="result-mark" aria-hidden="true">≈</span><span>جمع دو پیشنهاد به هم نزدیکه؛ معامله از نظر عددی تقریباً برابره.</span>`;
+      } else if (yours > theirs) {
+        result.dataset.state = "you";
+        result.innerHTML = `<span class="result-mark" aria-hidden="true">↑</span><span>جمع ارزش پیشنهاد تو بیشتره؛ اختلاف حدود ${number(Math.round(Math.abs(ratio) * 100))}٪ است.</span>`;
+      } else {
+        result.dataset.state = "them";
+        result.innerHTML = `<span class="result-mark" aria-hidden="true">↓</span><span>جمع ارزش پیشنهاد طرف مقابل بیشتره؛ اختلاف حدود ${number(Math.round(Math.abs(ratio) * 100))}٪ است.</span>`;
+      }
+    }
+    document.querySelectorAll(".add-item-btn").forEach(button => button.addEventListener("click", () => {
+      const side = button.dataset.side;
+      addTradeItem(side, document.getElementById(`select-${side}`).value);
+    }));
+    document.querySelector(".trade-columns").addEventListener("click", event => {
+      const button = event.target.closest("[data-qty]");
+      if (button) changeQuantity(button.dataset.side, button.dataset.id, Number(button.dataset.qty));
+    });
+    document.getElementById("clear-trade").addEventListener("click", () => {
+      trade.you = []; trade.them = []; renderTrade();
+    });
+    fillSelects();
+    renderItems();
+    renderTrade();
 
-      function readState() {
-        try {
-          const hash = new URLSearchParams(window.location.hash.slice(1));
-          const shared = hash.get("trade");
-          if (shared) {
-            const parsed = cleanState(JSON.parse(shared));
-            if (parsed.mine.length || parsed.theirs.length) return parsed;
+    const topbar = document.querySelector(".topbar");
+    const syncTopbar = () => topbar.classList.toggle("is-scrolled", window.scrollY > 16);
+    window.addEventListener("scroll", syncTopbar, {passive:true});
+    syncTopbar();
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const revealTargets = document.querySelectorAll(".section-heading, .toolbar, .results-line, .calc-shell, .info-box, .footer-inner");
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
           }
-        } catch (error) {}
-        try {
-          const saved = window.localStorage.getItem(STORAGE_KEY);
-          if (saved) return cleanState(JSON.parse(saved));
-        } catch (error) {}
-        return { mine: [], theirs: [] };
-      }
-
-      function cleanValueItem(item) {
-        const safeItem = item && typeof item === "object" ? item : {};
-        const category = ["fruit", "limited", "gamepass"].includes(safeItem.category) ? safeItem.category : "fruit";
-        return {
-          id: typeof safeItem.id === "string" ? safeItem.id.slice(0, 80) : makeId(),
-          name: typeof safeItem.name === "string" ? safeItem.name.trim().slice(0, 80) : "",
-          category: category,
-          value: Math.max(0, parseValueInMillions(safeItem.value))
-        };
-      }
-
-      function readValueLibrary() {
-        try {
-          const saved = window.localStorage.getItem(VALUE_KEY);
-          const parsed = saved ? JSON.parse(saved) : [];
-          return Array.isArray(parsed) ? parsed.slice(0, 100).map(cleanValueItem).filter(function (item) { return item.name && item.value > 0; }) : [];
-        } catch (error) { return []; }
-      }
-
-      function saveValueLibrary() {
-        try { window.localStorage.setItem(VALUE_KEY, JSON.stringify(valueLibrary)); } catch (error) { notify("ذخیره در مرورگر در دسترس نیست."); }
-      }
-
-      function categoryName(category) {
-        return category === "limited" ? "آیتم محدود" : category === "gamepass" ? "گیم‌پس" : "میوه";
-      }
-
-      function renderValueLibrary() {
-        const cards = document.getElementById("value-cards");
-        const search = document.getElementById("value-search").value.trim().toLocaleLowerCase();
-        const visible = valueLibrary.filter(function (item) {
-          return (activeFilter === "all" || item.category === activeFilter) && (!search || item.name.toLocaleLowerCase().includes(search));
         });
-        document.getElementById("value-count").textContent = numberFa.format(valueLibrary.length) + " آیتم";
-        document.getElementById("library-message").textContent = valueLibrary.length ? "ارزش‌های ذخیره‌شدهٔ تو؛ برای پیشنهاد معامله از دکمه‌ها استفاده کن." : "هنوز ارزشی ذخیره نشده؛ اولین موردت را اضافه کن.";
-        cards.replaceChildren();
-        if (!visible.length) {
-          const empty = document.createElement("div");
-          empty.className = "library-empty";
-          empty.textContent = valueLibrary.length ? "موردی با این جست‌وجو پیدا نشد." : "عددها را دستی وارد کن تا فهرست شخصی‌ات اینجا نمایش داده شود.";
-          cards.appendChild(empty);
-          return;
-        }
-        visible.forEach(function (item) {
-          const card = document.createElement("article");
-          card.className = "value-card";
-          const top = document.createElement("div");
-          top.className = "value-card-top";
-          const category = document.createElement("span");
-          category.className = "value-category";
-          category.textContent = categoryName(item.category);
-          const remove = document.createElement("button");
-          remove.className = "value-remove";
-          remove.type = "button";
-          remove.textContent = "×";
-          remove.setAttribute("aria-label", "حذف ارزش " + item.name);
-          remove.addEventListener("click", function () {
-            valueLibrary = valueLibrary.filter(function (saved) { return saved.id !== item.id; });
-            if (editingValueId === item.id) resetValueForm();
-            saveValueLibrary();
-            renderValueLibrary();
-            notify("ارزش از فهرست شخصی حذف شد.");
-          });
-          const edit = document.createElement("button");
-          edit.className = "value-edit";
-          edit.type = "button";
-          edit.textContent = "✎";
-          edit.setAttribute("aria-label", "ویرایش ارزش " + item.name);
-          edit.addEventListener("click", function () {
-            editingValueId = item.id;
-            document.getElementById("value-name").value = item.name;
-            document.getElementById("value-category").value = item.category;
-            document.getElementById("value-amount-input").value = numberFa.format(item.value);
-            document.getElementById("value-submit").textContent = "ذخیرهٔ تغییرات";
-            document.getElementById("value-cancel").hidden = false;
-            document.getElementById("value-form").scrollIntoView({ behavior: "smooth", block: "center" });
-            document.getElementById("value-name").focus();
-          });
-          const controls = document.createElement("span");
-          controls.className = "value-card-controls";
-          controls.append(edit, remove);
-          top.append(category, controls);
-          const name = document.createElement("h3");
-          name.className = "value-name";
-          name.textContent = item.name;
-          const amount = document.createElement("div");
-          amount.className = "value-amount";
-          amount.textContent = formatTotal(item.value);
-          const unit = document.createElement("small");
-          unit.textContent = "ارزش واردشده";
-          amount.appendChild(unit);
-          const actions = document.createElement("div");
-          actions.className = "value-actions";
-          [["mine", "＋ دادن"], ["theirs", "＋ گرفتن"]].forEach(function (action) {
-            const button = document.createElement("button");
-            button.className = "value-action";
-            button.type = "button";
-            button.textContent = action[1];
-            button.addEventListener("click", function () {
-              if (state[action[0]].length >= 40) { notify("برای هر طرف حداکثر ۴۰ آیتم می‌توانی وارد کنی."); return; }
-              state[action[0]].push({ id: makeId(), name: item.name, value: item.value, quantity: 1 });
-              renderAll();
-              saveState();
-              notify("آیتم به پیشنهاد معامله اضافه شد.");
-            });
-            actions.appendChild(button);
-          });
-          card.append(top, name, amount, actions);
-          cards.appendChild(card);
-        });
-      }
-
-      function notify(message) {
-        const toast = document.getElementById("toast");
-        toast.textContent = message;
-        toast.classList.add("show");
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(function () { toast.classList.remove("show"); }, 2400);
-      }
-
-      function saveState() {
-        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) {}
-      }
-
-      function formatTotal(valueInMillions) {
-        if (!Number.isFinite(valueInMillions) || valueInMillions <= 0) return "۰";
-        if (valueInMillions >= 1000) return numberFa.format(valueInMillions / 1000) + " میلیارد";
-        return numberFa.format(valueInMillions) + " میلیون";
-      }
-
-      function resetValueForm() {
-        editingValueId = null;
-        document.getElementById("value-form").reset();
-        document.getElementById("value-submit").textContent = "＋ ذخیرهٔ ارزش";
-        document.getElementById("value-cancel").hidden = true;
-      }
-
-      function sideTotal(side) {
-        return state[side].reduce(function (sum, entry) {
-          if (!entry.name.trim()) return sum;
-          return sum + (Math.max(0, parseLocalizedNumber(entry.value)) * Math.max(1, parseLocalizedNumber(entry.quantity) || 1));
-        }, 0);
-      }
-
-      function updateSummary() {
-        const mine = sideTotal("mine");
-        const theirs = sideTotal("theirs");
-        const difference = Math.abs(mine - theirs);
-        const hasMineInput = state.mine.some(function (entry) {
-          return entry.name.trim() && parseLocalizedNumber(entry.value) > 0;
-        });
-        const hasTheirsInput = state.theirs.some(function (entry) {
-          return entry.name.trim() && parseLocalizedNumber(entry.value) > 0;
-        });
-        const hasInput = hasMineInput || hasTheirsInput;
-        document.getElementById("mine-total").textContent = formatTotal(mine);
-        document.getElementById("theirs-total").textContent = formatTotal(theirs);
-        document.getElementById("result-difference").textContent = hasMineInput && hasTheirsInput
-          ? "فاصلهٔ عددی: " + formatTotal(difference)
-          : "فاصلهٔ عددی: پس از تکمیل دو پیشنهاد";
-        const title = document.getElementById("result-title");
-        const copy = document.getElementById("result-copy");
-        if (!hasInput) {
-          title.textContent = "برای شروع، آیتم‌ها و ارزش‌هایشان را وارد کن";
-          copy.textContent = "این مقایسه فقط بر پایهٔ عددهایی است که خودت وارد می‌کنی.";
-        } else if (!hasMineInput) {
-          title.textContent = "حالا پیشنهاد خودت را هم وارد کن";
-          copy.textContent = "برای مقایسه، دست‌کم یک آیتم با نام و ارزش در هر دو طرف لازم است.";
-        } else if (!hasTheirsInput) {
-          title.textContent = "حالا پیشنهاد طرف مقابل را هم وارد کن";
-          copy.textContent = "برای مقایسه، دست‌کم یک آیتم با نام و ارزش در هر دو طرف لازم است.";
-        } else if (difference < 0.05) {
-          title.textContent = "جمع عددی دو پیشنهاد برابر است";
-          copy.textContent = "برابری عددی به‌تنهایی، برابر بودن تقاضا یا مناسب بودن معامله را مشخص نمی‌کند.";
-        } else if (mine > theirs) {
-          title.textContent = "جمع عددی پیشنهاد تو بیشتر است";
-          copy.textContent = "اختلاف بر پایهٔ ورودی‌های فعلی؛ پیش از معامله ارزش‌ها را دوباره بررسی کن.";
-        } else {
-          title.textContent = "جمع عددی پیشنهاد طرف مقابل بیشتر است";
-          copy.textContent = "اختلاف بر پایهٔ ورودی‌های فعلی؛ پیش از معامله ارزش‌ها را دوباره بررسی کن.";
-        }
-        const total = mine + theirs;
-        const mineWidth = total > 0 ? Math.max(3, Math.min(97, (mine / total) * 100)) : 50;
-        document.getElementById("mine-bar").style.width = mineWidth + "%";
-        document.getElementById("theirs-bar").style.width = (100 - mineWidth) + "%";
-        document.getElementById("share-trade").disabled = !(hasMineInput && hasTheirsInput);
-        document.getElementById("share-trade").setAttribute("aria-disabled", String(!(hasMineInput && hasTheirsInput)));
-      }
-
-      function renderSide(side) {
-        const list = document.getElementById(side + "-entries");
-        list.replaceChildren();
-        if (state[side].length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "side-empty";
-          empty.textContent = "هنوز آیتمی اضافه نشده؛ از دکمهٔ پایین شروع کن.";
-          list.appendChild(empty);
-          return;
-        }
-        state[side].forEach(function (entry, index) {
-          const row = document.createElement("div");
-          row.className = "entry-row";
-
-          const name = document.createElement("input");
-          name.className = "field name-field";
-          name.type = "text";
-          name.maxLength = 100;
-          name.placeholder = "نام میوه یا آیتم";
-          name.value = entry.name;
-          name.setAttribute("aria-label", "نام آیتم شمارهٔ " + (index + 1));
-          name.autocomplete = "off";
-          name.addEventListener("input", function () { entry.name = name.value.slice(0, 100); changed(); });
-
-          const value = document.createElement("input");
-          value.className = "field value-field";
-          value.type = "text";
-          value.inputMode = "decimal";
-          value.placeholder = "2400 یا 2.4B";
-          value.value = entry.value || "";
-          value.setAttribute("aria-label", "ارزش به میلیون یا B/M برای آیتم شمارهٔ " + (index + 1));
-          value.addEventListener("input", function () {
-            const parsedValue = parseValueInMillions(value.value);
-            entry.value = Math.max(0, parsedValue);
-            if (parsedValue < 0) value.value = "0";
-            changed();
-          });
-
-          const quantity = document.createElement("input");
-          quantity.className = "field quantity-field";
-          quantity.type = "text";
-          quantity.inputMode = "numeric";
-          quantity.placeholder = "۱";
-          quantity.value = entry.quantity > 1 ? entry.quantity : "";
-          quantity.setAttribute("aria-label", "تعداد برای آیتم شمارهٔ " + (index + 1));
-          quantity.addEventListener("input", function () {
-            const parsedQuantity = Math.floor(parseLocalizedNumber(quantity.value) || 1);
-            entry.quantity = Math.max(1, Math.min(999, parsedQuantity));
-            if (parsedQuantity > 999) quantity.value = "999";
-            changed();
-          });
-
-          const remove = document.createElement("button");
-          remove.className = "remove-row";
-          remove.type = "button";
-          remove.textContent = "×";
-          remove.setAttribute("aria-label", "حذف آیتم شمارهٔ " + (index + 1));
-          remove.addEventListener("click", function () {
-            state[side].splice(index, 1);
-            renderAll();
-            saveState();
-          });
-
-          row.append(name, value, quantity, remove);
-          list.appendChild(row);
-        });
-      }
-
-      function renderAll() {
-        sides.forEach(renderSide);
-        updateSummary();
-      }
-
-      function changed() {
-        updateSummary();
-        saveState();
-      }
-
-      document.querySelectorAll(".add-row").forEach(function (button) {
-        button.addEventListener("click", function () {
-          const side = button.dataset.side;
-          if (state[side].length >= 40) {
-            notify("برای هر طرف حداکثر ۴۰ آیتم می‌توانی وارد کنی.");
-            return;
-          }
-          state[side].push({ id: makeId(), name: "", value: 0, quantity: 1 });
-          renderAll();
-          saveState();
-          const inputs = document.querySelectorAll("#" + side + "-entries .name-field");
-          if (inputs.length) inputs[inputs.length - 1].focus();
-        });
+      }, {threshold:.12, rootMargin:"0px 0px -28px 0px"});
+      revealTargets.forEach((target, index) => {
+        target.classList.add("reveal-on-scroll");
+        target.style.setProperty("--reveal-delay", `${index % 4 * 65}ms`);
+        revealObserver.observe(target);
       });
-
-      document.getElementById("clear-trade").addEventListener("click", function () {
-        state = { mine: [], theirs: [] };
-        try { window.localStorage.removeItem(STORAGE_KEY); } catch (error) {}
-        if (window.location.hash.indexOf("trade=") !== -1) history.replaceState(null, "", window.location.pathname + window.location.search);
-        renderAll();
-        notify("همهٔ ورودی‌ها پاک شدند.");
-      });
-
-      document.getElementById("share-trade").addEventListener("click", async function () {
-        const share = document.getElementById("share-trade");
-        if (share.disabled) return;
-        const url = new URL(window.location.href);
-        url.hash = "trade=" + encodeURIComponent(JSON.stringify(state));
-        try {
-          await navigator.clipboard.writeText(url.toString());
-          notify("پیوند معامله کپی شد؛ می‌توانی آن را بفرستی.");
-        } catch (error) {
-          window.prompt("این پیوند را کپی و برای دوستت بفرست:", url.toString());
-        }
-      });
-
-      document.getElementById("value-search").addEventListener("input", renderValueLibrary);
-      document.querySelectorAll(".filter-chip").forEach(function (button) {
-        button.addEventListener("click", function () {
-          activeFilter = button.dataset.filter;
-          document.querySelectorAll(".filter-chip").forEach(function (chip) { chip.setAttribute("aria-pressed", String(chip === button)); });
-          renderValueLibrary();
-        });
-      });
-      document.getElementById("value-form").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const name = document.getElementById("value-name").value.trim();
-        const category = document.getElementById("value-category").value;
-        const value = parseValueInMillions(document.getElementById("value-amount-input").value);
-        if (!name || !Number.isFinite(value) || value <= 0) { notify("نام و یک ارزش بزرگ‌تر از صفر وارد کن."); return; }
-        if (!editingValueId && valueLibrary.length >= 100) { notify("فهرست شخصی تا ۱۰۰ آیتم را نگه می‌دارد."); return; }
-        const nextItem = { id: editingValueId || makeId(), name: name.slice(0, 80), category: category, value: value };
-        if (editingValueId) valueLibrary = valueLibrary.map(function (item) { return item.id === editingValueId ? nextItem : item; });
-        else valueLibrary.push(nextItem);
-        saveValueLibrary();
-        renderValueLibrary();
-        const wasEditing = Boolean(editingValueId);
-        resetValueForm();
-        notify(wasEditing ? "تغییرات ارزش ذخیره شد." : "ارزش در فهرست شخصی ذخیره شد.");
-      });
-      document.getElementById("value-cancel").addEventListener("click", resetValueForm);
-
-      state = readState();
-      renderAll();
-      valueLibrary = readValueLibrary();
-      renderValueLibrary();
-    })();
+    }
   </script>
 </body>
 </html>
